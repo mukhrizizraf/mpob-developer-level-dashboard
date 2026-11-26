@@ -487,6 +487,7 @@ const seedChips = () => `<div class="control-label">Government starting money (p
 const bslSwitch = id => `<div class="switch-row"><div><strong id="${id}">Introduce the BSL</strong><span>A new levy proposed by this study. It is not in place today.</span></div><button type="button" class="switch" role="switch" data-switch="bslOn" aria-labelledby="${id}"></button></div>`;
 const moneyPanel = () => `<div class="moneyin">
   <div class="moneyin-head"><strong>Money going into the fund</strong><span data-out="moneyYearT"></span></div>
+  <p class="note">The values shown at the start are the defaults from Objective 2. A change here changes them there too.</p>
   <div class="moneyin-row"><span><b>Export-point levy</b><small>In place</small></span><em>${rmMn(FIXED_EXPORT, 0)} a year</em></div>
   <div class="moneyin-row"><span><b>Production tax</b><small>In place</small></span><em data-out="prodYearT"></em></div>
   <div class="moneyin-row"><span><b>Subsidy savings</b><small>In place · share paid in</small></span><select data-select="capture" aria-label="Share of savings paid in">${FUND_CAPTURES[String(S.horizon)].map(v => `<option value="${v}">${pct(v, 0)}</option>`).join('')}</select></div>
@@ -795,12 +796,6 @@ const TABS = [
             ['Modelled yearly savings', rmMn(SAVINGS_ANNUAL, 2)], ['Income swings (CV)', fx(FIN('Subsidy savings')['Revenue CV (↓=stable)'], 3)], ['Cost to growers', rmT(FIN('Subsidy savings')['Grower burden (RM/t)'], 2)]])
             + `<p class="note">${esc(FIN('Subsidy savings')['H3 assessment'])}.</p>` },
         ] },
-      { icon: 'bank', short: 'To add starting money', title: 'To add one-off starting money', chip: () => rmMn(S.governmentSeed),
-        body: () => `<div>${seedChips()}</div>${outCard('One year of money plus starting money', 'combined', '@combinedSub')}`,
-        stack: () => [
-          { icon: 'code', title: 'Formula', src: 'funding-arithmetic', body: () => code(`levy     = BSL rate × production        (${PROD_PERIOD})\nsavings  = share × modelled savings      (yearly estimate)\nsum      = export-point levy + production tax + levy + savings + starting money (one-off)`)
-            + `<div class="build"><div><span>BSL rate</span><b data-out="eqRate"></b></div><div><span>Production</span><b data-out="eqProd"></b></div><div><span>Savings share</span><b data-out="eqShare"></b></div><div class="is-total"><span>One year plus starting money</span><b data-out="combined"></b></div></div>` },
-        ] },
       { icon: 'bars', short: 'To compare funding options', title: 'To compare funding options', chip: c => rmMn(fixedNow(S) + c.f.fundingEstimate, 0), single: true,
         body: () => `<div class="out"><div class="out-label">Money in each year</div><div class="out-big md" data-out="moneyYear"></div><div class="out-sub">Plus starting money, paid once: <b data-out="legSeedShort"></b></div>
             <div class="stack" role="img" aria-label="Funding mix: export-point levy, production tax, BSL, savings and one-off starting money"><i style="background:var(--s2);--on:var(--s2-on)" data-grow="stackExp" data-out="stackExpT"></i><i style="background:var(--s3);--on:var(--s3-on)" data-grow="stackProd" data-out="stackProdT"></i><i style="background:var(--s1);--on:var(--s1-on)" data-grow="stackBsl" data-out="stackBslT"></i><i style="background:var(--s6);--on:var(--s6-on)" data-grow="stackSav" data-out="stackSavT"></i><i style="background:var(--s4);--on:var(--s4-on)" data-grow="stackSeed" data-out="stackSeedT"></i></div>
@@ -808,8 +803,7 @@ const TABS = [
           <div style="margin-top:22px">${financingCompare()}${term('CV', 'Coefficient of variation: how much yearly income swings. Lower is steadier.')}</div>
           <div class="out" data-state="good" style="margin-top:18px"><div class="out-label">Result</div><div class="out-big md" style="font-size:28px">Export-point levy and BSL carry a lower grower burden than a production tax.</div>
             <div class="out-sub">Steadier income is not yet shown: their income swings are similar to a production tax. Subsidy savings has no direct grower burden, but its income depends on the viability gap. Starting money is paid once, not every year. WPL is a baseline reference only. The table uses the saved RM 25/t comparison.</div></div>
-          <p class="note">${fixedNote}</p>
-          <div class="chips"><button type="button" class="btn btn-primary" data-tab="obj3" data-step="4">Test this money in Objective 3${ICON.chev}</button></div>`,
+          <p class="note">${fixedNote}</p>`,
         stack: () => [
           { icon: 'table', title: 'Full comparison', src: 'rq3_financing', body: () => tbl([
             { h: 'Instrument', v: r => `<b>${r.Instrument}</b><small>${r['Collection point']}</small>` }, { h: 'Rate', v: r => r['Rate (RM/t)'] == null ? '—' : rmT(r['Rate (RM/t)']), n: 1 },
@@ -822,6 +816,13 @@ const TABS = [
               <div><span>Sabah & Sarawak · above ${rm(WPL.WPL_THRESHOLD_EAST_RM_T)}</span><b data-out="wEastSel"></b><small>excess <em data-out="wEastEx"></em> · at baseline <em data-out="wEastBase"></em></small></div></div>
             ${alertBox('Not added to the fund.', `Per tonne of FFB-equivalent. No eligible volume, so no total. BSF allocation: ${rmMn(WPL.WPL_BSF_ALLOCATION ?? 0)}.`)}` },
           ...evidenceCards('obj2'),
+        ] },
+      { icon: 'bank', short: 'To add starting money', title: 'To add one-off starting money', chip: () => rmMn(S.governmentSeed),
+        body: () => `<div>${seedChips()}</div>${outCard('One year of money plus starting money', 'combined', '@combinedSub')}
+          <div class="chips" style="grid-column:1/-1"><button type="button" class="btn btn-primary" data-tab="obj3" data-step="4">Test this money in Objective 3${ICON.chev}</button></div>`,
+        stack: () => [
+          { icon: 'code', title: 'Formula', src: 'funding-arithmetic', body: () => code(`levy     = BSL rate × production        (${PROD_PERIOD})\nsavings  = share × modelled savings      (yearly estimate)\nsum      = export-point levy + production tax + levy + savings + starting money (one-off)`)
+            + `<div class="build"><div><span>BSL rate</span><b data-out="eqRate"></b></div><div><span>Production</span><b data-out="eqProd"></b></div><div><span>Savings share</span><b data-out="eqShare"></b></div><div class="is-total"><span>One year plus starting money</span><b data-out="combined"></b></div></div>` },
         ] },
     ],
   },
@@ -969,20 +970,20 @@ const TABS = [
             <div class="seg" role="group" aria-label="Highest blend allowed" style="margin-top:8px">${['B20', 'B30'].map(v => `<button type="button" data-set="ceiling" data-val="${v}">${v}</button>`).join('')}</div>
           </div>
           <div><div class="cards4 two">
-            <div class="kcard" style="--k:var(--s2)"><span>Mean cost · 5 years</span><strong data-out="mMean"></strong></div>
-            <div class="kcard" style="--k:var(--bad)"><span>P95 cost · 5 years</span><strong data-out="mP95"></strong></div>
+            <div class="kcard" style="--k:var(--s2)"><span>Mean cost · 5 years</span><strong data-out="mMean"></strong><small>Average support paid over the 5 years</small></div>
+            <div class="kcard" style="--k:var(--bad)"><span>95th percentile cost · 5 years</span><strong data-out="mP95"></strong><small>95 of 100 runs pay this much support or less</small></div>
             <div class="kcard" style="--k:var(--s3)"><span>Median final fund</span><strong data-out="mEnd"></strong></div>
-            <div class="kcard" style="--k:var(--s6)"><span>CPO absorbed</span><strong data-out="mCpo"></strong></div></div>
+            <div class="kcard" style="--k:var(--s6)"><span>CPO absorbed</span><strong data-out="mCpo"></strong><small>Biodiesel blended at B15, B20 or B30, 5 years</small></div></div>
             ${kv([['Switches per year', '<span data-out="mSwitch"></span>'], ['Brent mean', '<span data-out="mBrent"></span>'], ['Cost σ', '<span data-out="mSigma"></span>']])}
             <p class="note">Saved run: <b data-out="mRun"></b>.</p></div>`,
         stack: () => [
           { icon: 'scale', title: 'B20 vs B30 ceiling', src: 'rq4_matrix', body: () => tbl([
             { h: 'Metric', v: r => r[0] }, { h: 'B20', v: r => `<span data-out="cmp20_${r[1]}"></span>`, n: 1 }, { h: 'B30', v: r => `<span data-out="cmp30_${r[1]}"></span>`, n: 1 }],
-            [['Mean cost', 'mean'], ['P95 cost', 'p95'], ['Switches / year', 'switches'], ['CPO absorbed', 'cpo'], ['Median final fund', 'end']], { caption: 'B20 and B30 ceiling compared' })
-            + `<p class="note" data-show="p95Same"><b>P95 matches.</b> B30 runs only when the gap is positive, when no support is paid.</p>` },
+            [['Mean cost', 'mean'], ['95th percentile cost', 'p95'], ['Switches / year', 'switches'], ['CPO absorbed', 'cpo'], ['Median final fund', 'end']], { caption: 'B20 and B30 ceiling compared' })
+            + `<p class="note" data-show="p95Same"><b>The 95th percentile cost matches.</b> B30 runs only when the gap is positive, when no support is paid.</p>` },
           { icon: 'table', title: 'All 18 runs', src: 'rq4_matrix', body: () => tbl([
             { h: 'Energy', v: r => r.energy }, { h: 'Geopolitics', v: r => r.geo }, { h: 'Max', v: r => r.ceiling }, { h: 'Brent', v: r => fx(r.brent, 0), n: 1 },
-            { h: 'Mean', v: r => fx(r.mean, 0), n: 1 }, { h: 'P95', v: r => fx(r.p95, 0), n: 1 }, { h: 'σ', v: r => fx(r.sigma, 0), n: 1 },
+            { h: 'Mean', v: r => fx(r.mean, 0), n: 1 }, { h: '95th percentile', v: r => fx(r.p95, 0), n: 1 }, { h: 'σ', v: r => fx(r.sigma, 0), n: 1 },
             { h: 'Sw/yr', v: r => fx(r.switches, 2), n: 1 }, { h: 'CPO', v: r => fx(r.cpo, 2), n: 1 }, { h: 'End fund', v: r => fx(r.end, 0), n: 1 }], MATRIX, { hl: (r, i) => `hlmx_${i}`, cls: 'dense', caption: 'Five-year stress matrix' })
             + `<p class="note">RM mn over 5 years · CPO mn t.</p>` },
           { icon: 'globe', title: 'Geopolitical runs', src: 'rq4_matrix', body: () => kv(GEO_RUNS.map(g => [g.label, `${g.note} · saved as “${g.anchor}”`]))

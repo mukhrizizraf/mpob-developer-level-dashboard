@@ -244,9 +244,14 @@ expect('OBJ3 "See the rule" opens the Objective 4 rule step', await run('S.tab +
 expect('OBJ4 rule step says the survival answer is not a check', await run(`document.querySelector('.stage:not(.is-leaving)').textContent.includes('The Objective 3 survival answer is not one of these checks.')`), true);
 
 // 7 · CR05: funding is labelled by period, never "money available"
-await go('obj2', 4);
+await go('obj2', 3);
 expect('OBJ2 money in each year at RM25/t, 100%', await text('.stage:not(.is-leaving) [data-out="moneyYear"]'), 'RM 1,521.0 mn');
 expect('CR05 no "Money available" wording', await run(`!document.body.innerText.includes('Money available')`), true);
+
+await go('obj2', 4);
+expect('OBJ2 the test button sits on the starting-money step', await run(`Boolean(document.querySelector('.stage:not(.is-leaving) .stage-body [data-tab="obj3"][data-step="4"]'))`), true);
+await click('.stage:not(.is-leaving) .stage-body [data-tab="obj3"]'); await sleep(900);
+expect('OBJ2 the test button opens the Objective 3 answer', await run('S.tab + ":" + S.step.obj3'), 'obj3:4');
 
 // 8 · CR10: Lottie instances settle to what is mounted
 await go('decision', 3); await sleep(600);
@@ -281,7 +286,7 @@ await shot('obj1-after-swipe', false);
 // Developer · CR07: a collapsed card's inputs are not reachable
 const live = sel => '.stage:not(.is-leaving) ' + sel;
 const cardBy = title => "[...document.querySelectorAll('.stage:not(.is-leaving) .dcard')].find(c => c.textContent.includes('" + title + "'))";
-await go('obj2', 4); await sleep(500);
+await go('obj2', 3); await sleep(500);
 await click(live('[data-stack-toggle]')); await sleep(700);
 expect('CR07 WPL input inert while its card is collapsed', await run("Boolean(document.querySelector('.stage:not(.is-leaving) [data-range=\"wplCpo\"]').closest('[inert]'))"), true);
 await run("document.querySelector('.stage:not(.is-leaving) [data-range=\"wplCpo\"]').focus()");
@@ -352,7 +357,7 @@ await run(`THEME.choose('system')`); await sleep(500);
 // 12 · Phones: status stays readable, no overlap, no horizontal scroll
 for (const width of [375, 320]) {
   await size(width, 800);
-  await go('obj2', 4); await sleep(600);
+  await go('obj2', 3); await sleep(600);
   await shot(`mobile-${width}-obj2-compare`);
   expect(`${width}px snapshot status visible`, await run(`(() => { const s = document.querySelector('.status .status-short'); return Boolean(s && s.offsetWidth > 0); })()`), true);
   expect(`${width}px compare cells do not overflow`, await run(`[...document.querySelectorAll('table.compare tbody td, table.compare tbody th')].filter(el => el.scrollWidth > el.clientWidth + 1).length`), 0);
@@ -639,6 +644,14 @@ await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 
 expect('Origins: on a phone a tap opens it', await run('NUMTRACE.isOpen()'), true);
 expect('Origins: on a phone it fits the screen width', await run(`(() => { const r = document.querySelector('.nt-inner').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })()`), true);
 await run('NUMTRACE.close(); true');
+// an amount carried from an earlier step shows how it was built, and the pieces add up to the saved figure
+const built = (tab, step, sel, token) => run(`(() => { goTab('${tab}', { instant: true, step: ${step} }); const el = document.querySelector('.stage:not(.is-leaving) ${sel}'); return el ? NUMTRACE.resolve('${token}' || el.textContent, el).cards.map(c => c.title).join('|') : 'no element'; })()`);
+expect('Origins: savings show the yearly build-up', (await built('obj2', 2, '[data-out="paidSavings"]', '')).includes('Average of all the years'), true);
+const worked = await run(`(() => { goTab('obj3', { instant: true, step: 0 }); const el = document.querySelector('.stage:not(.is-leaving) .stage-body'); return NUMTRACE.resolve('RM 1,000 mn', el).cards.map(c => c.title).join('|'); })()`);
+expect('Origins: the worked month explains its income and its support', worked.includes('monthly income') && worked.includes('3 · Support paid that month'), true);
+expect('Origins: the fund limit shows the 12 months behind the drawdown', (await built('obj4', 3, '.stage-body', 'RM 693 mn')).includes('Average of the 12 months'), true);
+expect('Origins: mean cost shows its two steps', (await built('obj4', 4, '[data-out="mMean"]', '')).includes('2 · Mean cost'), true);
+expect('Origins: the 95th percentile shows its two steps', (await built('obj4', 4, '[data-out="mP95"]', '')).includes('2 · 95th percentile cost'), true);
 await send('Emulation.setTouchEmulationEnabled', { enabled: false });
 await size(1440);
 }

@@ -16,7 +16,7 @@ const ART = (() => {
   const SCENES = {
     obj1: ['pump', 'palm', 'balance', 'cross', 'signal'],
     obj3: ['fundflow', 'oilcase', 'period', 'share', 'survive'],
-    obj2: ['levy', 'production', 'savings', 'seed', 'compare'],
+    obj2: ['levy', 'production', 'savings', 'compare', 'seed'],
     obj4: ['balance', 'fundcheck', 'stamp', 'ladder', 'swings', 'b30'],
     decision: ['balance', 'fundcheck', 'stamp', 'blend']
   };

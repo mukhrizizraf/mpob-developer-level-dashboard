@@ -192,7 +192,8 @@ table.compare tr.is-ref > * { color: var(--muted); }
 }
 
 /* Funding mix: values live in the legend; a segment shows its label only when it fits. */
-.stack > i.tight { color: transparent; }
+.stack > i[data-grow] { white-space: normal; line-height: 1.2; }  /* a value wraps rather than being cut */
+.stack > i.tight { min-width: 46px; padding: 0 2px; justify-content: center; text-align: center; font-size: 12px; }
 .legend-values { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
 .legend-values span::before { margin-right: 8px; }
 

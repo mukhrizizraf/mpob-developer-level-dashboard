@@ -125,3 +125,11 @@ test('number origins only reads: it writes no setting and keeps to the agreed te
   assert.ok(!/price gap|price signal|price check/i.test(code), 'one term: viability gap');
   assert.ok(!/\u2014/.test(code));
 });
+
+test('every script in the built page compiles', async () => {
+  const { Script } = await import('node:vm');
+  const html = readFileSync(new URL(page, import.meta.url), 'utf8');
+  const scripts = [...html.matchAll(/<script(?![^>]*json)[^>]*>([\s\S]*?)<\/script>/g)];
+  assert.ok(scripts.length > 0);
+  for (const [, code] of scripts) new Script(code);
+});

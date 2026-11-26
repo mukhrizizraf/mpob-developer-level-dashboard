@@ -139,7 +139,7 @@ const NUMTRACE = (() => {
     calc('CPO production', [term('Base', `${num(A.annualCpoProductionMt).toFixed(3)} mn t`, 'Σ column K ÷ 1,000', 'k'), term('Share of base', `${S.productionPct}%`, 'your slider')], ['×'], term('Production', `${c.f.productionMt.toFixed(3)} mn t`, 'fundingAmounts', 'res'))], links: [['tot:K', 't:k', '', 'sum of 12 months']] });
   const bslFact = (c, f = c.f, rate = sharedControls().bslRate) => ex({ what: 'BSL income is the rate per tonne of CPO times the tonnes produced in a year.', rail: ['xl', 'py', 'snap', 'js', 'ui'], src: ['rq3_bsl'], cards: [prodCard(),
     calc('BSL income', [term('BSL rate', rmT(rate), rate === DEFAULTS.bslRate ? 'MODEL SETTINGS C11' : 'your value'), term('CPO production', `${f.productionMt.toFixed(3)} mn t`, 'column K', 'k')], ['×'], term('BSL income a year', rmMn(f.bslRevenue, 1), 'fundingAmounts', 'res'))], links: [['tot:K', 't:k', '', 'sum of 12 months']] });
-  const savingsAnnualFact = () => ex({ what: 'For each month, the positive part of the viability gap (column J) times the monthly B20 tonnes. The yearly totals are averaged over all calendar years in the data.', kind: 'saved', rail: ['xl', 'py', 'snap', 'ui'], src: ['rq3_financing'], cards: [madeNote('rq3_financing')] });
+  const savingsAnnualFact = () => ex({ what: 'For each month, the positive part of the viability gap (column J) times the monthly B20 tonnes. The yearly totals are averaged over all calendar years in the data.', kind: 'saved', rail: ['xl', 'py', 'snap', 'ui'], src: ['rq3_financing'], cards: [calc('Modelled yearly savings', [term('Source', 'viability gap, column J')], [], term('Modelled yearly savings', rmMn(SAVINGS_ANNUAL, 2), 'rq3_financing', 'res')), madeNote('rq3_financing')] });
   const savingsFact = (c, f = c.f, share = S.capture) => ex({ what: 'The share of savings paid in, times the modelled yearly savings.', rail: ['py', 'snap', 'js', 'ui'], src: ['rq3_financing'], cards: [
     calc('Savings paid in', [term('Share paid in', pct(share, 0), same(share, BASE_CAPTURE) ? 'MODEL SETTINGS C12' : 'your value'), term('Modelled yearly savings', rmMn(SAVINGS_ANNUAL, 2), 'rq3_financing')], ['×'], term('Savings paid in', rmMn(f.paidSavings, 1), 'fundingAmounts', 'res'))] });
   const exportFact = () => {
@@ -162,7 +162,7 @@ const NUMTRACE = (() => {
   const fundFact = (value, onPage) => ex({ what: onPage || !same(value, DEFAULTS.fund) ? 'The fund balance you entered. It is not calculated from Objective 2.' : 'The proposed starting money, used as the opening fund balance because the fund does not exist yet. It is not calculated from Objective 2.', kind: onPage || !same(value, DEFAULTS.fund) ? 'setting' : 'fixed', rail: onPage || !same(value, DEFAULTS.fund) ? ['ui'] : ['py', 'snap', 'ui'], src: ['decision_snapshot'], cards: [calc('Check 2 · fund', [term('Fund balance', rmMn(value), onPage ? 'this page' : 'slider'), term('Limit', rmMn(FUND_LIMIT, 2), 'multiple × drawdown')], ['must be above'], term(value > FUND_LIMIT ? 'Pass' : 'Fail', value > FUND_LIMIT ? 'Above the limit' : 'Not above the limit', 'strictly greater', 'res', value > FUND_LIMIT ? 'good' : 'bad'))] });
   const limitFact = () => ex({ what: 'The limit is the fund safety multiple times the recent average monthly drawdown from the back-test. It stays fixed until a reviewed refresh.', kind: 'saved', rail: ['xl', 'py', 'snap', 'js', 'ui'], src: ['model_assumptions'], cards: [settingCell('MODEL SETTINGS', 'C15', 'Fund safety multiple', 'The record of the reviewed settings'),
     calc('The fund limit', [term('Fund safety multiple', String(num(A.fundSafetyMultiple)), 'MODEL SETTINGS C15'), term('Recent average drawdown', rmMn(A.rolling12AvgB20DrawdownRmMn, 2), 'rq4 back-test')], ['×'], term('Fund limit', rmMn(FUND_LIMIT, 2), 'model.js · policyState', 'res'))] });
-  const drawdownFact = () => ex({ what: 'The saved average monthly support over the last 12 months of the back-test. It is computed in rq4_mandate_rule.py and saved as rolling12AvgB20DrawdownRmMn.', kind: 'saved', rail: ['xl', 'py', 'snap', 'ui'], src: ['model_assumptions'], cards: [madeNote('model_assumptions')] });
+  const drawdownFact = () => ex({ what: 'The saved average monthly support over the last 12 months of the back-test. It is computed in rq4_mandate_rule.py and saved as rolling12AvgB20DrawdownRmMn.', kind: 'saved', rail: ['xl', 'py', 'snap', 'ui'], src: ['model_assumptions'], cards: [calc('Recent average drawdown', [term('Source', 'last 12 back-test months')], [], term('Recent average drawdown', rmMn(A.rolling12AvgB20DrawdownRmMn, 2), 'rq4 back-test', 'res')), madeNote('model_assumptions')] });
   const runFact = (id, label, key) => {
     const pick = fundPick(id);
     if (!pick.row) return ex({ what: 'This mix of money has no saved run, so no result is shown. Results are never interpolated.', rail: ['ui'] });
@@ -371,6 +371,7 @@ const NUMTRACE = (() => {
       const what = `A setting of case ${id}, ${s.name}, in v3_config.py SCENARIOS. The cases are selected, not forecasts.`;
       K(`case${id}`, [`USD ${s.brentTarget}/bbl`, `USD ${s.brentTarget}`, `${s.volatility.toFixed(2)}×`, ...(s.jump ? [`${s.jump}%`, `+${s.jump}%`] : []), ...(s.dropTo ? [`USD ${s.dropTo}/bbl`, `USD ${s.dropTo}`] : []), ...(s.reversionMonths ? [`${s.reversionMonths} mo`] : []), ...(s.cpoRise ? [`${s.cpoRise > 0 ? '+' : '−'}${Math.abs(s.cpoRise)}%`, `${Math.abs(s.cpoRise)}%`] : [])], what, { rail: ['py', 'js', 'ui'], when: x => S.tab === 'obj3' && (x.label.includes(s.name) || x.near.includes(s.name) || (id === 'E' && /crash/i.test(x.near))) });
     }
+    add('pct95', ['95'], () => ex({ what: 'The 95th percentile: sort the 2,000 five-year totals from cheapest to dearest, and 95 of every 100 are at or below this one. It is a choice made in the model code, not a result.', kind: 'fixed', rail: ['py', 'ui'] }), { when: () => S.tab === 'obj4' });
     return F;
   }
   const reductionFact = (blend, vol, value) => ex({ what: `How much smaller the rule's monthly cost swing is than fixed ${blend}. In the pipeline the fixed-blend series is the rule's own cost series scaled by the blend ratio.`, kind: 'saved', rail: ['xl', 'py', 'snap', 'js', 'ui'], src: ['rq4_summary'], cards: [
@@ -412,7 +413,7 @@ const NUMTRACE = (() => {
     cards.push(madeNote(id));
     return ex({ what: `Saved value. Column “${col}” of the snapshot table ${id}. ${MADE[id] ?? ''}`, kind: 'saved', rail: stationsOf(id), src: [id], cards });
   }
-  const HEADER_COL = { '6 months': /p6|survive/i, 'Full period': /solvency/i, Share: /capture/i, Months: /horizon/i, Trace: /statistic/i, '5% crit.': /critical/i, Lags: /kArDiff/i, Null: /nullRank/i, Rank: /selectedRank/i, Mean: /mean\)/i, P95: /p95/i, 'σ': /sigma/i, 'Sw/yr': /switches/i, 'CPO': /CPO/i, 'End fund': /end fund/i, Brent: /brent/i, 'Coef.': /coefficient/i, p: /p-value/i, '95% CI': /^CI/i, Revenue: /revenue/i, CV: /cv/i, Burden: /burden/i, Rate: /rate/i, 'Amount tested': /F0/i, Levy: /BSL|levy/i, 'Median end': /median_end/i, 'CVaR 95%': /cvar/i, Value: /^value$/i, 'RM/t': /rmTonne/i, 'Money raised': /revenue/i, 'Income swings (CV, lower is steadier)': /cv/i, 'Cost to growers': /burden/i, 'Diesel (MOPS)': /mops/i, 'Break-even CPO': /break-even/i, 'MOPS': /mops/i, 'PME': /pme/i, 'Gap': /viability/i, 'CPO price': /cpo/i };
+  const HEADER_COL = { '6 months': /p6|survive/i, 'Full period': /solvency/i, Share: /capture/i, Months: /horizon/i, Trace: /statistic/i, '5% crit.': /critical/i, Lags: /kArDiff/i, Null: /nullRank/i, Rank: /selectedRank/i, Mean: /mean\)/i, '95th percentile': /p95/i, 'σ': /sigma/i, 'Sw/yr': /switches/i, 'CPO': /CPO/i, 'End fund': /end fund/i, Brent: /brent/i, 'Coef.': /coefficient/i, p: /p-value/i, '95% CI': /^CI/i, Revenue: /revenue/i, CV: /cv/i, Burden: /burden/i, Rate: /rate/i, 'Amount tested': /F0/i, Levy: /BSL|levy/i, 'Median end': /median_end/i, 'CVaR 95%': /cvar/i, Value: /^value$/i, 'RM/t': /rmTonne/i, 'Money raised': /revenue/i, 'Income swings (CV, lower is steadier)': /cv/i, 'Cost to growers': /burden/i, 'Diesel (MOPS)': /mops/i, 'Break-even CPO': /break-even/i, 'MOPS': /mops/i, 'PME': /pme/i, 'Gap': /viability/i, 'CPO price': /cpo/i };
   const matchCol = (row, p, token, x = {}) => {
     const keys = Object.keys(row);
     const hits = keys.filter(k => colOk(k, p) && near(row[k], p, k));
@@ -610,6 +611,74 @@ const NUMTRACE = (() => {
     if (skipped.includes(step)) return 'Developer level only';
     return `Also on the User level · ${tabById(S.tab).label} step ${step + 1 - skipped.filter(k => k < step).length}`;
   }
+  /* ── An amount carried from an earlier step: how it was built, added under whichever sum uses it ── */
+  function originsOf(cards, el) {
+    const used = cards.filter(c => c.type === 'calc').flatMap(c => [...c.terms, c.res]);
+    const has = (label, value) => used.some(t => label.test(t.l) && [0, 1, 2].some(d => canon(t.v ?? '') === canon(rmMn(value, d))));
+    const out = [], add = (card, say) => out.push([card, say]);
+    const rate = FIXED_RATE, levyRate = num(FIN('Export-point levy')['Rate (RM/t)']);
+    const sources = FIXED_EXPORT + FIXED_PROD + rate * K_SUM();
+    if (has(/^Income$/, sources / 12)) add(calc('Where the monthly income comes from', [term('Export-point levy', rmMn(FIXED_EXPORT, 2), 'OBJ2'), term('Production tax', rmMn(FIXED_PROD, 2), 'OBJ2'), term('BSL', rmMn(rate * K_SUM(), 2), 'OBJ2'), term('Months', '12')], ['+', '+', '÷'], term('Income each month', rmMn(sources / 12, 2), 'no savings this month', 'res')),
+      `The monthly income is the three sources from Objective 2, ${rmMn(sources, 2)} a year, divided by 12.`);
+    const end = WB.months.slice(-1)[0], gapNow = num(end.v.J), diesel = lastN(12, 'Q') / 12, b20t = diesel * 1000 * .2 * .88;
+    if (has(/^Support$/, -gapNow * b20t / 1e6)) {
+      add(calc('1 · Viability gap, from Objective 1', [term('Diesel price (MOPS)', rmT(num(end.v.H), 2), `Excel H${end.row}`), term('Biodiesel cost (PME)', rmT(num(end.v.I), 2), `Excel I${end.row}`)], ['−'], term('Viability gap', signedRmT(gapNow), end.p, 'res', 'bad')),
+        `The ${rmT(-gapNow, 2)} is the April viability gap from Objective 1, diesel price minus biodiesel cost. It is negative, so biodiesel costs more.`);
+      add(calc('2 · Biodiesel tonnes in one month', [term('Diesel used a month', `${fx(diesel, 2)} mn litres`, 'column Q, 12-month average'), term('Blend', '20%', 'B20'), term('Weight', '0.88 t', 'per 1,000 litres')], ['×', '×'], term('Biodiesel a month', `${fx(b20t, 0)} t`, 'not diesel: the B20 share', 'res')),
+        `The ${fx(b20t, 0)} tonnes is not the diesel itself. It is average monthly diesel use, times the 20 percent blend, turned from litres into tonnes.`);
+      add(calc('3 · Support paid that month', [term('Shortfall per tonne', rmT(-gapNow, 2), 'step 1'), term('Tonnes', `${fx(b20t, 0)} t`, 'step 2')], ['×'], term('Support', rmMn(-gapNow * b20t / 1e6, 2), 'money leaving the fund', 'res')),
+        `Shortfall times tonnes gives ${rmMn(-gapNow * b20t / 1e6, 2)} of support.`);
+    }
+    if (has(/export/i, FIXED_EXPORT)) add(calc('Where the export-point levy comes from', [term('Rate', rmT(levyRate), 'placeholder'), term('Palm oil exports', `${L_SUM().toFixed(3)} mn t`, 'Σ column L, last 12 months')], ['×'], term('A year', rmMn(FIXED_EXPORT, 2), 'rq3_financing', 'res')),
+      `The export-point levy is the rate times the last 12 months of palm oil exports, column L.`);
+    if (has(/production tax|^BSL/i, FIXED_PROD)) add(calc('Where the production tax and BSL come from', [term('Rate', rmT(rate), 'each'), term('CPO production', `${K_SUM().toFixed(3)} mn t`, 'Σ column K, last 12 months')], ['×'], term('A year, each', rmMn(FIXED_PROD, 2), 'rq3_financing', 'res')),
+      `The production tax and the BSL use the last 12 months of crude palm oil production, column K.`);
+    if (has(/saving/i, SAVINGS_ANNUAL)) {
+      const tonnes = lastN(12, 'Q') * .2 * .88 / 1000 / 12, years = {}; // monthly B20 volume, mn t, as rq3_financing.py
+      for (const m of WB.months) { const y = String(m.p).slice(0, 4); years[y] = (years[y] ?? 0) + Math.max(num(m.v.J), 0) * tonnes; }
+      const list = Object.entries(years), total = list.reduce((a, [, v]) => a + v, 0), paid = list.filter(([, v]) => v > 0), top = Math.max(...paid.map(([, v]) => v));
+      if (Math.abs(total / list.length - SAVINGS_ANNUAL) < .01) { // never show a breakdown that does not add up to the saved figure
+        const last = WB.months.slice(-1)[0].p, months = WB.months.filter(m => String(m.p).startsWith(String(last).slice(0, 4))).length;
+        add({ type: 'bars', title: 'Savings in each year · RM mn', items: paid.map(([y, v]) => ({ l: y, v: fx(v, 2), p: v / top, t: 'good' })), foot: `The other ${list.length - paid.length} years had no month with a positive viability gap, so they count as 0.` },
+          `Where do the savings come from? Each month with a positive viability gap, the gap is multiplied by the B20 tonnes. Only ${paid.length} of ${list.length} years had any.`);
+        add(calc('Average of all the years', [term('All years added', rmMn(total, 2)), term('Years', String(list.length), `${last.slice(0, 4)} has ${months} months only`)], ['÷'], term('Modelled yearly savings', rmMn(SAVINGS_ANNUAL, 2), 'rq3_financing', 'res')),
+          `Add the years, then divide by ${list.length}. That gives ${rmMn(SAVINGS_ANNUAL, 2)} a year.`);
+      }
+    }
+    const stress = el.closest?.('[data-out="mMean"], [data-out="mP95"]')?.dataset.out;
+    if (el.closest?.('[data-out="mCpo"]')) add(calc('CPO absorbed · how it is counted', [term('Diesel used a month', `${fx(lastN(12, 'Q') / 12, 2)} mn litres`, 'column Q, 12-month average'), term('Blend that month', 'B15, B20 or B30', 'chosen by the rule'), term('Weight', '0.88 t', 'per 1,000 litres')], ['×', '×'], term('Blended tonnes', 'added over 60 months', 'then averaged over 2,000 paths', 'res'), 'This counts tonnes of biodiesel blended. It is not converted to tonnes of crude palm oil.'),
+      'This is the biodiesel blended over five years, at B15, B20 or B30, averaged over the two thousand paths. It counts biodiesel tonnes, not converted back to crude palm oil.');
+    if (stress) {
+      add(calc('1 · Cost of one price path', [term('Shortfall each month', 'MOPS − PME, when negative', 'RM per tonne'), term('Biodiesel tonnes that month', 'B15, B20 or B30', 'chosen by the rule'), term('Months added', '60', '5 years')], ['×', '×'], term('Cost of that path', 'one total', 'months with no shortfall cost 0', 'res')),
+        'First, one possible five years of prices. In every month where biodiesel costs more than diesel, the shortfall is paid on the biodiesel tonnes of that month. Add all sixty months.');
+      add(stress === 'mMean'
+        ? calc('2 · Mean cost', [term('2,000 path totals added', 'sum'), term('Paths', '2,000')], ['÷'], term('Mean cost', 'the average', 'rq4_mandate_rule.py', 'res'))
+        : calc('2 · 95th percentile cost', [term('2,000 path totals', 'sorted', 'cheapest to dearest'), term('Point taken', '95 of every 100', 'about path 1,900')], ['→'], term('95th percentile cost', '100 paths cost more', 'rq4_mandate_rule.py', 'res')),
+        stress === 'mMean' ? 'Then do that for two thousand paths, and take the average.' : 'Then sort the two thousand totals from cheapest to dearest. The ninety fifth percentile is the cost that ninety five of every hundred paths stay under. It is a bad case, not the worst case.');
+    }
+    if (has(/drawdown/i, num(A.rolling12AvgB20DrawdownRmMn))) {
+      // The back-test of rq4_mandate_rule.py, run again here only to show which months and blends make up the average.
+      const levy = (rate * K_SUM() + FIXED_EXPORT + FIXED_PROD) / 12, paidOut = [], months = [];
+      let fund = num(A.seedCapitalRmMn);
+      for (const m of WB.months) {
+        const gap = num(m.v.J), size = num(m.v.Q) * .88 / 1000; // all diesel that month, mn t
+        const recent = paidOut.slice(-12), usual = recent.length ? recent.reduce((a, v) => a + v, 0) / recent.length : Math.max(-gap, 0) * size * .2;
+        const safe = fund > num(A.fundSafetyMultiple) * usual;
+        const blend = gap > 0 && safe ? 30 : gap < -500 && !safe ? 15 : 20;
+        const cost = Math.max(-gap, 0) * size * blend / 100;
+        fund = Math.max(0, fund + Math.max(gap, 0) * size * blend / 100 + levy - cost);
+        paidOut.push(cost); months.push({ p: String(m.p), blend, cost });
+      }
+      const last = months.slice(-12), total = last.reduce((a, m) => a + m.cost, 0), top = Math.max(...last.map(m => m.cost)), low = last.filter(m => m.blend === 15).length;
+      if (Math.abs(total / 12 - num(A.rolling12AvgB20DrawdownRmMn)) < .01) {
+        add({ type: 'bars', title: 'Support paid in each of the last 12 months · RM mn', items: last.map(m => ({ l: m.p, v: `${fx(m.cost, 2)} · B${m.blend}`, p: m.cost / top, t: m.blend === 15 ? 'bad' : '' })), foot: `Each month: the shortfall per tonne × that month's biodiesel tonnes at the blend shown. ${low} of the 12 months were at B15.` },
+          `The back-test pays support in each month. These are the last 12 months. ${low} of them were at B15, not B20.`);
+        add(calc('Average of the 12 months', [term('12 months added', rmMn(total, 2)), term('Months', '12')], ['÷'], term('Recent average drawdown', rmMn(total / 12, 2), 'rq4 back-test', 'res')),
+          `Add the 12 months and divide by 12. That gives ${rmMn(total / 12, 2)}.`);
+      }
+    }
+    return out;
+  }
   function finish(info, el) {
     const cards = (info.cards ?? []).filter(Boolean);
     let lines = info.lines;
@@ -621,6 +690,7 @@ const NUMTRACE = (() => {
       const sum = kept.findIndex(c => c.type === 'calc');
       if (sum >= 0) lines.push({ say: sumWords(kept[sum]), card: sum, rail: info.rail, spokenOnly: true });
     }
+    for (const [card, say] of originsOf(cards, el)) { cards.push(card); lines = [...lines, { say, card: cards.length - 1, rail: ['xl', 'py', 'ui'] }]; }
     info = { ...info, where: whereShown(el) };
     const quiet = el.closest?.('.control-meta, .chart, [data-chart]') || (el.closest?.('.dstack') && el.closest?.('td') && ['saved', 'workbook'].includes(info.kind)) || info.kind === 'unknown';
     return { ...info, cards, lines, auto: !quiet };
@@ -821,6 +891,7 @@ const NUMTRACE = (() => {
     const on = line.card >= 0 ? cardEls[line.card] : null;
     if (on) { cardEls.forEach(c => { c.classList.toggle('nt-now', c === on); c.classList.toggle('nt-dim', c !== on); }); on.scrollIntoView({ block: 'nearest', behavior: RM_() ? 'auto' : 'smooth' }); on.querySelectorAll('.nt-xl td.hl').forEach(td => { if (!RM_()) td.animate([{ outlineWidth: '2px' }, { outlineWidth: '5px', backgroundColor: 'var(--nt-origin)' }, { outlineWidth: '2px' }], { duration: 900, easing: 'ease-out' }); }); }
     else { const p = panel.querySelector(`.nt-line[data-line="${i}"]`); p?.scrollIntoView({ block: 'nearest', behavior: RM_() ? 'auto' : 'smooth' }); }
+    if (!RM_()) on?.querySelectorAll('.nt-fill').forEach((f, n) => f.animate([{ transform: 'scaleX(0)' }, {}], { duration: 700, delay: n * 220, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
     if (line.rail?.length) setRail(new Set([...line.rail, 'ui']));
     const eq = on?.classList.contains('calc') ? on.querySelector('.nt-eq') : null;
     if (eq) eq.classList.add('nt-seq');
@@ -950,6 +1021,7 @@ const NUMTRACE = (() => {
     inner.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.34,1.3,.64,1)' });
     // The sum lights up term by term, the way the guide does it in time with the voice.
     panel.querySelectorAll('.nt-cards .nt-term, .nt-cards .nt-op').forEach((p, i) => p.animate([{ opacity: .15, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 220, delay: 70 + i * 40, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+    panel.querySelectorAll('.nt-cards .nt-fill').forEach((p, i) => p.animate([{ transform: 'scaleX(0)' }, {}], { duration: 600, delay: 150 + i * 90, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
     panel.querySelectorAll('.nt-res').forEach(p => p.animate([{ transform: 'scale(.94)' }, { transform: 'none' }], { duration: 300, delay: 120, easing: 'cubic-bezier(.34,1.56,.64,1)' }));
   }
   function show(hit, info, now = false) {
