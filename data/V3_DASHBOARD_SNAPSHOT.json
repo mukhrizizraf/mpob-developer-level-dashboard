@@ -3175,7 +3175,7 @@
           "interpretation": "Conditional scenario using the latest 12-month average viability gap."
         },
         {
-          "dimension": "Industry: additional domestic palm biodiesel use",
+          "dimension": "Industry: additional domestic CPO use",
           "value": 0.928,
           "unit": "mn t/year",
           "interpretation": "Derived from recent diesel consumption and the B20-to-B30 blend increment."

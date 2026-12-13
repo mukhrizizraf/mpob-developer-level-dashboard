@@ -1015,7 +1015,7 @@ const TABS = [
           const fiscal = row('Fiscal'), industry = row('Industry'), green = row('Green'), ops = row('Operations');
           return `<div class="cards4">
             <div class="kcard" style="--k:var(--s2)"><span>Extra government support</span><strong>${rmMn(fiscal?.value)}</strong><small>per year, at the recent average gap</small></div>
-            <div class="kcard" style="--k:var(--s4)"><span>Extra biodiesel used at home</span><strong>${num(industry?.value).toFixed(2)} mn t</strong><small>per year</small></div>
+            <div class="kcard" style="--k:var(--s4)"><span>Extra CPO used at home</span><strong>${num(industry?.value).toFixed(2)} mn t</strong><small>per year</small></div>
             <div class="kcard" style="--k:var(--s6)"><span>Fossil diesel replaced</span><strong>${num(green?.value).toFixed(2)} bn L</strong><small>per year</small></div>
             <div class="kcard" style="--k:var(--s1)"><span>PME needed vs recent output</span><strong>${num(ops?.value).toFixed(2)}×</strong><small>above 1× means supply is short</small></div></div>`; },
         stack: () => [
