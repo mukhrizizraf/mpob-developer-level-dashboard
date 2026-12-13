@@ -108,7 +108,7 @@ const MATRIX = Q.rq4_matrix.rows.map(row => ({
   energy: row.Energy, geo: row.Geopolitics, ceiling: row.Ceiling, brent: num(row['Brent mean (USD/bbl)']),
   mean: num(row['Net fiscal cost 5y (RM mn, mean)']), p95: num(row['Net fiscal cost 5y (RM mn, p95)']),
   sigma: num(row['Fiscal cost sigma (RM mn)']), switches: num(row['Switches per year']),
-  cpo: num(row['CPO absorbed (mn t/5y)']), end: num(row['End fund median (RM mn)']),
+  cpo: num(row['Biodiesel blended (mn t/5y)']), end: num(row['End fund median (RM mn)']),
 }));
 
 const DEFAULTS = {
@@ -973,19 +973,19 @@ const TABS = [
             <div class="kcard" style="--k:var(--s2)"><span>Mean cost · 5 years</span><strong data-out="mMean"></strong><small>Average support paid over the 5 years</small></div>
             <div class="kcard" style="--k:var(--bad)"><span>95th percentile cost · 5 years</span><strong data-out="mP95"></strong><small>95 of 100 runs pay this much support or less</small></div>
             <div class="kcard" style="--k:var(--s3)"><span>Median final fund</span><strong data-out="mEnd"></strong></div>
-            <div class="kcard" style="--k:var(--s6)"><span>CPO absorbed</span><strong data-out="mCpo"></strong><small>Biodiesel blended at B15, B20 or B30, 5 years</small></div></div>
+            <div class="kcard" style="--k:var(--s6)"><span>Biodiesel blended</span><strong data-out="mCpo"></strong><small>At B15, B20 or B30, over 5 years</small></div></div>
             ${kv([['Switches per year', '<span data-out="mSwitch"></span>'], ['Brent mean', '<span data-out="mBrent"></span>'], ['Cost σ', '<span data-out="mSigma"></span>']])}
             <p class="note">Saved run: <b data-out="mRun"></b>.</p></div>`,
         stack: () => [
           { icon: 'scale', title: 'B20 vs B30 ceiling', src: 'rq4_matrix', body: () => tbl([
             { h: 'Metric', v: r => r[0] }, { h: 'B20', v: r => `<span data-out="cmp20_${r[1]}"></span>`, n: 1 }, { h: 'B30', v: r => `<span data-out="cmp30_${r[1]}"></span>`, n: 1 }],
-            [['Mean cost', 'mean'], ['95th percentile cost', 'p95'], ['Switches / year', 'switches'], ['CPO absorbed', 'cpo'], ['Median final fund', 'end']], { caption: 'B20 and B30 ceiling compared' })
+            [['Mean cost', 'mean'], ['95th percentile cost', 'p95'], ['Switches / year', 'switches'], ['Biodiesel blended', 'cpo'], ['Median final fund', 'end']], { caption: 'B20 and B30 ceiling compared' })
             + `<p class="note" data-show="p95Same"><b>The 95th percentile cost matches.</b> B30 runs only when the gap is positive, when no support is paid.</p>` },
           { icon: 'table', title: 'All 18 runs', src: 'rq4_matrix', body: () => tbl([
             { h: 'Energy', v: r => r.energy }, { h: 'Geopolitics', v: r => r.geo }, { h: 'Max', v: r => r.ceiling }, { h: 'Brent', v: r => fx(r.brent, 0), n: 1 },
             { h: 'Mean', v: r => fx(r.mean, 0), n: 1 }, { h: '95th percentile', v: r => fx(r.p95, 0), n: 1 }, { h: 'σ', v: r => fx(r.sigma, 0), n: 1 },
-            { h: 'Sw/yr', v: r => fx(r.switches, 2), n: 1 }, { h: 'CPO', v: r => fx(r.cpo, 2), n: 1 }, { h: 'End fund', v: r => fx(r.end, 0), n: 1 }], MATRIX, { hl: (r, i) => `hlmx_${i}`, cls: 'dense', caption: 'Five-year stress matrix' })
-            + `<p class="note">RM mn over 5 years · CPO mn t.</p>` },
+            { h: 'Sw/yr', v: r => fx(r.switches, 2), n: 1 }, { h: 'Biodiesel', v: r => fx(r.cpo, 2), n: 1 }, { h: 'End fund', v: r => fx(r.end, 0), n: 1 }], MATRIX, { hl: (r, i) => `hlmx_${i}`, cls: 'dense', caption: 'Five-year stress matrix' })
+            + `<p class="note">RM mn over 5 years · biodiesel mn t.</p>` },
           { icon: 'globe', title: 'Geopolitical runs', src: 'rq4_matrix', body: () => kv(GEO_RUNS.map(g => [g.label, `${g.note} · saved as “${g.anchor}”`]))
             + `<p class="note">The three runs need not rank the same way on every metric. They are not a probability scale.</p>` },
         ] },
@@ -1015,7 +1015,7 @@ const TABS = [
           const fiscal = row('Fiscal'), industry = row('Industry'), green = row('Green'), ops = row('Operations');
           return `<div class="cards4">
             <div class="kcard" style="--k:var(--s2)"><span>Extra government support</span><strong>${rmMn(fiscal?.value)}</strong><small>per year, at the recent average gap</small></div>
-            <div class="kcard" style="--k:var(--s4)"><span>Extra CPO used at home</span><strong>${num(industry?.value).toFixed(2)} mn t</strong><small>per year</small></div>
+            <div class="kcard" style="--k:var(--s4)"><span>Extra biodiesel used at home</span><strong>${num(industry?.value).toFixed(2)} mn t</strong><small>per year</small></div>
             <div class="kcard" style="--k:var(--s6)"><span>Fossil diesel replaced</span><strong>${num(green?.value).toFixed(2)} bn L</strong><small>per year</small></div>
             <div class="kcard" style="--k:var(--s1)"><span>PME needed vs recent output</span><strong>${num(ops?.value).toFixed(2)}×</strong><small>above 1× means supply is short</small></div></div>`; },
         stack: () => [
