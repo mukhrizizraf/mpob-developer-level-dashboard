@@ -63,6 +63,10 @@ if (inProject) {
   writeFileSync(at(originsPath), `${JSON.stringify({ fingerprint: String(snapshot.releaseFingerprint).slice(0, 12), guideBuilt, rail, scenes, workbook })}\n`);
 }
 const origins = existsSync(at(originsPath)) ? JSON.parse(read(originsPath)) : { fingerprint: '', rail: [], scenes: [], workbook: { file: trace.masterFile, headers: {}, months: [], settings: {} } };
+const proposalPages = {cost:'proposal-cost-p10.png',gap:'proposal-gap-p10.png',trace:'proposal-gap-p10.png',fund:'proposal-fund-p10.png',survival:'proposal-survival-p11.png',levy:'proposal-levy-p11.png',rule:'proposal-rule-p12.png',volatility:'proposal-volatility-p12.png'};
+origins.proposalImages = Object.fromEntries(Object.entries(proposalPages).filter(([,file]) => existsSync(at(`data/${file}`))).map(([key,file]) => [key, `data:image/png;base64,${readFileSync(at(`data/${file}`)).toString('base64')}`]));
+delete origins.proposalPage10;
+if (inProject) writeFileSync(at(originsPath), `${JSON.stringify(origins)}\n`);
 if (origins.fingerprint !== String(snapshot.releaseFingerprint).slice(0, 12)) origins.scenes = [];
 const stripExports = source => source.replace(/^export\s+/gm, '');
 const lottiePlayer = read(`${lottieDir}/lottie-light-5.13.0.mjs`).replace(/^export \{ lottie as default \};\s*$/m, 'window.lottie = lottie;');

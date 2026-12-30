@@ -127,16 +127,43 @@ const NUMTRACE = (() => {
   const source = key => evidence?.sources[key];
   const proposal = key => {
     const ref = evidence?.proposal[key];
-    return ref && note('Revised proposal \u00b7 Methodology', '<p>' + e(ref[0]) + '</p><p><b>' + e(ref[1]) + '</b></p><p>' + e(ref[2]) + '</p>');
+    const page = {cost:10,gap:10,trace:10,fund:10,survival:11,levy:11,rule:12,volatility:12}[key];
+    const image = DATA.proposalImages?.[key];
+    const picture = image ? `<p>Proposal excerpt · page ${page} of 20</p><a href="${image}" download="proposal-page-${page}.png" aria-label="Download proposal page ${page} excerpt"><img class="nt-proposal-image" src="${image}" alt="Proposal excerpt, page ${page}"></a><p class="small">Select the image to download it. Source: Borang Permohonan Geran MPOB-UKM__REVISED.docx.</p>` : '';
+    return ref && note('Proposal \u00b7 Methodology', '<p>' + e(ref[0]) + '</p><p><b>' + e(ref[1]) + '</b></p><p>' + e(ref[2]) + '</p>' + picture);
   };
-  const showSource = (id, key, what, cards = [], reference = key, links = []) => {
+  const regressionTable = () => table('OLS-HAC regression · saved coefficients', ['Variable','Coefficient','p-value','5%'],
+    Q.rq1_coefficients.rows.map(r => [e(({const:'Constant',cpo_lag1:'CPO (t−1)',meoh_rm:'Methanol',gly_rm:'Glycerol'})[r.Variable] ?? r.Variable),
+      fx(r.Coefficient,4), r['p-value'] == null ? 'Not available' : Number(r['p-value']) === 0 ? '&lt;0.0001' : fx(r['p-value'],4), String(r.Sig ?? '').includes('**') ? 'Significant' : 'Not significant']),
+    null, 'HAC standard errors; saved p-values are rounded. Simulated PME costs; significance does not independently validate the model.');
+  const calibrationCards = key => {
+    const c = evidence?.calibration;
+    if (!c) return [];
+    const rows = [['MOPS/USD intercept',fx(c.mops_intercept_usd,4)],['MOPS/USD slope on Brent',fx(c.mops_slope_usd,4)]];
+    if (key === 'prices') rows.push(['Simulated PME intercept',fx(c.pme_intercept,4)],['Simulated PME slope on CPO',fx(c.pme_slope_cpo,4)],['CPO annual volatility',fx(c.cpo_sigma,4)],['Brent annual volatility',fx(c.brent_sigma,4)]);
+    return [table('Calibrated price relationships', ['Parameter','Python value'], rows),
+      note('How Python estimates these values', '<p>MOPS/USD = intercept + slope × Brent. Python fits this straight line to the master history. The fund simulation separately fits PME = intercept + slope × CPO; it is a reduced-form simulation relationship, distinct from the three-input cost regression.</p><p class="small">Source: codex_pipeline/rq2_bsf_resilience.py, calibrate(); break-even uses the corresponding fit in rq1_apm_bio.py. The master PME and MOPS inputs are simulated.</p>')];
+  };
+  const showSource = (id, key, what, cards = [], reference = key, links = [], referenceFirst = false) => {
     const code = source(key);
     const ref = proposal(reference);
     const includesSheet = cards.some(c => c?.type === 'cells');
     const rail = [...(includesSheet ? ['xl'] : []), 'py', 'snap', 'ui'];
     const lines = [{ say: what, card: -1, rail }];
     const body = cards.filter(Boolean);
-    if (ref) body.push(ref);
+    if (key === 'prices' || key === 'breakEven') body.push(...calibrationCards(key));
+    const method = {cost:`Python uses ${META.sampleSize} observations and fits PME on lagged CPO, methanol and glycerol by ordinary least squares. HAC standard errors use up to 12 lags.`,
+      gap:'The viability gap is diesel benchmark minus biodiesel cost.',
+      levy:'Python multiplies the latest 12-month CPO production by the selected levy rate. The rate is a scenario assumption.',
+      fund:'Python adds savings and assumed revenue to the prior balance, subtracts support and floors the balance at zero.',
+      survival:'Python counts the proportion of simulated paths whose fund remains positive throughout the chosen period.',
+      rule:'The model checks the viability gap, fund threshold and B30 approval. B15 is a proposed safeguard.',
+      volatility:'The dashboard compares monthly backtest costs with scaled fixed-blend costs; this differs from the annual volatility stated in the proposal.',
+      trace:'Python computes a Johansen diagnostic; it does not determine the mandate decision.',
+      breakEven:'Python fits a diesel benchmark relationship to Brent and exchange rate, then solves the fitted PME equation for the break-even CPO price.',
+      prices:'Python calibrates price changes and reduced-form price relationships from the master history; it then simulates the scenario paths.'}[key];
+    if (method) lines.push({say:method,card:-1,rail:['py']});
+    if (ref) { if (referenceFirst) body.unshift(ref); else body.push(ref); lines.push({say:'Proposal context and dashboard changes: ' + evidence.proposal[reference][2],card:referenceFirst ? 0 : body.length-1,rail:['snap']}); }
     if (code) {
       lines.push({ say: 'The Python source is ' + code.file.split('/').at(-1) + '.', card: body.length, rail: ['py'] });
       body.push(code);
@@ -158,7 +185,7 @@ const NUMTRACE = (() => {
     if (!row) return unavailable('No matching Python record for this setting.');
     const entries = Object.entries(row).filter(([, v]) => v != null && typeof v !== 'object');
     const card = table(Q[id].source.label, ['Field', 'Python value'],
-      entries.map(([k,v]) => [e(k), e(raw(v))]), entries.findIndex(([k]) => k === field));
+      entries.map(([k,v]) => [e(k), id === 'rq1_coefficients' && k === 'p-value' && Number(v) === 0 ? '&lt;0.0001' : e(raw(v))]), entries.findIndex(([k]) => k === field));
     const key = id === 'rq3_financing' && /Savings/i.test(row.Instrument) ? 'savings' : cases[id];
     let explanation = Q[id].source.label + '.';
     if (id === 'rq2_scenarios_9m' || id === 'rq2_scenarios_60m' || id === 'rq2_fund_grid' || id === 'rq2_capture') {
@@ -213,7 +240,7 @@ const NUMTRACE = (() => {
     const [k,a,b,g] = evidence.base.coefficients;
     const v = record.objective.values;
     const initial = ['cpoLag','methanol','glycerol'].every(key => same(v[key],evidence.base.defaults[key]));
-    const cards = [initial ? costCells() : null, calc('Estimated PME \u00b7 RM per tonne', [
+    const cards = [regressionTable(), initial ? costCells() : null, calc('Estimated PME \u00b7 RM per tonne', [
       term('Constant', fx(k,4)), term('Lagged CPO', fx(a,4) + ' \u00d7 ' + raw(v.cpoLag), 'D', 'cpo'),
       term('Methanol', fx(b,4) + ' \u00d7 ' + raw(v.methanol), 'E', 'me'), term('Glycerol', fx(g,4) + ' \u00d7 ' + raw(v.glycerol), 'F', 'gl')
     ], ['+','+','+'], term('Fitted PME', rmT(record.fitted,2), 'Python', 'res')),
@@ -308,6 +335,9 @@ const NUMTRACE = (() => {
     const x = context(el,token);
     const named = info => ({value:token, name:x.label, ...info});
     if (!evidence) return named(unavailable('Run the study to generate Python explanations for this workbook.'));
+    const equationKey = el.closest('[data-proposal-equation]')?.dataset.proposalEquation;
+    if (equationKey && evidence.proposal[equationKey]) return named(showSource(equationKey === 'cost' ? 'rq1_coefficients' : null,equationKey,
+      equationKey === 'cost' ? 'The proposal specifies the pricing equation. The current OLS regression omits a separate operating-cost term; its estimated coefficients and p-values are shown here.' : 'The proposal excerpt and the dashboard calculation are shown here.', equationKey === 'cost' ? [regressionTable()] : [], equationKey, [], true));
     const id = x.queries[0];
     const ref = el.closest('td')?.querySelector('small')?.textContent?.trim()?.match(/^([A-Z])(\d+)$/);
     if (ref && wbRow(Number(ref[2]))) {
@@ -805,6 +835,8 @@ const NUMTRACE = (() => {
     const el = document.elementFromPoint(x, y);
     if (!el || !enabled || S.tab === 'home' || !el.closest(SCOPE) || el.closest(SKIP)) return null;
     if (el.closest('.nt-panel')) return null;
+    const equation = el.closest('[data-proposal-equation]');
+    if (equation) return { el: equation, text: 'Pricing equation', id: 'proposal-equation', rect: () => equation.getBoundingClientRect() };
     if (el.matches?.('input[data-num]')) return el.value && /\d/.test(el.value) ? { el, text: tokensIn(el.value)[0]?.text ?? el.value, id: `input:${el.id}:${el.value}`, rect: () => el.getBoundingClientRect() } : null;
     if (el.matches?.('select[data-select]')) { const text = el.options[el.selectedIndex]?.textContent ?? ''; const t = tokensIn(text)[0]; return t ? { el, text: t.text, id: `select:${el.dataset.select}:${text}`, rect: () => el.getBoundingClientRect() } : null; }
     let node = null, offset = 0;
@@ -872,13 +904,17 @@ const NUMTRACE = (() => {
       const info = resolve(hit.text, hit.el);
       if (hit.word && info.kind === 'unknown' && !hit.el.closest('[data-out]')) return;
       show(hit, info, now);
-      if (info.kind === 'unknown' && evidence && !scenarioRecord() && location.pathname === '/view/developer') {
+      if (info.kind === 'unknown' && evidence && !scenarioRecord() && ['/view/developer','/view/developer-original'].includes(location.pathname)) {
         loadScenario(hit,now).catch(() => {});
       }
     }
     catch (err) { console.warn(`Number origins could not trace ${hit.text}: ${err.message}`); }
   }
   document.addEventListener('pointermove', onMove, { passive: true });
+  document.addEventListener('focusin', ev => {
+    const el = ev.target.closest?.('[data-proposal-equation]');
+    if (el && enabled) open({el, text:'Pricing equation', id:'proposal-equation', rect:() => el.getBoundingClientRect()}, true);
+  });
   document.addEventListener('scroll', event => {
     if (panel.contains(event.target) || performance.now() < ignoreScrollUntil) return;
     if (pinned && current) { const r = current.rect(); drawRing(r); wire.innerHTML = ''; return; }

@@ -54,6 +54,9 @@
 .nt-card.calc { --edge: var(--nt-thread); } .nt-card.cells { --edge: var(--nt-xl); } .nt-card.code { --edge: var(--nt-js); } .nt-card.table { --edge: var(--nt-py); } .nt-card.bars { --edge: var(--nt-snap); } .nt-card.note { --edge: var(--nt-ui); }
 .nt-card.note.warn { --edge: var(--hold); background: var(--hold-bg); } .nt-card.note.bad { --edge: var(--bad); } .nt-card.note.good { --edge: var(--good); }
 .nt-card p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.42; } .nt-card p:last-child { margin-bottom: 0; } .nt-card p.small, .nt-card .small { font-size: 11.5px; color: var(--muted); }
+.nt-proposal-image { display: block; max-width: 100%; max-height: 360px; margin: 8px auto; border: 1px solid var(--line); background: white; }
+[data-proposal-equation] { cursor: help; border-radius: 12px; }
+[data-proposal-equation]:focus-visible { outline: 2px solid var(--s1-ink); outline-offset: 3px; }
 .nt-panel .good { color: var(--good); font-weight: 700; } .nt-panel .bad { color: var(--bad); font-weight: 700; } .nt-panel .warn { color: var(--hold); font-weight: 700; }
 .nt-eq { display: flex; flex-wrap: wrap; align-items: stretch; gap: 5px; }
 .nt-term { flex: 1 1 92px; min-width: 0; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 5px 8px; }

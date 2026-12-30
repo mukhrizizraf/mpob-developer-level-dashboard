@@ -602,7 +602,9 @@ const proposalFormula = key => {
   const reference = EVIDENCE?.proposal[key];
   if (!reference) return '';
   const [section, expression, explanation] = reference;
-  return `<p><b>Revised proposal · ${esc(section)}</b></p>` + code(esc(expression))
+  const label = ['trace','survival','levy','volatility'].includes(key) ? 'Method related to proposal' : 'Proposal';
+  const formula = `<div data-proposal-equation="${esc(key)}" tabindex="0" role="button" aria-label="Show proposal excerpt and calculation explanation">${code(esc(expression))}<small>Hover or select to see the proposal excerpt and calculation.</small></div>`;
+  return `<p><b>${label} · ${esc(section)}</b></p>` + formula
     + `<p class="note">${esc(explanation)}</p>`;
 };
 const SHORT = Q.rq2_scenarios_9m.rows, LONG = Q.rq2_scenarios_60m.rows;
@@ -685,13 +687,13 @@ const TABS = [
           ${term('PME', 'Palm methyl ester: the biodiesel blended into diesel.')}
         </div>${outCard('Biodiesel cost', 'pme', '@pmeSource')}`,
         stack: () => [
-          { icon: 'code', title: 'Equation', src: 'rq1_coefficients · OLS-HAC', body: () => proposalFormula('cost') + '<p><b>Estimated equation · OLS with HAC standard errors</b></p>' + code('PMEₜ = α + β₁ CPOₜ₋₁ + β₂ MeOHₜ + bᴳ Glyₜ + εₜ') + code(`PME_COST(t) = ${coef('const').toFixed(4)}\n            + ${coef('cpo_lag1').toFixed(4)} × CPO(t−1)\n            + ${coef('meoh_rm').toFixed(4)} × Methanol(t)\n            ${coef('gly_rm') < 0 ? '−' : '+'} ${Math.abs(coef('gly_rm')).toFixed(4)} × Glycerol(t)`)
+          { icon: 'code', title: 'Equation', src: 'rq1_coefficients · OLS-HAC', body: () => proposalFormula('cost') + '<p><b>Estimated equation · OLS with HAC standard errors</b></p>' + `<div data-proposal-equation="cost" tabindex="0" role="button" aria-label="Show proposal page and regression results">${code('PMEₜ = α + β₁ CPOₜ₋₁ + β₂ MeOHₜ + bᴳ Glyₜ + εₜ')}` + code(`PME_COST(t) = ${coef('const').toFixed(4)}\n            + ${coef('cpo_lag1').toFixed(4)} × CPO(t−1)\n            + ${coef('meoh_rm').toFixed(4)} × Methanol(t)\n            ${coef('gly_rm') < 0 ? '−' : '+'} ${Math.abs(coef('gly_rm')).toFixed(4)} × Glycerol(t)`) + '</div>'
             + `<div class="build"><div><span>Constant</span><b data-out="fitConst"></b></div><div><span>CPO term</span><b data-out="fitCpo"></b></div><div><span>Methanol term</span><b data-out="fitMeoh"></b></div><div><span>Glycerol term</span><b data-out="fitGly"></b></div><div class="is-total"><span>Fitted PME</span><b data-out="fitTotal"></b></div></div>`
             + `<p class="note">Live terms use the ingredient sliders; at the start values they are the ${SNAP_MONTH} master inputs. Constant + three terms = fitted PME at 2 decimal places. The saved diagnostic reports ${rmT(diag('Fitted'), 2)} with unrounded coefficients; the small difference is coefficient rounding. Residual vs the master series: <b data-out="fitResid"></b>. ${META.functionalForm} form · n = ${META.sampleSize}.</p>` },
           { icon: 'table', title: 'Coefficients', src: 'rq1_coefficients', body: () => tbl([
             { h: 'Term', v: r => ({ const: 'Constant', cpo_lag1: 'CPO (t−1)', meoh_rm: 'Methanol', gly_rm: 'Glycerol' })[r.Variable] ?? r.Variable },
             { h: 'Coef.', v: r => fx(r.Coefficient, 4), n: 1 }, { h: '95% CI', v: r => `${fx(r['CI 95% lo'], 4)} to ${fx(r['CI 95% hi'], 4)}`, n: 1 },
-            { h: 'p', v: r => fx(r['p-value'], 4), n: 1 }, { h: 'Sig.', v: r => r.Sig ?? '' }], COEF, { caption: 'Cost equation coefficients' })
+            { h: 'p', v: r => r['p-value'] == null ? 'Not available' : Number(r['p-value']) === 0 ? '&lt;0.0001' : fx(r['p-value'], 4), n: 1 }, { h: 'Sig.', v: r => r.Sig ?? '' }], COEF, { caption: 'Cost equation coefficients' })
             + `<p class="note">RM-to-RM associations, not causal effects.</p>` },
           { icon: 'list', title: 'Cost build-up', src: 'rq1_apmbio_diagnostic', body: () => tbl([
             { h: 'Component', v: r => r.component }, { h: 'RM/t', v: r => fx(r.rmTonne, 2), n: 1 }, { h: 'Type', v: r => `<small>${r.type}</small>` }], Q.rq1_apmbio_diagnostic.rows, { caption: 'Saved APM-Bio cost build-up' })
