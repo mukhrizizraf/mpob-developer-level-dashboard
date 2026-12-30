@@ -153,7 +153,7 @@ const NUMTRACE = (() => {
     const body = cards.filter(Boolean);
     if (key === 'prices' || key === 'breakEven') body.push(...calibrationCards(key));
     const method = {cost:`Python uses ${META.sampleSize} observations and fits PME on lagged CPO, methanol and glycerol by ordinary least squares. HAC standard errors use up to 12 lags.`,
-      gap:'The viability gap is diesel benchmark minus biodiesel cost.',
+      gap:'The proposal calls the prices P diesel and P bio. The dashboard represents diesel with MOPS and biodiesel with PME. The gap is MOPS minus PME.',
       levy:'Python multiplies the latest 12-month CPO production by the selected levy rate. The rate is a scenario assumption.',
       fund:'Python adds savings and assumed revenue to the prior balance, subtracts support and floors the balance at zero.',
       survival:'Python counts the proportion of simulated paths whose fund remains positive throughout the chosen period.',
@@ -196,7 +196,28 @@ const NUMTRACE = (() => {
         A.mcPaths.toLocaleString('en-MY') + ' paths kept a positive balance throughout.';
       if (/var95|median|mean_min/.test(field ?? '')) explanation = 'The Python simulation reports this statistic for the selected paths.';
     }
-    const info = showSource(id, key, explanation, [card], key === 'grid' ? 'survival' : key);
+    const examples = [card];
+    if ((id === 'rq2_scenarios_9m' || id === 'rq2_scenarios_60m' || id === 'rq2_fund_grid' || id === 'rq2_capture') && !/var95|cvar|median|mean_min/i.test(field ?? '')) {
+      const counts = evidence.runs[id]?.[Q[id].rows.indexOf(row)];
+      if (counts) {
+        const six = /6m|6 months|p6_months/i.test(field ?? '');
+        const n = six ? counts.six : counts.whole;
+        examples.push(calc('Survival probability', [term('Paths with positive balance', raw(n)), term('Simulated paths', raw(A.mcPaths))], ['÷'], term('Survival', fx(100*n/A.mcPaths, 2)+'%')));
+      }
+    }
+    const distribution = evidence.distributions?.[id === 'rq2_scenarios_9m' ? 'short' : id === 'rq2_scenarios_60m' ? 'long' : 'none']?.[row.Scenario];
+    if (distribution && field === 'var95_rm_m') examples.push(note('95th percentile · actual simulated drawdowns',
+      `<p>${fx(distribution.lower,8)} + ${fx(distribution.weight,8)} × (${fx(distribution.upper,8)} − ${fx(distribution.lower,8)}) = <b>${fx(row.var95_rm_m,4)} RM million</b></p><p class="small">Python interpolates between the two adjacent ordered path totals; displayed operands are rounded.</p>`));
+    if (distribution && field === 'cvar95_rm_m') examples.push(calc('Average of paths at or above VaR',
+      [term('Sum of tail drawdowns',rmMn(distribution.tail_sum,6)),term('Tail paths',raw(distribution.tail_count))], ['÷'],term('CVaR',rmMn(row.cvar95_rm_m,4))));
+    if (distribution && field === 'median_end') examples.push(note('Median final fund · actual simulated paths',
+      `<p>(${fx(distribution.median_low,8)} + ${fx(distribution.median_high,8)}) ÷ 2 = <b>${fx(row.median_end,4)} RM million</b></p><p class="small">These are the middle ordered final balances; operands are rounded for display.</p>`));
+    if (distribution && field === 'mean_min_fund') examples.push(calc('Mean of path minimum balances',
+      [term('Sum of path minima',rmMn(distribution.minimum_sum,6)),term('Paths',raw(distribution.paths))], ['÷'],term('Mean minimum',rmMn(row.mean_min_fund,4))));
+    const info = showSource(id, key, explanation, examples, key === 'grid' ? 'survival' : key);
+    if (distribution && field === 'var95_rm_m') info.lines.splice(1,0,{say:`The 95th percentile interpolates between ${fx(distribution.lower,4)} and ${fx(distribution.upper,4)}, with a weight of ${fx(distribution.weight,4)}, giving ${fx(row.var95_rm_m,4)} million ringgit.`,card:1,rail:['py']});
+    if (distribution && field === 'cvar95_rm_m') info.lines.splice(1,0,{say:`The tail drawdowns sum to ${fx(distribution.tail_sum,4)} million ringgit across ${distribution.tail_count} paths. Dividing gives ${fx(row.cvar95_rm_m,4)} million ringgit.`,card:1,rail:['py']});
+    if (distribution && field === 'median_end') info.lines.splice(1,0,{say:`The middle final balances are ${fx(distribution.median_low,4)} and ${fx(distribution.median_high,4)} million ringgit. Their average is ${fx(row.median_end,4)} million ringgit.`,card:1,rail:['py']});
     if (id === 'rq2_scenarios_9m' || id === 'rq2_scenarios_60m' || id === 'rq2_fund_grid') {
       info.cards.push(source('fund'),source('prices'));
     }
@@ -254,18 +275,31 @@ const NUMTRACE = (() => {
   }
   function fundingRecord(record) {
     const m = record.money, v = record.values;
-    const cards = [sheet(['K','L'],rowsN(12)), table('Funding \u00b7 RM million per year',['Source','Amount'],[
+    const cards = [sheet(['K','L'],rowsN(12)),
+      calc('Annual CPO production', [term('Base production', fx(evidence.base.production,6)+' mn t'), term('Production setting', fx(v.productionPct/100,4))], ['×'], term('Production', fx(m.production,6)+' mn t')),
+      calc('Production tax', [term('Base production tax', rmMn(evidence.base.tax,2)), term('Production setting', fx(v.productionPct/100,4))], ['×'], term('Tax', rmMn(m.tax,2))),
+      calc('BSL receipts',[term('CPO production',fx(m.production,6)+' mn t'),term('Rate',rmT(v.bslRate))],['×'],term('BSL',rmMn(m.levy,2))),
+      calc('Captured savings',[term('Base savings',rmMn(evidence.base.savings,2)),term('Capture share',fx(v.capture,4))],['×'],term('Savings',rmMn(m.savings,2))),
+      calc('Annual receipts',[term('Export levy',rmMn(evidence.base.exports,2)),term('Production tax',rmMn(m.tax,4)),term('BSL',rmMn(m.levy,4)),term('Savings',rmMn(m.savings,4))],['+','+','+'],term('Annual total',rmMn(m.annual,2))),
+      calc('Annual receipts and one-off starting money',[term('Annual receipts',rmMn(m.annual,4)),term('One-off starting money',rmMn(v.governmentSeed,2))],['+'],term('Combined',rmMn(m.combined,2))),
+      table('Funding \u00b7 RM million per year',['Source','Amount'],[
       ['Export levy',fx(evidence.base.exports,2)],['Production tax',fx(m.tax,2)],['BSL',fx(m.levy,2)],
       ['Savings',fx(m.savings,2)],['Annual total',fx(m.annual,2)],['Starting money once',fx(v.governmentSeed,2)],
       ['Annual total plus starting money',fx(m.combined,2)]]),
-      calc('BSL receipts',[term('CPO production',raw(m.production)+' mn t'),term('Rate',rmT(v.bslRate))],['\u00d7'],term('BSL',rmMn(m.levy,2))),
       source('levy'),source('savings')];
-    return showSource('rq3_financing','money','Annual receipts are ' + rmMn(m.annual,2) +
+    const info = showSource('rq3_financing','money','Annual receipts are ' + rmMn(m.annual,2) +
       '. The starting amount is a separate one-off payment.',cards,'levy');
+    info.lines.splice(1, 0,
+      {say:'Production of ' + fx(m.production,6) + ' million tonnes multiplied by the levy of ' + rmT(v.bslRate) + ' gives ' + rmMn(m.levy,2) + ' in BSL receipts.', card:3, rail:['xl','py']},
+      {say:'Base savings of ' + rmMn(evidence.base.savings,2) + ' multiplied by a capture share of ' + fx(v.capture,4) + ' gives ' + rmMn(m.savings,2) + '.',card:4,rail:['py']},
+      {say:'Adding the export levy, production tax, BSL and captured savings gives ' + rmMn(m.annual,2) + ' per year. Adding the one-off starting money gives ' + rmMn(m.combined,2) + '.',card:5,rail:['py']});
+    return info;
   }
   function limitCards() {
+    const historySum = evidence.history.reduce((sum, r) => sum + Number(r.fiscal_cost), 0);
     return [table('Drawdowns in the backtest',['Month','Blend','RM million'],evidence.history.map(r =>
       [e(r.period), e(r.mandate), fx(r.fiscal_cost, 4)])),
+      calc('Average drawdown in the saved backtest', [term('Sum of listed drawdowns',rmMn(historySum,6)),term('Months',raw(evidence.history.length))], ['÷'], term('Mean drawdown',rmMn(A.rolling12AvgB20DrawdownRmMn,4))),
       calc('Fund threshold',[term('Multiple',raw(A.fundSafetyMultiple)),term('Mean drawdown',rmMn(A.rolling12AvgB20DrawdownRmMn,4))],
         ['\u00d7'],term('Threshold',rmMn(evidence.base.limit,2))),source('history')];
   }
@@ -273,7 +307,8 @@ const NUMTRACE = (() => {
     const v = record.values;
     const gap = calc('Viability gap',[term('MOPS',rmT(v.mops,2),'H','m'), term('PME',rmT(v.pme,2),'I','p')],
       ['\u2212'],term('Gap',signedRmT(record.gap),'Python','res'));
-    const cards = sharedEdits().length || decEdits().length ? [gap] : [priceCells(),gap];
+    const bridge = note('Proposal notation and dashboard notation', '<p>Proposal: VG<sub>t</sub> = P<sub>diesel,t</sub> − P<sub>bio,t</sub>. Dashboard: VG<sub>t</sub> = P<sub>MOPS,t</sub> − P<sub>PME,t</sub>.</p><p>MOPS represents diesel; PME (palm methyl ester) represents biodiesel. The subtraction and sign convention are unchanged.</p>');
+    const cards = sharedEdits().length || decEdits().length ? [gap,bridge,source('gapScenario')] : [priceCells(),gap,bridge,source('gapScenario')];
     if (/gap/i.test(output)) {
       return showSource('decision_snapshot','scenario','Diesel costs ' + rmT(v.mops,2) + '. Biodiesel costs ' +
         rmT(v.pme,2) + '. The viability gap is ' + signedRmT(record.gap) + '.',cards,'gap',
@@ -305,8 +340,11 @@ const NUMTRACE = (() => {
       if (/^w(Pen|East)/.test(key)) {
         const zone = key.startsWith('wPen') ? 'PEN' : 'EAST';
         const w = result[zone];
+        const threshold = evidence.base.wpl[`WPL_THRESHOLD_${zone}_RM_T`];
         return showSource('rq3_wpl','wpl','The WPL is a reference for comparison. The selected levy is ' + rmT(w.selected_rm_per_ffb_t,2) + '.',
-          [table('WPL \u00b7 RM per tonne',['Excess','Baseline','Selected'],[[fx(w.excess_rm_t,2),fx(w.baseline_rm_per_ffb_t,2),fx(w.selected_rm_per_ffb_t,2)]])]);
+          [calc('CPO price above threshold', [term('CPO price',rmT(S.wplCpo,2)),term('Regional threshold',rmT(threshold,2))], ['−'], term('Excess, floored at zero',rmT(w.excess_rm_t,2))),
+           calc('Selected WPL', [term('Excess',rmT(w.excess_rm_t,2)),term('Selected rate',fx(S.wplRate/100,4))], ['×'], term('WPL',rmT(w.selected_rm_per_ffb_t,2))),
+           table('WPL \u00b7 RM per tonne',['Excess','Baseline','Selected'],[[fx(w.excess_rm_t,2),fx(w.baseline_rm_per_ffb_t,2),fx(w.selected_rm_per_ffb_t,2)]])]);
       }
       return ruleRecord(record,key);
     }
@@ -316,9 +354,25 @@ const NUMTRACE = (() => {
       const i = Q.rq1_breakeven.rows.findIndex(r => r['Brent (USD/bbl)'] === S.brent);
       const row = Q.rq1_breakeven.rows[i], p = evidence.prices[i];
       if (!row) return unavailable('Choose a saved Brent price.');
-      return showSource('rq1_breakeven','breakEven','The break-even CPO price is ' + rmT(row['Break-even CPO (RM/t)'],1) +
-        ' at Brent USD ' + S.brent + ' per barrel.',[costCells(),table('Break-even \u00b7 RM per tonne',['Diesel','CPO at parity','Distance from latest CPO'],
+      const b = evidence.breakEven, d = b?.rows.find(r => r.brent === S.brent), c = b?.coefficients;
+      const build = d && c ? [
+        calc('1 · Diesel benchmark from Brent', [
+          term('Fitted MOPS/USD line', `${fx(b.mops_intercept,8)} + ${fx(b.mops_slope,8)} × ${raw(d.brent)}`, `Python · ${evidence.counts.months}-month fit`),
+          term('Exchange rate', fx(b.fx,8), 'Master workbook · C' + rowNow())], ['×'],
+          term('Diesel benchmark', rmT(d.mops,1), 'Python uses unrounded values')),
+        note('2 · Solve the PME equation for break-even CPO',
+          `<p><b>CPO = (MOPS − constant − β<sub>methanol</sub> × methanol − β<sub>glycerol</sub> × glycerol) ÷ β<sub>CPO</sub></b></p>` +
+          `<p>(${fx(d.mops,8)} − ${fx(c.const,8)} − (${fx(c.meoh_rm,8)} × ${fx(b.methanol,6)}) − (${fx(c.gly_rm,8)} × ${fx(b.glycerol,6)})) ÷ ${fx(c.cpo_lag1,8)}</p>` +
+          `<p><b>= ${rmT(d.cpo,1)}</b></p><p class="small">Inputs are displayed rounded for reading; Python calculates using the full-precision estimates. Methanol and glycerol are the saved snapshot-month values, not changed scenario sliders.</p>`)
+      ] : [note('Calculation unavailable','<p>Re-run the study to save the full-precision Python inputs for this calculation.</p>')];
+      const info = showSource('rq1_breakeven','breakEven','The break-even CPO price is ' + rmT(row['Break-even CPO (RM/t)'],1) +
+        ' at Brent USD ' + S.brent + ' per barrel.',[...build, workbookCell('C',rowNow()), costCells(),table('Break-even \u00b7 RM per tonne',['Diesel','CPO at parity','Distance from latest CPO'],
         [[fx(row['MOPS diesel (RM/t)'],1),fx(row['Break-even CPO (RM/t)'],1),fx(p.distance,1)]])],'cost');
+      if (d && c) info.lines = [
+        {say:`At Brent ${raw(d.brent)} dollars, the fitted relationship and exchange rate give a diesel benchmark of ${fx(d.mops,1)} ringgit per tonne.`,card:0,rail:['xl','py']},
+        {say:`Python subtracts the constant and the methanol and glycerol terms, then divides by the CPO coefficient. Break-even CPO is ${fx(d.cpo,1)} ringgit per tonne.`,card:1,rail:['py']},
+        {say:'The source code and proposal context follow below.',card:-1,rail:['py']}];
+      return info;
     }
     if (/^(s6|sol|rq2|stVar|stCvar|stMed|mcv_|m6v_)/.test(key)) {
       const pick = fundPick(key.includes('_') ? key.split('_')[1] : S.scenario);

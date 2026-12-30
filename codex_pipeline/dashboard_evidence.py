@@ -13,7 +13,7 @@ PROPOSAL = {
              "Pᵦᵢₒ is biodiesel cost. CPO is crude palm oil, MeOH is methanol, Gly is the glycerol credit and OPEX covers catalyst and energy. The fit uses column I and omits a separate OPEX coefficient."),
     "gap": ("Component 1 · Empirical Estimation and Viability Gap Analysis",
             "VGₜ = Pᴅɪᴇꜱᴇʟ,ₜ − Pᵦᵢₒ,ₜ",
-            "The workbook uses MOPS Diesel (H) minus PME cost (I), in RM per tonne. The fitted estimate is available as a scenario."),
+             "Notation bridge: the proposal's P_DIESEL is represented by P_MOPS (MOPS diesel, workbook column H), and its P_BIO is represented by P_PME (palm methyl ester biodiesel cost, column I). Thus VG = P_MOPS − P_PME, in RM per tonne. The operation and sign convention are unchanged; the fitted PME estimate is available as a scenario."),
     "fund": ("Component 2 · BSF Mathematical Model",
              "Fₜ = Fₜ₋₁ + Sₜ − Dₜ\nSₜ = max(0, VGₜ) × Qₘₐₙdₐₜₑ\nDₜ = max(0, −VGₜ) × Qₘₐₙdₐₜₑ",
              "Q is the mandated volume in tonnes. The simulation adds levy and tax receipts, applies the savings share and floors the balance at zero."),
@@ -69,6 +69,7 @@ def sources():
         "map": source(rq4_mandate_rule, rq4_mandate_rule._decision_map, "pme = cpo_intercept", 4),
         "impact": source(rq4_mandate_rule, rq4_mandate_rule.run, "avg_gap =", 4),
         "scenario": source(sys.modules[__name__], scenario, "terms = [", 6),
+        "gapScenario": source(sys.modules[__name__], scenario, 'gap = values["mops"]', 2),
         "money": source(sys.modules[__name__], money, "production =", 8),
     }
 
@@ -155,5 +156,5 @@ def build(result, q):
                      for r in q[key]["rows"]]
     return dict(proposal=PROPOSAL, sources=sources(), base=base, saved=scenario(base, defaults, {}),
                 counts=counts, prices=prices, runs=runs, export=rq1["export_johansen"],
-                history=rq4["history"], calibration=rq2["parameters"], annualExports=rq3["annual_export_mt"],
+                history=rq4["history"], calibration=rq2["parameters"], distributions=rq2["distribution_evidence"], breakEven=rq1["break_even_evidence"], annualExports=rq3["annual_export_mt"],
                 annualSavings=rq3["savingsByYear"], scenarios=v3_config.SCENARIOS)

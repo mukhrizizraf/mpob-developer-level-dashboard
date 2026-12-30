@@ -152,10 +152,12 @@ def run(df: pd.DataFrame) -> dict:
                           "result": "Review required", "interpretation": f"Diagnostic did not run: {type(exc).__name__}."})
     mops_slope, mops_intercept = np.polyfit(df["brent_usd"], df["mops_rm"] / df["myr_per_usd"], 1)
     break_even = []
+    break_even_details = []
     for brent in (60, 70, 80, 90, 100, 110, 120, 130, 140):
         mops = (mops_intercept + mops_slope * brent) * float(latest.myr_per_usd)
         cpo = (mops - float(fit.params["const"]) - float(fit.params["meoh_rm"]) * float(latest.meoh_rm) - float(fit.params["gly_rm"]) * float(latest.gly_rm)) / float(fit.params["cpo_lag1"])
         break_even.append({"Brent (USD/bbl)": brent, "MOPS diesel (RM/t)": round(mops, 1), "Break-even CPO (RM/t)": round(cpo, 1)})
+        break_even_details.append({"brent": brent, "mops": float(mops), "cpo": float(cpo)})
     intercept = float(fit.params["const"])
     cpo_term = float(fit.params["cpo_lag1"]) * float(latest_model.cpo_lag1)
     meoh_term = float(fit.params["meoh_rm"]) * float(latest_model.meoh_rm)
@@ -176,4 +178,7 @@ def run(df: pd.DataFrame) -> dict:
             "cost_johansen": rq1_cost_johansen.run(df),
             "h1_johansen": rq1_cost_johansen.proposal_test(df),
             "export_johansen": rq1_cost_johansen.export_tests(df),
-            "break_even": break_even, "diagnostic": diagnostic, "sample_size": int(fit.nobs), "r_squared": float(fit.rsquared)}
+            "break_even": break_even, "break_even_evidence": {"mops_intercept": float(mops_intercept), "mops_slope": float(mops_slope),
+                "fx": float(latest.myr_per_usd), "methanol": float(latest.meoh_rm), "glycerol": float(latest.gly_rm),
+                "coefficients": {key: float(fit.params[key]) for key in ("const", "cpo_lag1", "meoh_rm", "gly_rm")}, "rows": break_even_details},
+            "diagnostic": diagnostic, "sample_size": int(fit.nobs), "r_squared": float(fit.rsquared)}

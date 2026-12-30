@@ -123,6 +123,21 @@ def _result_row(name: str, sim: dict) -> dict:
     return {"Scenario": name, **{key: round(value, 4) for key, value in summary(sim).items()}}
 
 
+def distribution_evidence(sim: dict) -> dict:
+    """Compact actual operands for explaining the saved simulation statistics."""
+    fund = sim["fund"]
+    ordered = np.sort(sim["drawdown"].sum(axis=1))
+    position = .95 * (len(ordered) - 1)
+    lo, hi = int(np.floor(position)), int(np.ceil(position))
+    var = float(np.quantile(ordered, .95))
+    tail = ordered[ordered >= var]
+    endings = np.sort(fund[:, -1])
+    return {"paths": len(ordered), "lower": float(ordered[lo]), "upper": float(ordered[hi]),
+            "weight": float(position - lo), "tail_sum": float(tail.sum()), "tail_count": len(tail),
+            "median_low": float(endings[(len(endings)-1)//2]), "median_high": float(endings[len(endings)//2]),
+            "minimum_sum": float(np.min(fund, axis=1).sum())}
+
+
 def _seed_search(paths: dict, annual_volume_mt: float, bsl_rate: float, annual_cpo_mt: float, fixed_income_year_rm_mn: float = 0.0) -> float:
     for seed in np.arange(0.0, 5000.1, 25.0):
         if summary(simulate_bsf(paths, annual_volume_mt, seed, bsl_rate, annual_cpo_mt, 1.0, fixed_income_year_rm_mn))["solvency_prob"] >= SOLVENCY_TARGET:
@@ -160,12 +175,17 @@ def run(df: pd.DataFrame, seed_rm_mn: float, paths: int, short_horizon: int, lon
     fixed = fixed_income_rm_mn(df)
     output = {"short": [], "long": [], "capture": [], "seed": [], "fund_grid": [], "parameters": params, "annual_cpo_mt": annual_cpo_mt,
               "b20_volume_mt": b20_mt, "fixed_income_year_rm_mn": fixed}
+    output["distribution_evidence"] = {"short": {}, "long": {}}
     long_paths = {}
     for idx, (name, scenario) in enumerate(SCENARIOS.items()):
         short_prices = _price_paths(params, scenario, short_horizon, paths, 100 + idx)
         long_prices = _price_paths(params, scenario, long_horizon, paths, 200 + idx)
-        output["short"].append(_result_row(name, simulate_bsf(short_prices, b20_mt, seed_rm_mn, bsl_rate, annual_cpo_mt, 1.0, fixed)))
-        output["long"].append(_result_row(name, simulate_bsf(long_prices, b20_mt, seed_rm_mn, bsl_rate, annual_cpo_mt, 1.0, fixed)))
+        short_sim = simulate_bsf(short_prices, b20_mt, seed_rm_mn, bsl_rate, annual_cpo_mt, 1.0, fixed)
+        long_sim = simulate_bsf(long_prices, b20_mt, seed_rm_mn, bsl_rate, annual_cpo_mt, 1.0, fixed)
+        output["short"].append(_result_row(name, short_sim))
+        output["long"].append(_result_row(name, long_sim))
+        output["distribution_evidence"]["short"][name] = distribution_evidence(short_sim)
+        output["distribution_evidence"]["long"][name] = distribution_evidence(long_sim)
         output["fund_grid"] += fund_grid_rows(name[0], short_prices, short_horizon, b20_mt, annual_cpo_mt, fixed)
         output["fund_grid"] += fund_grid_rows(name[0], long_prices, long_horizon, b20_mt, annual_cpo_mt, fixed)
         long_paths[name] = long_prices

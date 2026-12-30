@@ -704,8 +704,8 @@ const TABS = [
         ] },
       { icon: 'scale', short: 'To calculate the viability gap', title: 'To calculate the viability gap', chip: c => signedRmT(c.p.gap), single: true,
         body: () => `<div class="equation">
-            <div class="eq-term"><span>Diesel price</span><strong data-out="mops"></strong></div><div class="eq-op">−</div>
-            <div class="eq-term"><span>Biodiesel cost</span><strong data-out="pme"></strong></div><div class="eq-op">=</div>
+            <div class="eq-term"><span>Diesel price (MOPS)</span><strong data-out="mops"></strong></div><div class="eq-op">−</div>
+            <div class="eq-term"><span>Biodiesel cost (PME)</span><strong data-out="pme"></strong></div><div class="eq-op">=</div>
             <div class="eq-term result"><span>Viability gap</span><strong data-out="gap"></strong></div></div>
           <div class="meter" role="img" aria-label="Viability gap position"><span class="zero"><b>VG = 0</b></span><span class="marker" data-l="gapPos"></span></div>
           <div class="meter-labels"><span>← Support needed</span><span>Savings →</span></div>
@@ -831,7 +831,7 @@ const TABS = [
             ['Blend in the runs', 'B20 · no switching'], ['Simulated paths', num(A.mcPaths).toLocaleString('en-MY')], ['Default starting money', rmMn(A.seedCapitalRmMn)], ['Default BSL', rmT(BASE.bslRateRmT)], ['Export-point levy', `${rmMn(FIXED_EXPORT, 1)} a year`], ['Production tax', `${rmMn(FIXED_PROD, 1)} a year`],
             ['Full-period target', pct(A.solvencyTarget, 0)], ['Six-month target', '90%'], ['Test periods', `${A.headlineMonths} and ${A.robustnessMonths} months`]])
             + `<p class="note">The sources are fixed in every run. The saved grid covers every BSL rate, savings share and starting money on the Answer step.</p>` },
-          { icon: 'alert', title: 'Review flag', src: 'V3 note', body: () => alertBox('The monthly price step needs checking.', 'Prices change monthly, then get a second yearly-to-monthly adjustment. Review before policy use.') },
+          { icon: 'alert', title: 'Review flag', src: 'rq2_bsf_resilience.py', body: () => alertBox('Model assumptions need validation.', 'The monthly return estimates are annualised before a one-month simulation step. Results remain sensitive to simulated prices and model assumptions.') },
         ] },
       { icon: 'drop', short: 'To choose an oil-price case', title: 'To choose an oil-price case', chip: () => scenarioName(S.scenario), single: true,
         body: () => `<div class="choice-grid" role="group" aria-label="Oil-price case">${SCENARIOS.map(id => { const s = rq2CaseSettings[id];
@@ -877,7 +877,7 @@ const TABS = [
           <p class="note">Chance the fund lasts the whole period, for each oil-price case.</p>
           ${moneyPanel()}</div>
           <div><div class="out" data-state-of="rq2State"><div class="out-label">Answer</div><div class="out-big md" data-out="rq2Head"></div><div class="out-sub" data-out="rq2Sub"></div><div class="out-sub">Saved run: <code data-out="rq2Query"></code></div>${blendTestNote}</div>
-            <p class="limit"><b>Read with care.</b> Saved model runs with their own assumptions. The monthly price step gets a second yearly-to-monthly scaling and is under review, so treat these probabilities as indicative.</p>
+            <p class="limit"><b>Read with care.</b> Saved model runs depend on simulated prices and other assumptions, so treat these probabilities as indicative until independently validated.</p>
             <details class="disclose"><summary>What changes this result?</summary><p class="note">It changes with the oil-price case, the test period, the savings share, the BSL and the starting money, because each picks a different saved run. CPO production in Objective 2, and the fund balance in Objective 4, do <b>not</b> rerun this model.</p></details></div>`,
         stack: () => [
           { icon: 'bars', title: 'All five cases', src: 'rq2_scenarios', body: () => `<div class="gbars">

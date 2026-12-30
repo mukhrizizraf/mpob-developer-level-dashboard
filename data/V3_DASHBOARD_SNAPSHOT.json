@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "Malaysia Biodiesel Mandate Decision Studio",
-  "generatedAt": "2026-12-30T18:23:55+08:00",
+  "generatedAt": "2026-12-30T23:24:12+08:00",
   "status": "analytical snapshot",
   "filters": [],
   "queries": {
@@ -16,7 +16,7 @@
           "dataThrough": "2026-04",
           "dataThroughLabel": "2026-04",
           "sampleSize": 195,
-          "estimatedAt": "2026-12-30T18:23:55+08:00",
+          "estimatedAt": "2026-12-30T23:24:12+08:00",
           "estimatedAtLabel": "2026-12-30",
           "refreshMode": "Codex V3 authorised Python refresh",
           "operationalMaster": "MPOB_V3_Codex_Master.xlsx",
@@ -13687,7 +13687,7 @@
       }
     }
   },
-  "releaseFingerprint": "e2b8ba6932d123352641c6fb2f27ea57d98b84ce549ae5ee378865bec8f0a9b5",
+  "releaseFingerprint": "e87c1df1aa0de1b6650033b5197ce25d8fc556e41a877337d2dfa2af6396eec3",
   "buildStatus": "complete",
   "evidence": {
     "proposal": {
@@ -13699,7 +13699,7 @@
       "gap": [
         "Component 1 · Empirical Estimation and Viability Gap Analysis",
         "VGₜ = Pᴅɪᴇꜱᴇʟ,ₜ − Pᵦᵢₒ,ₜ",
-        "The workbook uses MOPS Diesel (H) minus PME cost (I), in RM per tonne. The fitted estimate is available as a scenario."
+        "Notation bridge: the proposal's P_DIESEL is represented by P_MOPS (MOPS diesel, workbook column H), and its P_BIO is represented by P_PME (palm methyl ester biodiesel cost, column I). Thus VG = P_MOPS − P_PME, in RM per tonne. The operation and sign convention are unchanged; the fitted PME estimate is available as a scenario."
       ],
       "fund": [
         "Component 2 · BSF Mathematical Model",
@@ -13756,7 +13756,7 @@
       "breakEven": {
         "type": "code",
         "file": "codex_pipeline/rq1_apm_bio.py",
-        "start": 156,
+        "start": 157,
         "lines": [
           "        mops = (mops_intercept + mops_slope * brent) * float(latest.myr_per_usd)",
           "        cpo = (mops - float(fit.params[\"const\"]) - float(fit.params[\"meoh_rm\"]) * float(latest.meoh_rm) - float(fit.params[\"gly_rm\"]) * float(latest.gly_rm)) / float(fit.params[\"cpo_lag1\"])",
@@ -13830,7 +13830,7 @@
       "grid": {
         "type": "code",
         "file": "codex_pipeline/rq2_bsf_resilience.py",
-        "start": 148,
+        "start": 163,
         "lines": [
           "            running = base + elapsed * (bsl * annual_cpo_mt + fixed_income_year_rm_mn) / 12",
           "            need_all, need_6 = -running.min(axis=1), -running[:, :first6].min(axis=1)",
@@ -13852,7 +13852,7 @@
       "seed": {
         "type": "code",
         "file": "codex_pipeline/rq2_bsf_resilience.py",
-        "start": 127,
+        "start": 142,
         "lines": [
           "    for seed in np.arange(0.0, 5000.1, 25.0):",
           "        if summary(simulate_bsf(paths, annual_volume_mt, seed, bsl_rate, annual_cpo_mt, 1.0, fixed_income_year_rm_mn))[\"solvency_prob\"] >= SOLVENCY_TARGET:",
@@ -14003,7 +14003,7 @@
       "scenario": {
         "type": "code",
         "file": "codex_pipeline/dashboard_evidence.py",
-        "start": 101,
+        "start": 102,
         "lines": [
           "    terms = [k, a * inputs[\"cpoLag\"], b * inputs[\"methanol\"], g * inputs[\"glycerol\"]]",
           "    fitted = sum(terms)",
@@ -14013,10 +14013,19 @@
           "    if not inputs[\"bslOn\"]:"
         ]
       },
+      "gapScenario": {
+        "type": "code",
+        "file": "codex_pipeline/dashboard_evidence.py",
+        "start": 111,
+        "lines": [
+          "        gap = values[\"mops\"] - values[\"pme\"]",
+          "        fund = values[\"fund\"]"
+        ]
+      },
       "money": {
         "type": "code",
         "file": "codex_pipeline/dashboard_evidence.py",
-        "start": 77,
+        "start": 78,
         "lines": [
           "    production = base[\"production\"] * inputs[\"productionPct\"] / 100",
           "    tax = base[\"tax\"] * inputs[\"productionPct\"] / 100",
@@ -19597,6 +19606,182 @@
       "mops_intercept_usd": 18.800383916723597,
       "pme_slope_cpo": 1.026503411421236,
       "pme_intercept": 208.1568548877538
+    },
+    "distributions": {
+      "short": {
+        "A · Low oil": {
+          "paths": 10000,
+          "lower": 4469.508037814254,
+          "upper": 4469.59314078849,
+          "weight": 0.049999999999272404,
+          "tail_sum": 2490604.005100568,
+          "tail_count": 500,
+          "median_low": 0.0,
+          "median_high": 0.0,
+          "minimum_sum": 2214849.3473123354
+        },
+        "B · Base": {
+          "paths": 10000,
+          "lower": 3911.823496078442,
+          "upper": 3913.0865728698495,
+          "weight": 0.049999999999272404,
+          "tail_sum": 2231393.788592178,
+          "tail_count": 500,
+          "median_low": 261.1459561003269,
+          "median_high": 261.2355597303086,
+          "minimum_sum": 4152667.620614225
+        },
+        "C · High oil": {
+          "paths": 10000,
+          "lower": 3457.911675683551,
+          "upper": 3461.751219433855,
+          "weight": 0.049999999999272404,
+          "tail_sum": 1999574.2492677562,
+          "tail_count": 500,
+          "median_low": 965.3867348206395,
+          "median_high": 966.2124708483159,
+          "minimum_sum": 5992571.73414874
+        },
+        "D · Geopolitical shock": {
+          "paths": 10000,
+          "lower": 3767.678425899,
+          "upper": 3769.3663028496267,
+          "weight": 0.049999999999272404,
+          "tail_sum": 2168578.8506088965,
+          "tail_count": 500,
+          "median_low": 468.94336432780364,
+          "median_high": 469.04221158628656,
+          "minimum_sum": 5151750.364495915
+        },
+        "E · Oil price crash": {
+          "paths": 10000,
+          "lower": 4193.416175413342,
+          "upper": 4194.031322799732,
+          "weight": 0.049999999999272404,
+          "tail_sum": 2278465.362174758,
+          "tail_count": 500,
+          "median_low": 0.0,
+          "median_high": 0.0,
+          "minimum_sum": 214758.4388682607
+        }
+      },
+      "long": {
+        "A · Low oil": {
+          "paths": 10000,
+          "lower": 59792.97617979701,
+          "upper": 59797.27527964324,
+          "weight": 0.049999999999272404,
+          "tail_sum": 37314759.97020348,
+          "tail_count": 500,
+          "median_low": 0.0,
+          "median_high": 0.0,
+          "minimum_sum": 1480675.9463404194
+        },
+        "B · Base": {
+          "paths": 10000,
+          "lower": 57240.64177012646,
+          "upper": 57321.381456099094,
+          "weight": 0.049999999999272404,
+          "tail_sum": 35935397.74709693,
+          "tail_count": 500,
+          "median_low": 0.0,
+          "median_high": 0.0,
+          "minimum_sum": 1922486.752820911
+        },
+        "C · High oil": {
+          "paths": 10000,
+          "lower": 55249.128519085396,
+          "upper": 55260.548341553156,
+          "weight": 0.049999999999272404,
+          "tail_sum": 34662742.53915049,
+          "tail_count": 500,
+          "median_low": 0.0,
+          "median_high": 0.0,
+          "minimum_sum": 2322187.4598628324
+        },
+        "D · Geopolitical shock": {
+          "paths": 10000,
+          "lower": 58878.39030091372,
+          "upper": 58910.89133354326,
+          "weight": 0.049999999999272404,
+          "tail_sum": 37652558.5555871,
+          "tail_count": 500,
+          "median_low": 0.0,
+          "median_high": 0.0,
+          "minimum_sum": 1182712.8261523312
+        },
+        "E · Oil price crash": {
+          "paths": 10000,
+          "lower": 42330.01838596945,
+          "upper": 42333.80288234657,
+          "weight": 0.049999999999272404,
+          "tail_sum": 25869396.414740004,
+          "tail_count": 500,
+          "median_low": 0.0,
+          "median_high": 0.0,
+          "minimum_sum": 84186.13109481955
+        }
+      }
+    },
+    "breakEven": {
+      "mops_intercept": 18.800383916723597,
+      "mops_slope": 8.36221125159122,
+      "fx": 3.9784,
+      "methanol": 1647.041175,
+      "glycerol": 2951.055675,
+      "coefficients": {
+        "const": 168.95373161085453,
+        "cpo_lag1": 1.054025903828417,
+        "meoh_rm": 0.11174917185196787,
+        "gly_rm": -0.0945093110474694
+      },
+      "rows": [
+        {
+          "brent": 60,
+          "mops": 2070.8887219741237,
+          "cpo": 1894.4332719957083
+        },
+        {
+          "brent": 70,
+          "mops": 2403.5709344074285,
+          "cpo": 2210.063287562633
+        },
+        {
+          "brent": 80,
+          "mops": 2736.2531468407337,
+          "cpo": 2525.693303129558
+        },
+        {
+          "brent": 90,
+          "mops": 3068.935359274039,
+          "cpo": 2841.3233186964826
+        },
+        {
+          "brent": 100,
+          "mops": 3401.617571707344,
+          "cpo": 3156.953334263407
+        },
+        {
+          "brent": 110,
+          "mops": 3734.2997841406486,
+          "cpo": 3472.5833498303314
+        },
+        {
+          "brent": 120,
+          "mops": 4066.9819965739543,
+          "cpo": 3788.213365397257
+        },
+        {
+          "brent": 130,
+          "mops": 4399.664209007259,
+          "cpo": 4103.843380964181
+        },
+        {
+          "brent": 140,
+          "mops": 4732.346421440564,
+          "cpo": 4419.473396531105
+        }
+      ]
     },
     "annualExports": 16.318035,
     "annualSavings": {
