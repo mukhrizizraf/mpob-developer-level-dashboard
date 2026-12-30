@@ -1,6 +1,6 @@
 // Step pictures: every step box on OBJ1-OBJ4 and Decision now shows a drawn picture of what that step is about (the diesel
 // pump, palm fruit beside the biodiesel flask, a balance weighing diesel against biodiesel, the B30 stamp...). Shared by the
-// User and Developer levels; the Developer level's extra steps (the long-run link test, the starting-money search, the
+// User and Developer levels; the Developer level's extra steps (the starting-money search, the
 // five-year stress test) have pictures of their own, and the list that matches the page's number of steps is used. It takes
 // the place of the Mirror Hall liquid (hall.js stays in the builds but is no longer mounted). Drawn in code, in palm gold,
 // fruit red, leaf green and diesel blue, on a ground tinted by the step colour, so the looks still recolour it.
@@ -21,7 +21,7 @@ const ART = (() => {
     decision: ['balance', 'fundcheck', 'stamp', 'blend']
   };
   const DEVELOPER = { // the Developer level shows more steps on three objectives
-    obj1: ['pump', 'palm', 'balance', 'cross', 'longrun', 'signal'],
+    obj1: ['pump', 'palm', 'balance', 'cross', 'signal'],
     obj3: ['fundflow', 'oilcase', 'period', 'share', 'survive', 'seedsearch'],
     obj4: ['balance', 'fundcheck', 'stamp', 'ladder', 'matrix', 'swings', 'b30']
   };

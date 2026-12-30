@@ -42,8 +42,7 @@ const inlineJson = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
 // Number origins: what the floating "where does this number come from?" card reads.
 //   workbook: every monthly row of the master, with its Excel row numbers, and the settings sheets (from cell-provenance.json).
-//   scenes:   the audio guide's checked narration and sum cards. They hold fixed numbers, so they are used only while the
-//             guide was built from this same snapshot. After a data refresh they are dropped and the card falls back to live sums.
+//   evidence: the Python records and source excerpts in the embedded snapshot.
 // Inside the project this is rebuilt on every build; a standalone repo copy reads the saved file.
 const originsPath = 'data/number-origins.json';
 if (inProject) {
@@ -52,7 +51,7 @@ if (inProject) {
   const workbook = { file: cells.masterFile, headers: Object.fromEntries(Object.entries(cells.monthlyHeaders).map(([col, text]) => [col, String(text).split('\n')[0]])), months, settings: cells.settings };
   let scenes = [], rail = [], guideBuilt = null;
   const guideFile = at('../MPOB_Studio_Guide_User_and_Developer with audio.html');
-  if (existsSync(guideFile)) {
+  if (!snapshot.evidence && existsSync(guideFile)) {
     const line = readFileSync(guideFile, 'utf8').split('\n').find(text => text.startsWith('const DATA = '));
     const guide = line ? JSON.parse(line.slice('const DATA = '.length).replace(/;\s*$/, '')) : null;
     if (guide?.meta?.fingerprint === String(snapshot.releaseFingerprint).slice(0, 12)) {
@@ -74,7 +73,7 @@ const html = read('src/index.html')
 ${read('src/shared.css')}
 ${read('src/numtrace.css')}`)
   .replace('__SNAPSHOT__', () => inlineJson({ generatedAt: snapshot.generatedAt, status: snapshot.status, releaseFingerprint: snapshot.releaseFingerprint,
-    snapshotSha256: createHash('sha256').update(snapshotText).digest('hex'), builtAt: new Date().toISOString(), queries: snapshot.queries }))
+    snapshotSha256: createHash('sha256').update(snapshotText).digest('hex'), builtAt: new Date().toISOString(), queries: snapshot.queries, evidence: snapshot.evidence }))
   .replace('__TRACE__', () => inlineJson(trace))
   .replace('__ORIGINS__', () => inlineJson(origins))
   .replace('__LOTTIE_ICONS__', () => inlineJson({ ...lottieIcons, stack: lottieStack }))

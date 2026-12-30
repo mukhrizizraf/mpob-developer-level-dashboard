@@ -16,7 +16,6 @@ const REQUIRED = {
   rq1_coefficients: ['Variable', 'Coefficient'],
   rq1_breakeven: ['Brent (USD/bbl)', 'MOPS diesel (RM/t)', 'Break-even CPO (RM/t)'],
   rq1_apmbio_diagnostic: ['component', 'rmTonne'],
-  rq1_johansen: ['nullRank', 'statistic', 'critical5Pct', 'rejectAt5Pct', 'kArDiff'],
   rq2_scenarios_9m: ['Scenario', 'solvency_prob', 'p6_months'],
   rq2_scenarios_60m: ['Scenario', 'solvency_prob', 'p6_months'],
   rq2_capture: ['Scenario', 'Horizon (months)', 'Savings capture'],
@@ -81,10 +80,10 @@ const FUND_SEEDS = [...new Set(Q.rq2_fund_grid.rows.map(row => num(row.Seed)))].
 const FUND_CAPTURES = Object.fromEntries(['9', '60'].map(h => [h, [...new Set(Q.rq2_fund_grid.rows.filter(row => String(row.Months) === h).map(row => num(row.Capture)))].sort((a, b) => a - b)]));
 const SEED_ALL_AT_LIMIT = Q.rq2_seed.rows.every(row => num(row['Optimal F0 (RM mn)']) >= Math.max(...Q.rq2_seed.rows.map(r => num(r['Optimal F0 (RM mn)']))));
 const CAPTURE_OPTIONS = [...new Set(['9', '60'].flatMap(h => FUND_CAPTURES[h]))].sort((a, b) => a - b);
-const SEED_MAX = Math.max(...Q.rq2_seed.rows.map(row => num(row['Optimal F0 (RM mn)'])));
+const SEED_MAX = SNAP.evidence?.counts.seedMax ?? Math.max(...Q.rq2_seed.rows.map(row => num(row['Optimal F0 (RM mn)'])));
 const RQ4 = Q.rq4_summary.rows[0];
-const REDUCTION_VS_B20 = num(RQ4.vol_b20) === 0 ? 0 : (num(RQ4.vol_b20) - num(RQ4.vol_dual)) / num(RQ4.vol_b20);
-const FUND_LIMIT = num(A.fundSafetyMultiple) * num(A.rolling12AvgB20DrawdownRmMn);
+const REDUCTION_VS_B20 = SNAP.evidence?.counts.reduction20 ?? (num(RQ4.vol_b20) === 0 ? 0 : (num(RQ4.vol_b20) - num(RQ4.vol_dual)) / num(RQ4.vol_b20));
+const FUND_LIMIT = SNAP.evidence?.base.limit ?? num(A.fundSafetyMultiple) * num(A.rolling12AvgB20DrawdownRmMn);
 const WPL = Q.rq3_wpl?.rows?.[0] ?? {};
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthLabel = period => { const [y, m] = String(period).split('-'); return MONTHS[Number(m) - 1] ? `${MONTHS[Number(m) - 1]} ${y}` : String(period); };
@@ -283,7 +282,7 @@ const mandateTag = m => m === 'B15' ? 'Proposed safeguard only' : m === 'B30' ? 
 const surviveHeadline = e => !e.row ? 'Not tested' : num(e.solvency) >= num(A.solvencyTarget) && num(e.survival6m) >= 0.9 ? 'Passes both tests'
   : num(e.survival6m) >= 0.9 ? 'Passes 6 months, not the full period' : 'Does not pass';
 const periodLabel = h => String(h) === '60' ? '5 years' : `${h} months`;
-const fiveYearPasses = Q.rq2_scenarios_60m.rows.filter(row => num(row.solvency_prob) >= num(A.solvencyTarget)).length;
+const fiveYearPasses = SNAP.evidence?.counts.longPass ?? Q.rq2_scenarios_60m.rows.filter(row => num(row.solvency_prob) >= num(A.solvencyTarget)).length;
 const fullStats = c => Boolean(c.e.row && c.e.row.var95_rm_m != null);
 // A number's label names only the settings that can change that number.
 const GAP_KEYS = ['mops', 'pmeMode', 'pme', 'cpoLag', 'methanol', 'glycerol'];
@@ -477,7 +476,7 @@ const light = (label, state, word, small) => `<div class="light" data-state-of="
 const verdict = (blend, state, tag, reason) => `<div class="verdict" data-state-of="${state}" data-pop><div class="verdict-icon" data-lottie-of="${state}" aria-hidden="true"></div><div class="verdict-label">Blend for these settings</div>
   <div class="verdict-blend" data-out="${blend}"></div><div class="verdict-note" data-out="${reason}"></div><span class="verdict-tag" data-out="${tag}"></span></div>`;
 const basisLine = out => `<p class="basis" data-out="${out}"></p>`;
-const formula = () => `PME = ${coef('const').toFixed(4)} + ${coef('cpo_lag1').toFixed(4)} × CPO(last month) + ${coef('meoh_rm').toFixed(4)} × Methanol − ${Math.abs(coef('gly_rm')).toFixed(4)} × Glycerol`;
+const formula = () => `PME = ${coef('const').toFixed(4)} + ${coef('cpo_lag1').toFixed(4)} × CPO(last month) + ${coef('meoh_rm').toFixed(4)} × Methanol ${coef('gly_rm') < 0 ? '−' : '+'} ${Math.abs(coef('gly_rm')).toFixed(4)} × Glycerol`;
 const fundBar = (bar, state) => `<div class="bar" style="margin-top:22px"><i data-w="${bar}" data-state-of="${state}"></i><em style="left:${FUND_LIMIT / SL.fund.max * 100}%"><b>Limit</b></em></div>`;
 const fundLimit = `Must be above ${rmMn(FUND_LIMIT, 2)} (${num(A.fundSafetyMultiple)} × recent average drawdown of ${rmMn(A.rolling12AvgB20DrawdownRmMn, 2)}).`;
 const blendTestNote = `<p class="note"><b>Tested on B20 only.</b> A pass means the fund lasts while the blend stays at B20. It is not a move to B30: Objective 4 decides that with the viability gap, the fund balance and government approval. <button type="button" class="btn-link" data-tab="obj4" data-step="3">See the rule</button></p>`;
@@ -598,14 +597,18 @@ function financingCompare() {
 const hbars = (rows, max, line) => `<div class="hbars">${line ? `<em style="--f:${line.v / max}"><b>${line.label}</b></em>` : ''}${rows.map(r => `<div class="hb ${r.cls ?? ''}"><span>${r.label}</span><div class="hb-track"><i style="width:${Math.max(1.5, r.v / max * 100)}%;--k:${r.color ?? 'var(--c)'}"></i></div><strong>${r.text}</strong></div>`).join('')}</div>`;
 
 /* ── Evidence: findings and proposal wording (from V3) ── */
-const JOH = Q.rq1_johansen.rows;
-const JOH0 = JOH.filter(row => row.nullRank === 'r = 0');
-const JOH_REJ = JOH0.filter(row => row.rejectAt5Pct === true).length;
-const RANK_COUNT = k => JOH0.filter(row => num(row.selectedRank) === k).length;
+const EVIDENCE = SNAP.evidence;
+const proposalFormula = key => {
+  const reference = EVIDENCE?.proposal[key];
+  if (!reference) return '';
+  const [section, expression, explanation] = reference;
+  return `<p><b>Revised proposal · ${esc(section)}</b></p>` + code(esc(expression))
+    + `<p class="note">${esc(explanation)}</p>`;
+};
 const SHORT = Q.rq2_scenarios_9m.rows, LONG = Q.rq2_scenarios_60m.rows;
-const SHORT_PASS = SHORT.filter(row => num(row.p6_months) >= 0.9).length;
-const SHORT_MIN = Math.min(...SHORT.map(row => num(row.p6_months)));
-const LONG_MAX = Math.max(...LONG.map(row => num(row.solvency_prob)));
+const SHORT_PASS = EVIDENCE?.counts.shortPass ?? SHORT.filter(row => num(row.p6_months) >= 0.9).length;
+const SHORT_MIN = EVIDENCE?.counts.shortMin ?? Math.min(...SHORT.map(row => num(row.p6_months)));
+const LONG_MAX = EVIDENCE?.counts.longMax ?? Math.max(...LONG.map(row => num(row.solvency_prob)));
 const FIN = name => Q.rq3_financing.rows.find(row => String(row.Instrument).startsWith(name)) ?? {};
 const COMP = Q.rq3_competitiveness.rows.filter(row => String(row.Instrument).startsWith('BSL'));
 const NO_CONCERN = COMP.every(row => row['Competitive concern'] === 'No');
@@ -623,9 +626,8 @@ const PROPOSAL = {
 const FINDINGS = {
   obj1: { head: 'Biodiesel cost equation built', status: 'Cost equation needs an independent data check', items: [
     { o: 'yes', t: 'The cost equation and viability gap are built.', d: 'Lagged CPO, methanol and glycerol. The gap is reported separately.' },
-    { o: 'partial', t: 'The saved long-run test uses a different price set.', d: `Export value, CPO and Brent (MYR). ${JOH_REJ} of ${JOH0.length} lag settings reject rank zero.` },
-    { o: 'partial', t: 'Check the equation against independent cost data.', d: 'The PME cost series is a constructed proxy.' },
-    { o: 'partial', t: 'H1 (PME, MOPS Diesel, Brent) is a separate test.', d: 'The saved test uses CPO in place of MOPS Diesel.' },
+    { o: 'partial', t: 'The cost equation estimates monthly PME.', d: 'The simulated cost follows a construction formula with a seasonal adjustment. Independent cost observations are needed to assess a long-run relationship.' },
+    { o: 'partial', t: 'H1 needs observed PME and MOPS prices.', d: 'The separate price diagnostics are available under Sources and provenance.' },
   ] },
   obj3: { head: `${SHORT_PASS} of ${SHORT.length} cases pass the six-month target`, status: 'Partly: H2 passes only some short tests', items: [
     { o: 'yes', t: 'The fund model and Monte Carlo tests are built.', d: `${num(A.mcPaths).toLocaleString('en-MY')} paths. Controls select saved runs. Results below use the default money.` },
@@ -639,7 +641,7 @@ const FINDINGS = {
   ] },
   obj4: { head: 'B20/B30 rule built', status: 'Partly', items: [
     { o: num(RQ4.reduction_vs_b30) >= 0.25 ? 'yes' : 'no', t: `Cost swings fall ${pct(RQ4.reduction_vs_b30)} against fixed B30.`, d: 'Clears the 25% H4 test only against B30.' },
-    { o: REDUCTION_VS_B20 >= 0.25 ? 'yes' : 'no', t: `Cost swings fall ${pct(REDUCTION_VS_B20)} against fixed B20.`, d: 'The rule and fixed B20 have the same volatility.' },
+    { o: REDUCTION_VS_B20 >= 0.25 ? 'yes' : 'no', t: `Cost swings fall ${pct(REDUCTION_VS_B20)} against fixed B20.`, d: 'The fixed B20 comparison uses the scaled cost series.' },
     { o: 'partial', t: `The rule picks B30 in ${pct(RQ4.b30_months_share)} of past months.`, d: 'Only when the gap is positive. B30 still needs approval.' },
   ] },
 };
@@ -661,7 +663,7 @@ const TABS = [
     title: 'To decide, each month, whether Malaysia’s biodiesel blend stays at B20 or moves to B30.',
   },
   {
-    id: 'obj1', label: 'OBJ1', sub: 'Price', kicker: 'Objective 1',
+    id: 'obj1', label: 'OBJ1', sub: 'Price', kicker: 'OBJ1 · RO1 / RQ1',
     title: 'To develop an Automatic Pricing Formula for biodiesel (APM-Bio).',
     steps: [
       { icon: 'pump', short: 'To set the diesel price', title: 'To set the diesel price', chip: () => rmT(S.mops),
@@ -683,7 +685,7 @@ const TABS = [
           ${term('PME', 'Palm methyl ester: the biodiesel blended into diesel.')}
         </div>${outCard('Biodiesel cost', 'pme', '@pmeSource')}`,
         stack: () => [
-          { icon: 'code', title: 'Equation', src: 'rq1_coefficients · OLS-HAC', body: () => code(`PME_COST(t) = ${coef('const').toFixed(4)}\n            + ${coef('cpo_lag1').toFixed(4)} × CPO(t−1)\n            + ${coef('meoh_rm').toFixed(4)} × Methanol(t)\n            − ${Math.abs(coef('gly_rm')).toFixed(4)} × Glycerol(t)`)
+          { icon: 'code', title: 'Equation', src: 'rq1_coefficients · OLS-HAC', body: () => proposalFormula('cost') + '<p><b>Estimated equation · OLS with HAC standard errors</b></p>' + code('PMEₜ = α + β₁ CPOₜ₋₁ + β₂ MeOHₜ + bᴳ Glyₜ + εₜ') + code(`PME_COST(t) = ${coef('const').toFixed(4)}\n            + ${coef('cpo_lag1').toFixed(4)} × CPO(t−1)\n            + ${coef('meoh_rm').toFixed(4)} × Methanol(t)\n            ${coef('gly_rm') < 0 ? '−' : '+'} ${Math.abs(coef('gly_rm')).toFixed(4)} × Glycerol(t)`)
             + `<div class="build"><div><span>Constant</span><b data-out="fitConst"></b></div><div><span>CPO term</span><b data-out="fitCpo"></b></div><div><span>Methanol term</span><b data-out="fitMeoh"></b></div><div><span>Glycerol term</span><b data-out="fitGly"></b></div><div class="is-total"><span>Fitted PME</span><b data-out="fitTotal"></b></div></div>`
             + `<p class="note">Live terms use the ingredient sliders; at the start values they are the ${SNAP_MONTH} master inputs. Constant + three terms = fitted PME at 2 decimal places. The saved diagnostic reports ${rmT(diag('Fitted'), 2)} with unrounded coefficients; the small difference is coefficient rounding. Residual vs the master series: <b data-out="fitResid"></b>. ${META.functionalForm} form · n = ${META.sampleSize}.</p>` },
           { icon: 'table', title: 'Coefficients', src: 'rq1_coefficients', body: () => tbl([
@@ -715,7 +717,7 @@ const TABS = [
             { icon: 'grid', title: 'Gap summary', src: 'rq1_monthly', body: () => kv([
               ['Months with savings', `${positive} of ${gaps.length}`], ['Below the B15 floor', `${deep} months`],
               ['Lowest', signedRmT(Math.min(...gaps))], ['Highest', signedRmT(Math.max(...gaps))]]) },
-            { icon: 'code', title: 'Formula', src: 'decision_snapshot', body: () => code(`VG = MOPS − PME\nB30 check: viability gap (VG) > ${rmT(A.b30GapThreshold)}\nB15 floor:       VG < ${rmT(A.b15GapFloor)}`) },
+            { icon: 'code', title: 'Formula', src: 'decision_snapshot', body: () => proposalFormula('gap') + code(`VG = MOPS − PME\nB30 check: viability gap (VG) > ${rmT(A.b30GapThreshold)}\nB15 floor:       VG < ${rmT(A.b15GapFloor)}`) },
           ];
         } },
       { icon: 'target', short: 'To find the break-even CPO price', title: 'To find the break-even CPO price', chip: c => `USD ${c.be.brent} → ${rm(c.be.cpo)}`,
@@ -726,29 +728,10 @@ const TABS = [
         stack: () => [
           { icon: 'chart', title: 'Break-even line', src: 'rq1_breakeven', body: () => chart({ rows: Q.rq1_breakeven.rows, x: 'Brent (USD/bbl)', xLabel: 'Brent USD', aria: 'Break-even CPO and diesel price by Brent',
             series: [{ k: 'Break-even CPO (RM/t)', label: 'Break-even CPO', color: 'var(--s4)' }, { k: 'MOPS diesel (RM/t)', label: 'Diesel (MOPS)', color: 'var(--s1)' }] }) },
-          { icon: 'table', title: 'Grid', src: 'rq1_breakeven', body: () => tbl([
+          { icon: 'table', title: 'Grid', src: 'rq1_breakeven', body: () => code('CPO* = (MOPS − α̂ − β̂₂ MeOH − b̂Gly Gly) / β̂₁') + '<p class="note">The fitted cost equals diesel at break-even. The signed glycerol coefficient is b̂Gly.</p>' + tbl([
             { h: 'Brent', v: r => `USD ${r.brent}` }, { h: 'Diesel (MOPS)', v: r => fx(r.mops, 1), n: 1 }, { h: 'Break-even CPO', v: r => fx(r.cpo, 1), n: 1 },
             { h: 'Difference', v: r => fx(r.cpo - r.mops, 1), n: 1 }], BREAK_EVEN, { hl: (r, i) => `hlbe_${i}`, caption: 'Break-even grid' })
             + `<p class="note">RM per tonne. The difference is between the two lines, not the live gap.</p>` },
-        ] },
-      { icon: 'wave', short: 'To test the long-run link', title: 'To test the long-run price link', chip: () => `${JOH_REJ} of ${JOH0.length} reject`,
-        body: () => `<div><div class="out-label">Trace statistic vs 5% critical value · rank zero</div>
-            ${hbars(JOH0.map(r => ({ label: `Lag ${r.kArDiff}`, v: num(r.statistic), text: fx(r.statistic, 1), color: r.rejectAt5Pct ? 'var(--s5)' : 'var(--muted)' })),
-              Math.max(...JOH0.map(r => num(r.statistic))) * 1.08, { v: num(JOH0[0].critical5Pct), label: `5% · ${fx(JOH0[0].critical5Pct, 2)}` })}</div>
-          <div class="out" data-state="${JOH_REJ === JOH0.length ? 'good' : 'hold'}"><div class="out-label">Rank zero rejected</div><div class="out-big">${JOH_REJ} of ${JOH0.length}</div>
-            <div class="out-sub">lag settings · Johansen trace test</div>
-            <div class="tags"><span>Export value</span><span>CPO</span><span>Brent (MYR)</span></div>
-            <span class="badge" data-state="${JOH_REJ === JOH0.length ? 'good' : 'hold'}">${JOH_REJ === JOH0.length ? 'Supported for this price set' : 'Mixed'}</span></div>`,
-        stack: () => [
-          { icon: 'table', title: 'Johansen table', src: 'rq1_johansen', body: () => tbl([
-            { h: 'Lags', v: r => r.kArDiff, n: 1 }, { h: 'Null', v: r => r.nullRank }, { h: 'Trace', v: r => fx(r.statistic, 3), n: 1 },
-            { h: '5% crit.', v: r => fx(r.critical5Pct, 3), n: 1 }, { h: 'Decision', v: r => `<span class="pill ${r.rejectAt5Pct ? 'good' : ''}">${r.rejectAt5Pct ? 'Reject' : 'Keep'}</span>` },
-            { h: 'Rank', v: r => r.selectedRank, n: 1 }], JOH, { caption: 'Johansen trace test' }) },
-          { icon: 'grid', title: 'Selected rank', src: 'rq1_johansen', body: () => kv([['Rank 1', `${RANK_COUNT(1)} settings`], ['Rank 2', `${RANK_COUNT(2)} settings`], ['Lags tested', `${Math.min(...JOH.map(r => num(r.kArDiff)))} to ${Math.max(...JOH.map(r => num(r.kArDiff)))}`]]) },
-          { icon: 'alert', title: 'Three variable sets', src: 'Read before reporting H1', body: () => tbl([
-            { h: 'Check', v: r => `<b>${r[0]}</b>` }, { h: 'Variables', v: r => r[1] }], [
-              ['Saved test', 'Biodiesel export value · CPO · Brent (MYR)'], ['Proposal H1', 'PME · MOPS Diesel · Brent'], ['Cost equation', 'PME cost · CPO (t−1) · Methanol · Glycerol']], { caption: 'Variable sets' })
-            + `<p class="note">This result does not confirm the other two.</p>` },
         ] },
       { icon: 'flag', short: 'To report the viability gap', title: 'To report the viability gap', chip: c => c.p.gap > 0 ? 'Savings' : c.p.gap < 0 ? 'Support needed' : 'Equal',
         body: () => `<div>${outCard('Viability gap from APM-Bio', 'gap', '@gapSentence', 'gapState')}${basisLine('basis')}</div>
@@ -759,7 +742,7 @@ const TABS = [
     ],
   },
   {
-    id: 'obj2', label: 'OBJ2', sub: 'Money sources', kicker: 'Objective 2 · Proposal objective (iii)',
+    id: 'obj2', label: 'OBJ2', sub: 'Money sources', kicker: 'OBJ2 · RO3 / RQ3',
     title: 'To determine the best sources of funding for the BSF.',
     steps: [
       { icon: 'coins', short: 'To set the levy rate (BSL)', title: 'To set the Biodiesel Stability Levy (BSL) rate', chip: () => (S.bslOn ? rmT(S.bslRate) : 'Off'),
@@ -821,13 +804,13 @@ const TABS = [
         body: () => `<div>${seedChips()}</div>${outCard('One year of money plus starting money', 'combined', '@combinedSub')}
           <div class="chips" style="grid-column:1/-1"><button type="button" class="btn btn-primary" data-tab="obj3" data-step="4">Test this money in Objective 3${ICON.chev}</button></div>`,
         stack: () => [
-          { icon: 'code', title: 'Formula', src: 'funding-arithmetic', body: () => code(`levy     = BSL rate × production        (${PROD_PERIOD})\nsavings  = share × modelled savings      (yearly estimate)\nsum      = export-point levy + production tax + levy + savings + starting money (one-off)`)
+          { icon: 'code', title: 'Formula', src: 'rq3_financing', body: () => proposalFormula('levy') + code(`levy     = BSL rate × production        (${PROD_PERIOD})\nsavings  = share × modelled savings      (yearly estimate)\nsum      = export-point levy + production tax + levy + savings + starting money (one-off)`)
             + `<div class="build"><div><span>BSL rate</span><b data-out="eqRate"></b></div><div><span>Production</span><b data-out="eqProd"></b></div><div><span>Savings share</span><b data-out="eqShare"></b></div><div class="is-total"><span>One year plus starting money</span><b data-out="combined"></b></div></div>` },
         ] },
     ],
   },
   {
-    id: 'obj3', label: 'OBJ3', sub: 'Fund test', kicker: 'Objective 3 · Proposal objective (ii)',
+    id: 'obj3', label: 'OBJ3', sub: 'Fund test', kicker: 'OBJ3 · RO2 / RQ2',
     title: 'To evaluate whether a Biodiesel Stabilisation Fund (BSF) can withstand oil price fluctuations.',
     steps: [
       { icon: 'cycle', short: 'To see how the fund moves', title: 'To see how the fund moves each month', chip: () => 'Monthly flow', single: true,
@@ -840,7 +823,7 @@ const TABS = [
             <button type="button" class="btn-link replay" data-replay>${ICON.replay}<span>Replay</span></button></p>
           ${term('BSF', 'Biodiesel Stabilisation Fund: money set aside to pay the gap when biodiesel costs more than diesel.')}`,
         stack: () => [
-          { icon: 'code', title: 'Implemented rule', src: 'rq2 · Python model', body: () => code('F(t) = max(0, F(t−1) + savings(t) + levy(t) − support(t))\nsolvent  if  F(t) > 0 in every month')
+          { icon: 'code', title: 'Fund equation', src: 'rq2_scenarios_9m', body: () => proposalFormula('fund') + '<p><b>Dashboard simulation</b></p>' + code('F(t) = max(0, F(t−1) + savings(t) + levy(t) − support(t))\nsolvent  if  F(t) > 0 in every month')
             + `<p class="note">Unpaid support after the fund empties is not carried forward.</p>` },
           { icon: 'grid', title: 'Run settings', src: 'model_assumptions', body: () => kv([
             ['Blend in the runs', 'B20 · no switching'], ['Simulated paths', num(A.mcPaths).toLocaleString('en-MY')], ['Default starting money', rmMn(A.seedCapitalRmMn)], ['Default BSL', rmT(BASE.bslRateRmT)], ['Export-point levy', `${rmMn(FIXED_EXPORT, 1)} a year`], ['Production tax', `${rmMn(FIXED_PROD, 1)} a year`],
@@ -899,7 +882,7 @@ const TABS = [
               <div class="gb-lines"><em style="bottom:${num(A.solvencyTarget) * 100}%"><b>${pct(A.solvencyTarget, 0)}</b></em><em class="six" style="bottom:90%"><b>90%</b></em></div>
               ${SCENARIOS.map(id => `<div class="gb"><div class="gb-plot"><i class="a" data-h="mc_${id}"></i><i class="b" data-h="m6_${id}"></i></div><span>${scenarioName(id)}</span><small><b data-out="mcv_${id}"></b> · <b data-out="m6v_${id}"></b></small></div>`).join('')}</div>
             <div class="legend"><span style="--k:var(--s3)">Whole period</span><span style="--k:var(--s1)">First 6 months</span></div>` },
-          { icon: 'grid', title: 'Tail results', src: 'rq2_scenarios', body: () => `<div data-show="hasStats">${kv([
+          { icon: 'grid', title: 'Tail results', src: 'rq2_scenarios', body: () => proposalFormula('survival') + `<div data-show="hasStats">${kv([
               ['95th-percentile support requirement (VaR 95%)', '<span data-out="stVar"></span>'], ['Average support in the worst 5% of paths (CVaR 95%)', '<span data-out="stCvar"></span>'], ['Median final balance', '<span data-out="stMed"></span>']])}
               <p class="note" data-out="stPeriod"></p>
               <p class="note">VaR 95% is the cut-off: 95% of paths need no more support than this. CVaR 95% is the average of the paths at or beyond that cut-off.</p></div>
@@ -916,7 +899,7 @@ const TABS = [
           return `<div class="cards4 three">
             <div class="kcard" style="--k:var(--b20)"><span>B20 · low oil</span><strong>${rmMn(b20)}</strong><small>5-year search</small></div>
             <div class="kcard" style="--k:var(--b30)"><span>B30 · low oil</span><strong>${rmMn(b30)}</strong><small>5-year search</small></div>
-            <div class="kcard" style="--k:var(--s5)"><span>B30 minus B20</span><strong>${rmMn(Math.max(0, b30 - b20))}</strong><small>both at the largest amount tested</small></div></div>
+            <div class="kcard" style="--k:var(--s5)"><span>B30 minus B20</span><strong>${rmMn(EVIDENCE?.counts.seedDifference ?? b30 - b20)}</strong><small>Difference between search results</small></div></div>
           <div class="out" data-state="hold"><div class="out-label">Answer</div><div class="out-big md">${SEED_ALL_AT_MAX ? 'Search cap reached' : 'Mixed search results'}</div><div class="out-sub">${rmMn(SEED_MAX)} is the largest amount tested, not a confirmed minimum. The saved table has no search-status column, so “cap reached” is inferred from every result sitting at that amount.</div></div>
           <p class="note">Each blend is searched on its own and stays at that blend for all 5 years, with no switching. The search uses the default money.</p>`; },
         stack: () => [
@@ -929,7 +912,7 @@ const TABS = [
     ],
   },
   {
-    id: 'obj4', label: 'OBJ4', sub: 'Mandate rule', kicker: 'Objective 4',
+    id: 'obj4', label: 'OBJ4', sub: 'Mandate rule', kicker: 'OBJ4 · RO4 / RQ4',
     title: 'To develop a dynamic rule for moving between B20 and B30.',
     steps: [
       { icon: 'scale', short: 'To check the viability gap', title: 'To check the viability gap', chip: c => c.p.pricePass ? 'Pass' : 'Fail',
@@ -937,14 +920,14 @@ const TABS = [
           <p class="note" data-show="pmeFormula">Biodiesel cost comes from the ingredient formula in Objective 1.</p></div>
           <div>${outCard('Viability gap', 'gap', 'Must be above RM 0/t for B30', 'gapState')}<span class="badge" data-state-of="priceState" data-out="priceWord"></span></div>`,
         stack: () => [
-          { icon: 'grid', title: 'Price limits', src: 'model_assumptions', body: () => kv([['B30 viability gap check', `VG > ${rmT(A.b30GapThreshold)}`], ['B15 floor', `VG < ${rmT(A.b15GapFloor)}`], ['Source of VG', 'OBJ1']]) },
+          { icon: 'grid', title: 'Price limits', src: 'model_assumptions', body: () => proposalFormula('rule') + kv([['B30 viability gap check', `VG > ${rmT(A.b30GapThreshold)}`], ['B15 floor', `VG < ${rmT(A.b15GapFloor)}`], ['Source of VG', 'OBJ1']]) },
         ] },
       { icon: 'shield', short: 'To check the fund balance', title: 'To check the fund balance', chip: c => c.p.fundSafe ? 'Pass' : 'Fail',
         body: () => `<div>${slider('fund', 'Fund balance (BSF)')}<p class="note">Enter the current balance. It is not calculated from Objective 2.</p></div>
           <div class="out" data-state-of="fundState"><div class="out-label">Fund balance</div><div class="out-big" data-out="fundT"></div><div class="out-sub">${fundLimit}</div>${fundBar('fundBar', 'fundState')}<span class="badge" data-state-of="fundState" data-out="fundWord"></span></div>`,
         stack: () => [
-          { icon: 'code', title: 'Fund limit', src: 'model_assumptions', body: () => code(`limit = ${num(A.fundSafetyMultiple)} × ${fx(A.rolling12AvgB20DrawdownRmMn, 4)}\n      = ${fx(FUND_LIMIT, 4)}  (RM mn)\nsafe  if  fund > limit   (strictly greater)`)
-            + `<p class="note">${fx(A.rolling12AvgB20DrawdownRmMn, 4)} is the saved rolling 12-month average B20 drawdown. Fixed until a reviewed refresh.</p>` },
+          { icon: 'code', title: 'Fund limit', src: 'model_assumptions', body: () => proposalFormula('rule') + code(`limit = ${num(A.fundSafetyMultiple)} × ${fx(A.rolling12AvgB20DrawdownRmMn, 4)}\n      = ${fx(FUND_LIMIT, 4)}  (RM mn)\nsafe  if  fund > limit   (strictly greater)`)
+            + `<p class="note">${fx(A.rolling12AvgB20DrawdownRmMn, 4)} is the saved rolling 12-month average drawdown at the blends chosen in the backtest. Fixed until a reviewed refresh.</p>` },
         ] },
       { icon: 'stamp', short: 'To confirm B30 approval', title: 'To confirm government approval for B30', chip: () => S.b30Auth ? 'On' : 'Off', single: true,
         body: () => `<div class="switch-row"><div><strong id="sw-obj4">Assume B30 is approved</strong><span>A government decision. This switch only tests the rule.</span></div><button type="button" class="switch" role="switch" data-switch="b30Auth" aria-labelledby="sw-obj4"></button></div>`,
@@ -956,8 +939,8 @@ const TABS = [
         body: () => `<div class="lights" style="grid-template-columns:1fr">${light('1 · Viability gap', 'priceState', 'priceWord', '@gapShort')}${light('2 · Fund balance', 'fundState', 'fundWord', `Above ${rmMn(FUND_LIMIT)}`)}${light('3 · B30 approval', 'approvalState', 'approvalWord', 'Government decision')}</div>
           <div>${verdict('mandate', 'mandateState', 'mandateTag', 'reason')}${basisLine('ruleBasis')}<p class="note">The Objective 3 survival answer is not one of these checks.</p></div>`,
         stack: () => [
-          { icon: 'code', title: 'Rule logic', src: 'policyState', body: () => code(`if VG > ${num(A.b30GapThreshold)} and fund > ${fx(FUND_LIMIT, 2)} and approved:\n    B30\nelif VG < ${num(A.b15GapFloor)} and not fund > ${fx(FUND_LIMIT, 2)}:\n    B15   # proposed safeguard only\nelse:\n    B20`) },
-          { icon: 'grid', title: 'Price map', src: 'rq4_map', body: () => policyMap() + `<p class="note">Viability gap check only. Each cell lists the PME and MOPS behind it.</p>` },
+          { icon: 'code', title: 'Rule logic', src: 'rq4_summary', body: () => proposalFormula('rule') + code(`if VG > ${num(A.b30GapThreshold)} and fund > ${fx(FUND_LIMIT, 2)} and approved:\n    B30\nelif VG < ${num(A.b15GapFloor)} and not fund > ${fx(FUND_LIMIT, 2)}:\n    B15   # proposed safeguard only\nelse:\n    B20`) },
+          { icon: 'grid', title: 'Price map', src: 'rq4_map', body: () => proposalFormula('gap') + policyMap() + `<p class="note">Viability gap check only. Each cell lists the PME and MOPS behind it.</p>` },
         ] },
       { icon: 'globe', short: 'To stress-test five years', title: 'To stress-test five years', chip: c => c.m ? rmMn(c.m.mean) : noRun,
         body: () => `<div>
@@ -1003,7 +986,7 @@ const TABS = [
             { label: 'Fixed B20', v: num(RQ4.mean_b20), text: rmMn(RQ4.mean_b20, 1), color: 'var(--b20)' },
             { label: 'Fixed B30', v: num(RQ4.mean_b30), text: rmMn(RQ4.mean_b30, 1), color: 'var(--b30)' },
             { label: 'The rule', v: num(RQ4.mean_dual), text: rmMn(RQ4.mean_dual, 1), color: 'var(--s5)' }], Math.max(num(RQ4.mean_b30), num(RQ4.mean_b20)) * 1.1) },
-          { icon: 'grid', title: 'Back-test', src: 'rq4_summary', body: () => kv([
+          { icon: 'grid', title: 'Back-test', src: 'rq4_summary', body: () => proposalFormula('volatility') + kv([
             ['Volatility cut vs B30', pct(RQ4.reduction_vs_b30)], ['B30 share of months', pct(RQ4.b30_months_share)], ['Switches per year', fx(RQ4.switches_per_year, 2)],
             ['Cumulative saving vs B30', rmMn(RQ4.cum_saving_vs_b30_rm_mn, 0)], ['Volatility · B20 / B30 / rule', `${fx(RQ4.vol_b20, 1)} / ${fx(RQ4.vol_b30, 1)} / ${fx(RQ4.vol_dual, 1)}`]])
             + `<p class="note">Modelled cost difference, not cash received.</p>` },
@@ -1034,7 +1017,7 @@ const TABS = [
         body: () => `<div>${slider('dec.mops', 'Diesel price (MOPS)')}${slider('dec.pme', 'Biodiesel cost (PME)')}<p class="note">Values come from Objective 1 until you change them here.</p></div>
           <div>${outCard('Viability gap', 'dGap', 'Must be above RM 0/t for B30', 'dGapState')}<span class="badge" data-state-of="dPriceState" data-out="dPriceWord"></span></div>`,
         stack: () => [
-          { icon: 'link', title: 'Where the values come from', src: 'Shared state', body: () => kv([['Diesel price', '<span data-out="dMopsSrc"></span>'], ['Biodiesel cost', '<span data-out="dPmeSrc"></span>'], ['Snapshot month', SNAP_MONTH]])
+          { icon: 'link', title: 'Where the values come from', src: 'decision_snapshot', body: () => proposalFormula('gap') + kv([['Diesel price', '<span data-out="dMopsSrc"></span>'], ['Biodiesel cost', '<span data-out="dPmeSrc"></span>'], ['Snapshot month', SNAP_MONTH]])
             + `<p class="note">Changes here stay on this page. “Use OBJ1 value” returns a field to the objective setting.</p>` },
         ] },
       { icon: 'shield', short: 'To check the fund', title: 'To check the fund balance', chip: c => c.dp.fundSafe ? 'Pass' : 'Fail',
@@ -1068,7 +1051,7 @@ const TABS = [
             <span><button type="button" class="btn-link" data-print>${ICON.print}<span>Print decision summary</span></button></span>
             <span><button type="button" class="btn-link" data-prov-open>${ICON.info}<span>Sources and provenance</span></button></span></div>`,
         stack: () => [
-          { icon: 'list', title: 'Four objectives', src: 'Saved results', body: () => `<div class="objs">${['obj1', 'obj2', 'obj3', 'obj4'].map((id, k) => `<button type="button" class="obj" data-tab="${id}" style="--k:var(--s${k + 1}-ink)"><span>OBJ${k + 1}</span><b>${FINDINGS[id].head}</b><small>${FINDINGS[id].status}</small></button>`).join('')}</div>` },
+          { icon: 'list', title: 'Four objectives', src: 'Saved results', body: () => proposalFormula('rule') + `<div class="objs">${['obj1', 'obj2', 'obj3', 'obj4'].map((id, k) => `<button type="button" class="obj" data-tab="${id}" style="--k:var(--s${k + 1}-ink)"><span>OBJ${k + 1}</span><b>${FINDINGS[id].head}</b><small>${FINDINGS[id].status}</small></button>`).join('')}</div>` },
           { icon: 'quote', title: 'Report line', src: 'This page', body: () => `<p class="report" data-out="dReport"></p><p class="note">A result under these assumptions. Not a forecast, budget or B30 approval.</p>` },
           { icon: 'db', title: 'Snapshot and release', src: 'model_registry', body: () => releaseKv() + `<p class="note"><button type="button" class="btn-link" data-prov-open>Open the source inspector</button></p>` },
         ] },
@@ -1563,10 +1546,16 @@ function openProvenance(id) {
   const dlg = $('#prov');
   const q = id ? Q[id] : null;
   const src = q?.source ?? {};
-  const cols = q ? [...new Set(q.rows.flatMap(r => Object.keys(r)))] : [];
+  const cols = q ? [...new Set(q.rows.flatMap(r => Object.keys(r)))].filter(k => typeof q.rows[0]?.[k] !== "object" || q.rows[0]?.[k] == null) : [];
+  const diagnostic = id === 'rq1_cost_johansen' || id === 'rq1_h1_johansen' ? q?.rows[0] : null;
+  const technical = diagnostic ? proposalFormula('trace') +
+    `<p>${esc(diagnostic.variables)} · ${esc(diagnostic.status)}. ${esc(diagnostic.reason)}</p>` +
+    tbl([{h:'Null',v:r=>r.nullRank},{h:'Trace',v:r=>fx(r.statistic,4),n:1},{h:'5% critical',v:r=>fx(r.critical5Pct,4),n:1}],
+        diagnostic.rows,{caption:'Research diagnostic'}) : id === 'rq1_johansen' ? proposalFormula('trace') : '';
   $('#prov-body').innerHTML = `${q ? `<section class="prov-query"><h3><code>${esc(id)}</code> · ${esc(src.label ?? '')}</h3>
       ${kv([['Rows', String(q.rows.length)], ['Files', esc((src.files ?? []).join(', ') || '—')], ['Filters', esc((src.filters ?? []).join(', ') || '—')]])}
       ${(src.caveats ?? []).map(t => alertBox(esc(t), '')).join('')}
+      ${technical}
       <div class="tbl-wrap prov-rows" tabindex="0" role="region" aria-label="${esc(id)} rows"><table class="tbl dense"><caption class="sr-only">Saved rows of ${esc(id)}</caption><thead><tr>${cols.map(k => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead>
         <tbody>${q.rows.slice(0, 200).map(r => `<tr>${cols.map(k => `<td>${esc(typeof r[k] === 'number' ? fx(r[k], Math.abs(r[k]) < 10 ? 4 : 2) : r[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${q.rows.length > 200 ? `<p class="note">First 200 of ${q.rows.length} rows shown.</p>` : ''}</section>` : ''}

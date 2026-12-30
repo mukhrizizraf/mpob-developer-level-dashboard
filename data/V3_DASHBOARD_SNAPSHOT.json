@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "Malaysia Biodiesel Mandate Decision Studio",
-  "generatedAt": "2026-11-05T20:57:42+08:00",
+  "generatedAt": "2026-12-30T13:04:42+08:00",
   "status": "analytical snapshot",
   "filters": [],
   "queries": {
@@ -10,14 +10,14 @@
         {
           "modelVersion": "Codex-V3-P1",
           "modelStatus": "ANALYTICAL SNAPSHOT",
-          "modelMethod": "OLS-HAC cost equation; real-data log-price Johansen trace test; 10,000-path BSF Monte Carlo; financing comparison; dual-trigger rule",
+          "modelMethod": "OLS-HAC cost equation; workbook Johansen diagnostics; 10,000-path BSF Monte Carlo; financing comparison; dual-trigger rule",
           "functionalForm": "Level-level",
           "sampleStart": "2010-01",
           "dataThrough": "2026-04",
           "dataThroughLabel": "2026-04",
           "sampleSize": 195,
-          "estimatedAt": "2026-11-05T20:57:42+08:00",
-          "estimatedAtLabel": "2026-11-05",
+          "estimatedAt": "2026-12-30T13:04:42+08:00",
+          "estimatedAtLabel": "2026-12-30",
           "refreshMode": "Codex V3 authorised Python refresh",
           "operationalMaster": "MPOB_V3_Codex_Master.xlsx",
           "inputVariableCount": 20,
@@ -2943,167 +2943,209 @@
     "rq1_johansen": {
       "rows": [
         {
+          "nullRank": "r = 0",
+          "statistic": 79.02358532424677,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
           "kArDiff": 1,
-          "nullRank": "r = 0",
-          "statistic": 79.0236,
-          "critical5Pct": 29.796,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
           "selectedRank": 2
         },
         {
+          "nullRank": "r <= 1",
+          "statistic": 23.27497982602499,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": true,
           "kArDiff": 1,
-          "nullRank": "r <= 1",
-          "statistic": 23.275,
-          "critical5Pct": 15.495,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank <= 1",
           "selectedRank": 2
         },
         {
+          "nullRank": "r <= 2",
+          "statistic": 3.231230767253297,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 1,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 72.24107853123782,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
           "kArDiff": 2,
-          "nullRank": "r = 0",
-          "statistic": 72.2411,
-          "critical5Pct": 29.796,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
           "selectedRank": 2
         },
         {
+          "nullRank": "r <= 1",
+          "statistic": 15.766114498844509,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": true,
           "kArDiff": 2,
-          "nullRank": "r <= 1",
-          "statistic": 15.7661,
-          "critical5Pct": 15.495,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank <= 1",
           "selectedRank": 2
         },
         {
+          "nullRank": "r <= 2",
+          "statistic": 2.8284911104938475,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 2,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 64.13378196726093,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
           "kArDiff": 3,
-          "nullRank": "r = 0",
-          "statistic": 64.1338,
-          "critical5Pct": 29.796,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
           "selectedRank": 1
         },
         {
+          "nullRank": "r <= 1",
+          "statistic": 14.922901447849842,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
           "kArDiff": 3,
-          "nullRank": "r <= 1",
-          "statistic": 14.9229,
-          "critical5Pct": 15.495,
-          "rejectAt5Pct": false,
-          "rejectAt5PctLabel": "Do not reject rank <= 1",
           "selectedRank": 1
         },
         {
+          "nullRank": "r <= 2",
+          "statistic": 2.485511819013243,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 3,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 52.329301358530415,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
           "kArDiff": 4,
-          "nullRank": "r = 0",
-          "statistic": 52.3293,
-          "critical5Pct": 29.796,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
           "selectedRank": 1
         },
         {
+          "nullRank": "r <= 1",
+          "statistic": 13.436737496412725,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
           "kArDiff": 4,
-          "nullRank": "r <= 1",
-          "statistic": 13.4367,
-          "critical5Pct": 15.495,
-          "rejectAt5Pct": false,
-          "rejectAt5PctLabel": "Do not reject rank <= 1",
           "selectedRank": 1
         },
         {
+          "nullRank": "r <= 2",
+          "statistic": 2.0969028712249327,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 4,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 40.99711602716048,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
           "kArDiff": 5,
-          "nullRank": "r = 0",
-          "statistic": 40.9971,
-          "critical5Pct": 29.796,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
           "selectedRank": 1
         },
         {
+          "nullRank": "r <= 1",
+          "statistic": 13.84212096746711,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
           "kArDiff": 5,
-          "nullRank": "r <= 1",
-          "statistic": 13.8421,
-          "critical5Pct": 15.495,
-          "rejectAt5Pct": false,
-          "rejectAt5PctLabel": "Do not reject rank <= 1",
           "selectedRank": 1
         },
         {
+          "nullRank": "r <= 2",
+          "statistic": 1.948500325929902,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 5,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 30.580178235343915,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
           "kArDiff": 6,
-          "nullRank": "r = 0",
-          "statistic": 30.5802,
-          "critical5Pct": 29.796,
-          "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
           "selectedRank": 1
         },
         {
+          "nullRank": "r <= 1",
+          "statistic": 13.208619673898353,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
           "kArDiff": 6,
-          "nullRank": "r <= 1",
-          "statistic": 13.2086,
-          "critical5Pct": 15.495,
-          "rejectAt5Pct": false,
-          "rejectAt5PctLabel": "Do not reject rank <= 1",
           "selectedRank": 1
         },
         {
-          "kArDiff": 7,
+          "nullRank": "r <= 2",
+          "statistic": 1.8620708438096913,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 6,
+          "selectedRank": 1
+        },
+        {
           "nullRank": "r = 0",
-          "statistic": 31.3291,
-          "critical5Pct": 29.796,
+          "statistic": 31.329077958931254,
+          "critical5Pct": 29.7961,
           "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
-          "selectedRank": 1
-        },
-        {
           "kArDiff": 7,
-          "nullRank": "r <= 1",
-          "statistic": 12.1377,
-          "critical5Pct": 15.495,
-          "rejectAt5Pct": false,
-          "rejectAt5PctLabel": "Do not reject rank <= 1",
           "selectedRank": 1
         },
         {
-          "kArDiff": 8,
+          "nullRank": "r <= 1",
+          "statistic": 12.137718622002867,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
+          "kArDiff": 7,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 1.7472528241439438,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 7,
+          "selectedRank": 1
+        },
+        {
           "nullRank": "r = 0",
-          "statistic": 31.4612,
-          "critical5Pct": 29.796,
+          "statistic": 31.46120987020238,
+          "critical5Pct": 29.7961,
           "rejectAt5Pct": true,
-          "rejectAt5PctLabel": "Reject rank zero",
+          "kArDiff": 8,
           "selectedRank": 1
         },
         {
-          "kArDiff": 8,
           "nullRank": "r <= 1",
-          "statistic": 13.4362,
-          "critical5Pct": 15.495,
+          "statistic": 13.43623833490315,
+          "critical5Pct": 15.4943,
           "rejectAt5Pct": false,
-          "rejectAt5PctLabel": "Do not reject rank <= 1",
+          "kArDiff": 8,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 1.8206068034834992,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 8,
           "selectedRank": 1
         }
       ],
       "source": {
-        "label": "Real-data PME/CPO/Brent Johansen audit",
+        "label": "Supplementary export price system",
         "files": [
-          "data/real_world_sources/real_pme_cointegration_results.json",
-          "data/real_world_sources/real_pme_cointegration_results.csv",
-          "data/real_world_sources/run_real_pme_cointegration.py"
+          "MPOB_V3_Codex_Master.xlsx / MONTHLY DATA",
+          "codex_pipeline/rq1_cost_johansen.py"
         ],
         "filters": [
-          "2012-01 through 2026-04; 172 consecutive monthly observations",
-          "Log-price Johansen trace test; restricted intercept; k_ar_diff 1–8",
-          "No missing-month filling or interpolation"
+          "G, D, B × C in natural logs, from January 2012 to the first missing input",
+          "Constant, lagged differences 1 to 8. No interpolation."
         ],
         "caveats": [
-          "PME is aggregate Malaysian biodiesel export unit value, not a domestic transaction price or quoted PME FOB price.",
-          "CPO is used instead of MOPS/Platts; this is real proxy-system evidence, not literal confirmation of the proposal H1.",
-          "Brent USD/bbl is converted with BNM MYR/USD monthly averages.",
-          "Eighteen sample months have biodiesel export volume below 1,000 tonnes.",
           "ANALYTICAL SNAPSHOT; no output becomes OFFICIAL through this pipeline."
         ],
         "metricDefinitions": []
@@ -3291,10 +3333,99 @@
       "rows": [
         {
           "test": "Pesaran-Shin-Smith bounds F (Case III)",
-          "statistic": "Not available",
-          "threshold": "Not available",
-          "result": "Review required",
-          "interpretation": "Diagnostic did not run: AttributeError: 'BoundsTestResult' object has no attribute 'crit_vals'"
+          "specification": "H1 proxy: simulated PME cost ~ simulated diesel benchmark (MOPS proxy) + Brent crude",
+          "statistic": 2.5613,
+          "threshold": "I(0) 3.2290 / I(1) 4.3223",
+          "result": "Do not reject no level relationship",
+          "interpretation": "pme_rm dependent; mops_rm, brent_usd regressors. PME and MOPS are RM/t; Brent is USD/bbl as supplied in the master. ARDL(1, 2, 1), BIC over 64 candidates, selection hold-back=4; final refit hold-back=2; n=194. Case III: unrestricted constant, no trend. Asymptotic bounds; lower/upper p=0.1254/0.3419. Residual Ljung-Box(12), unadjusted p=0.07221. Conditional level-relationship screen; proxy PME/MOPS and residual assumptions limit inference. This is the written H1 specification. No soybean added. Does not establish causality or the proposal's named structural breaks.",
+          "lowerBound5Pct": 3.2290217,
+          "upperBound5Pct": 4.3222818,
+          "ardlOrder": [
+            1,
+            2,
+            1
+          ],
+          "observations": 194,
+          "integrationScreenPassed": true,
+          "residualLjungBoxP12": 0.07221249997479785,
+          "dependent": "pme_rm",
+          "regressors": [
+            "mops_rm",
+            "brent_usd"
+          ],
+          "isH1Specification": true
+        },
+        {
+          "test": "ADF integration screen: pme_rm",
+          "specification": "H1 proxy: simulated PME cost ~ simulated diesel benchmark (MOPS proxy) + Brent crude",
+          "statistic": -11.2054,
+          "threshold": -2.8766,
+          "result": "First difference stationary at 5%",
+          "interpretation": "Level p=0.2404; first-difference p=2.191e-20. Constant, BIC lags up to 12. Screening evidence only; no proof of integration order."
+        },
+        {
+          "test": "ADF integration screen: mops_rm",
+          "specification": "H1 proxy: simulated PME cost ~ simulated diesel benchmark (MOPS proxy) + Brent crude",
+          "statistic": -10.4627,
+          "threshold": -2.8766,
+          "result": "First difference stationary at 5%",
+          "interpretation": "Level p=0.08362; first-difference p=1.346e-18. Constant, BIC lags up to 12. Screening evidence only; no proof of integration order."
+        },
+        {
+          "test": "ADF integration screen: brent_usd",
+          "specification": "H1 proxy: simulated PME cost ~ simulated diesel benchmark (MOPS proxy) + Brent crude",
+          "statistic": -10.2415,
+          "threshold": -2.8766,
+          "result": "First difference stationary at 5%",
+          "interpretation": "Level p=0.1846; first-difference p=4.737e-18. Constant, BIC lags up to 12. Screening evidence only; no proof of integration order."
+        },
+        {
+          "test": "Pesaran-Shin-Smith bounds F (Case III)",
+          "specification": "Supplementary: PME cost ~ CPO + MOPS diesel",
+          "statistic": 9.9031,
+          "threshold": "I(0) 3.2290 / I(1) 4.3223",
+          "result": "Reject no level relationship",
+          "interpretation": "pme_rm dependent; cpo_rm, mops_rm regressors. All prices are RM/t in levels. ARDL(3, 4, 1), BIC over 64 candidates, selection hold-back=4; final refit hold-back=4; n=192. Case III: unrestricted constant, no trend. Asymptotic bounds; lower/upper p=1.414e-06/1.61e-05. Residual Ljung-Box(12), unadjusted p=8.229e-05. Conditional level-relationship screen; proxy PME/MOPS and residual assumptions limit inference. Supplementary APM-Bio operational price-system screen; it is not the written H1 test. No soybean added. Does not establish causality or the proposal's named structural breaks. Residual autocorrelation flagged: review lag specification before relying on nominal bounds inference.",
+          "lowerBound5Pct": 3.2290217,
+          "upperBound5Pct": 4.3222818,
+          "ardlOrder": [
+            3,
+            4,
+            1
+          ],
+          "observations": 192,
+          "integrationScreenPassed": true,
+          "residualLjungBoxP12": 8.228919121770329e-05,
+          "dependent": "pme_rm",
+          "regressors": [
+            "cpo_rm",
+            "mops_rm"
+          ],
+          "isH1Specification": false
+        },
+        {
+          "test": "ADF integration screen: pme_rm",
+          "specification": "Supplementary: PME cost ~ CPO + MOPS diesel",
+          "statistic": -11.2054,
+          "threshold": -2.8766,
+          "result": "First difference stationary at 5%",
+          "interpretation": "Level p=0.2404; first-difference p=2.191e-20. Constant, BIC lags up to 12. Screening evidence only; no proof of integration order."
+        },
+        {
+          "test": "ADF integration screen: cpo_rm",
+          "specification": "Supplementary: PME cost ~ CPO + MOPS diesel",
+          "statistic": -11.4104,
+          "threshold": -2.8766,
+          "result": "First difference stationary at 5%",
+          "interpretation": "Level p=0.2827; first-difference p=7.273e-21. Constant, BIC lags up to 12. Screening evidence only; no proof of integration order."
+        },
+        {
+          "test": "ADF integration screen: mops_rm",
+          "specification": "Supplementary: PME cost ~ CPO + MOPS diesel",
+          "statistic": -10.4627,
+          "threshold": -2.8766,
+          "result": "First difference stationary at 5%",
+          "interpretation": "Level p=0.08362; first-difference p=1.346e-18. Constant, BIC lags up to 12. Screening evidence only; no proof of integration order."
         },
         {
           "test": "Zivot-Andrews PME cost",
@@ -13421,8 +13552,6131 @@
         ],
         "metricDefinitions": []
       }
+    },
+    "rq1_cost_johansen": {
+      "rows": [
+        {
+          "status": "Rank withheld · numerical instability",
+          "reason": "An eigenvalue is almost one. Check the construction of the price series before interpreting this diagnostic.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 5418.891764999156,
+              "critical5Pct": 47.8545,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 13.087899613065927,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 6.653073865977835,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 3",
+              "statistic": 2.3270477152533826,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_rm",
+              "levelP": 0.2410923785420639,
+              "differenceP": 2.5661292747223564e-20
+            },
+            {
+              "variable": "cpo_lag1",
+              "levelP": 0.25653247536757007,
+              "differenceP": 6.85269674666226e-21
+            },
+            {
+              "variable": "meoh_rm",
+              "levelP": 0.5488469616162339,
+              "differenceP": 2.493282438314507e-28
+            },
+            {
+              "variable": "gly_rm",
+              "levelP": 0.560622355973831,
+              "differenceP": 2.627280654857166e-29
+            }
+          ],
+          "variables": "PME cost, CPO(t−1), methanol, glycerol",
+          "detOrder": 0,
+          "lagDifferences": 1,
+          "form": "levels",
+          "sampleStart": "2010-02",
+          "sampleEnd": "2026-04",
+          "observations": 195,
+          "selectedRank": null,
+          "eigenvalues": [
+            0.999999999999315,
+            0.032791378694321395,
+            0.022165301594412688,
+            0.011984844767677449
+          ],
+          "effectiveN": 193
+        }
+      ],
+      "source": {
+        "label": "Supplementary Johansen: cost-equation variables",
+        "files": [
+          "MPOB_V3_Codex_Master.xlsx / MONTHLY DATA",
+          "codex_pipeline/rq1_cost_johansen.py"
+        ],
+        "filters": [
+          "Codex V3 authorised refresh"
+        ],
+        "caveats": [
+          "ANALYTICAL SNAPSHOT; no output becomes OFFICIAL through this pipeline."
+        ],
+        "metricDefinitions": []
+      }
+    },
+    "rq1_h1_johansen": {
+      "rows": [
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 28.906353313103345,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 11.507778870542664,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 2.587248717257527,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_rm",
+              "levelP": 0.24041067785599024,
+              "differenceP": 2.1911748493050657e-20
+            },
+            {
+              "variable": "mops_rm",
+              "levelP": 0.08361826990788224,
+              "differenceP": 1.346102923252138e-18
+            },
+            {
+              "variable": "brent_usd",
+              "levelP": 0.18458237135758893,
+              "differenceP": 4.736631916907219e-18
+            }
+          ],
+          "variables": "PME cost, MOPS Diesel, Brent (USD)",
+          "detOrder": 0,
+          "lagDifferences": 1,
+          "form": "levels",
+          "sampleStart": "2010-01",
+          "sampleEnd": "2026-04",
+          "observations": 196,
+          "selectedRank": 0,
+          "eigenvalues": [
+            0.08577939400216297,
+            0.04494095595953961,
+            0.013247798711172223
+          ],
+          "effectiveN": 194
+        }
+      ],
+      "source": {
+        "label": "H1 price system · workbook proxies",
+        "files": [
+          "MPOB_V3_Codex_Master.xlsx / MONTHLY DATA",
+          "codex_pipeline/rq1_cost_johansen.py"
+        ],
+        "filters": [
+          "Codex V3 authorised refresh"
+        ],
+        "caveats": [
+          "ANALYTICAL SNAPSHOT; no output becomes OFFICIAL through this pipeline."
+        ],
+        "metricDefinitions": []
+      }
     }
   },
-  "releaseFingerprint": "4e7e2e7daa40993dceaefca60f7b63720cba23d8d378be05ae26d3913a4c703d",
-  "buildStatus": "complete"
+  "releaseFingerprint": "2357de8acc5197fb33cd5d6a597d122b37ff7a3689a97b023627fea93c772426",
+  "buildStatus": "complete",
+  "evidence": {
+    "proposal": {
+      "cost": [
+        "Component 1 · Theoretical Foundation: Core Pricing Equation (APM-Bio)",
+        "Pᵦᵢₒ,ₜ = α + β₁ CPOₜ₋₁ + β₂ MeOHₜ + β₃ OPEXₜ − γ Glyₜ + εₜ",
+        "Pᵦᵢₒ is biodiesel cost. CPO is crude palm oil, MeOH is methanol, Gly is the glycerol credit and OPEX covers catalyst and energy. The fit uses column I and omits a separate OPEX coefficient."
+      ],
+      "gap": [
+        "Component 1 · Empirical Estimation and Viability Gap Analysis",
+        "VGₜ = Pᴅɪᴇꜱᴇʟ,ₜ − Pᵦᵢₒ,ₜ",
+        "The workbook uses MOPS Diesel (H) minus PME cost (I), in RM per tonne. The fitted estimate is available as a scenario."
+      ],
+      "fund": [
+        "Component 2 · BSF Mathematical Model",
+        "Fₜ = Fₜ₋₁ + Sₜ − Dₜ\nSₜ = max(0, VGₜ) × Qₘₐₙdₐₜₑ\nDₜ = max(0, −VGₜ) × Qₘₐₙdₐₜₑ",
+        "Q is the mandated volume in tonnes. The simulation adds levy and tax receipts, applies the savings share and floors the balance at zero."
+      ],
+      "rule": [
+        "Component 3 · Dual-Trigger Mechanism",
+        "VGₜ > 0 and Fₜ > 3 × D̄₁₂  →  B30 eligible\nVGₜ < −500 or Fₜ < D̄₁₂  →  B20",
+        "D̄₁₂ is the rolling average of 12 monthly drawdowns. The dashboard adds an approval check and a proposed B15 safeguard. Its backtest uses the blend selected in each month."
+      ],
+      "levy": [
+        "Component 2 · WPL Reform Simulation & Biodiesel Stability Levy (BSL) Proposal",
+        "Annual BSL = rate × annual CPO production",
+        "This is the arithmetic of the proposal’s example. The dashboard uses the last 12 months of production and a selectable rate."
+      ],
+      "survival": [
+        "Component 2 · Monte Carlo Simulation (10,000 iterations)",
+        "Pr(solvent) = count(min Fₜ > 0) / number of paths",
+        "The proposal defines survival over nine months. The dashboard also reports the first six months and a separate five-year run."
+      ],
+      "volatility": [
+        "Component 3 · Historical Backtesting (2010–2025) · H4",
+        "Reduction = 1 − σ(rule) / σ(fixed blend)",
+        "The proposal describes annual cost volatility. The dashboard compares monthly costs with scaled fixed-blend costs."
+      ],
+      "trace": [
+        "Component 1 · Empirical Estimation and Viability Gap Analysis",
+        "J(r) = −T Σᵢ₌ᵣ₊₁ᵐ ln(1 − λᵢ)",
+        "The proposal names Johansen. This is the trace statistic used in Python. T is the effective sample and λ denotes the ordered eigenvalues. The diagnostic does not drive the mandate."
+      ]
+    },
+    "sources": {
+      "cost": {
+        "type": "code",
+        "file": "codex_pipeline/rq1_apm_bio.py",
+        "start": 116,
+        "lines": [
+          "    sample[\"cpo_lag1\"] = sample[\"cpo_rm\"].shift(1)",
+          "    sample = sample.dropna()",
+          "    x = sm.add_constant(sample[[\"cpo_lag1\", \"meoh_rm\", \"gly_rm\"]])",
+          "    fit = sm.OLS(sample[\"pme_rm\"], x).fit(cov_type=\"HAC\", cov_kwds={\"maxlags\": 12})"
+        ]
+      },
+      "gap": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 118,
+        "lines": [
+          "    latest = rq1[\"latest\"]",
+          "    mandate, reason = _decision(float(latest[\"vg\"]), seed_rm_mn, safety_threshold, b30_authorised)"
+        ]
+      },
+      "breakEven": {
+        "type": "code",
+        "file": "codex_pipeline/rq1_apm_bio.py",
+        "start": 156,
+        "lines": [
+          "        mops = (mops_intercept + mops_slope * brent) * float(latest.myr_per_usd)",
+          "        cpo = (mops - float(fit.params[\"const\"]) - float(fit.params[\"meoh_rm\"]) * float(latest.meoh_rm) - float(fit.params[\"gly_rm\"]) * float(latest.gly_rm)) / float(fit.params[\"cpo_lag1\"])",
+          "        break_even.append({\"Brent (USD/bbl)\": brent, \"MOPS diesel (RM/t)\": round(mops, 1), \"Break-even CPO (RM/t)\": round(cpo, 1)})"
+        ]
+      },
+      "trace": {
+        "type": "code",
+        "file": "codex_pipeline/rq1_cost_johansen.py",
+        "start": 44,
+        "lines": [
+          "        fit = coint_johansen(values, det_order=0, k_ar_diff=lag)",
+          "        roots = fit.eig"
+        ]
+      },
+      "rank": {
+        "type": "code",
+        "file": "codex_pipeline/rq1_cost_johansen.py",
+        "start": 54,
+        "lines": [
+          "            reject = bool(stat > critical)",
+          "            if sequential and reject:",
+          "                rank += 1",
+          "            else:",
+          "                sequential = False",
+          "            result[\"rows\"].append({\"nullRank\": f\"r ≤ {i}\", \"statistic\": float(stat),"
+        ]
+      },
+      "adf": {
+        "type": "code",
+        "file": "codex_pipeline/rq1_cost_johansen.py",
+        "start": 41,
+        "lines": [
+          "            level = adfuller(values[name], maxlag=12, regression=\"c\", autolag=\"BIC\")",
+          "            difference = adfuller(values[name].diff().dropna(), maxlag=12, regression=\"c\", autolag=\"BIC\")",
+          "            result[\"adf\"].append({\"variable\": name, \"levelP\": float(level[1]), \"differenceP\": float(difference[1])})"
+        ]
+      },
+      "fund": {
+        "type": "code",
+        "file": "codex_pipeline/rq2_bsf_resilience.py",
+        "start": 90,
+        "lines": [
+          "    vg = paths[\"vg\"]",
+          "    monthly_blend_t = annual_volume_mt * 1_000_000 / 12",
+          "    monthly_income_rm_mn = (bsl_rate * annual_cpo_mt + fixed_income_year_rm_mn) / 12",
+          "    savings = np.maximum(vg, 0) * monthly_blend_t / 1_000_000 * capture",
+          "    drawdown = np.maximum(-vg, 0) * monthly_blend_t / 1_000_000",
+          "    fund = np.empty((vg.shape[0], vg.shape[1] + 1), dtype=float)",
+          "    fund[:, 0] = seed_rm_mn",
+          "    for t in range(vg.shape[1]):",
+          "        fund[:, t + 1] = np.maximum(0, fund[:, t] + savings[:, t] + monthly_income_rm_mn - drawdown[:, t])",
+          "    return {\"fund\": fund[:, 1:], \"drawdown\": drawdown, \"savings\": savings}"
+        ]
+      },
+      "survival": {
+        "type": "code",
+        "file": "codex_pipeline/rq2_bsf_resilience.py",
+        "start": 104,
+        "lines": [
+          "    positive = (fund > 0).all(axis=1)",
+          "    drawdown = sim[\"drawdown\"].sum(axis=1)",
+          "    var95 = float(np.quantile(drawdown, 0.95))",
+          "    tail = drawdown[drawdown >= var95]",
+          "    return {",
+          "        \"solvency_prob\": float(positive.mean()),",
+          "        \"p6_months\": float((fund[:, : min(6, fund.shape[1])] > 0).all(axis=1).mean()),",
+          "        \"var95_rm_m\": var95, \"cvar95_rm_m\": float(tail.mean()) if len(tail) else var95,"
+        ]
+      },
+      "grid": {
+        "type": "code",
+        "file": "codex_pipeline/rq2_bsf_resilience.py",
+        "start": 142,
+        "lines": [
+          "            running = base + elapsed * (bsl * annual_cpo_mt + fixed_income_year_rm_mn) / 12",
+          "            need_all, need_6 = -running.min(axis=1), -running[:, :first6].min(axis=1)",
+          "            for seed in FUND_SEED_OPTIONS:",
+          "                rows.append({\"Case\": case, \"Months\": months, \"BSL\": bsl, \"Capture\": capture, \"Seed\": seed,",
+          "                             \"solvency_prob\": round(float((seed > need_all).mean()), 4), \"p6_months\": round(float((seed > need_6).mean()), 4)})"
+        ]
+      },
+      "prices": {
+        "type": "code",
+        "file": "codex_pipeline/rq2_bsf_resilience.py",
+        "start": 83,
+        "lines": [
+          "    pme = params[\"pme_intercept\"] + params[\"pme_slope_cpo\"] * cpo[:, 1:]",
+          "    mops = (params[\"mops_intercept_usd\"] + params[\"mops_slope_usd\"] * brent[:, 1:]) * myr",
+          "    return {\"vg\": mops - pme, \"cpo\": cpo[:, 1:], \"brent\": brent[:, 1:]}"
+        ]
+      },
+      "seed": {
+        "type": "code",
+        "file": "codex_pipeline/rq2_bsf_resilience.py",
+        "start": 121,
+        "lines": [
+          "    for seed in np.arange(0.0, 5000.1, 25.0):",
+          "        if summary(simulate_bsf(paths, annual_volume_mt, seed, bsl_rate, annual_cpo_mt, 1.0, fixed_income_year_rm_mn))[\"solvency_prob\"] >= SOLVENCY_TARGET:",
+          "            return float(seed)",
+          "    return 5000.0"
+        ]
+      },
+      "levy": {
+        "type": "code",
+        "file": "codex_pipeline/rq3_financing.py",
+        "start": 31,
+        "lines": [
+          "    annual_cpo_mt = float(df[\"cpo_prod_kt\"].tail(12).sum() / 1_000)",
+          "    annual_export_mt = float(df[\"cpo_exports_kt\"].tail(12).sum() / 1_000)",
+          "    bsl_rows = []",
+          "    for label, multiplier in ((\"Low production (−10%)\", .90), (\"Base production\", 1.00), (\"High production (+10%)\", 1.10)):",
+          "        for rate in bsl_rates:",
+          "            revenue = annual_cpo_mt * multiplier * rate",
+          "            bsl_rows.append({\"Production scenario\": label, \"CPO production (MT)\": f\"{annual_cpo_mt * multiplier:.2f} mn\","
+        ]
+      },
+      "savings": {
+        "type": "code",
+        "file": "codex_pipeline/rq3_financing.py",
+        "start": 41,
+        "lines": [
+          "    annual_volume_mt = float(df[\"diesel_ml\"].tail(12).mean()) * 12 * .20 * .88 / 1_000",
+          "    historical_savings = np.maximum(df[\"vg\"], 0) * annual_volume_mt * 1_000_000 / 12 / 1_000_000",
+          "    savings_year = pd.DataFrame({\"year\": df[\"month\"].astype(str).str[:4], \"saving\": historical_savings}).groupby(\"year\")[\"saving\"].sum()"
+        ]
+      },
+      "incidence": {
+        "type": "code",
+        "file": "codex_pipeline/rq3_financing.py",
+        "start": 24,
+        "lines": [
+          "    return abs(CPO_DEMAND_ELASTICITY) / (CPO_SUPPLY_ELASTICITY + abs(CPO_DEMAND_ELASTICITY))"
+        ]
+      },
+      "cv": {
+        "type": "code",
+        "file": "codex_pipeline/rq3_financing.py",
+        "start": 20,
+        "lines": [
+          "    return float(values.std(ddof=1) / values.mean()) if len(values) > 1 and values.mean() else 0.0"
+        ]
+      },
+      "wpl": {
+        "type": "code",
+        "file": "proposal_engine/wpl.py",
+        "start": 22,
+        "lines": [
+          "    excess = max(price-threshold, 0)",
+          "    current = excess*baseline_rate",
+          "    selected = excess*rate if enabled else 0",
+          "    return dict(excess_rm_t=excess, baseline_rm_per_ffb_t=current,",
+          "                selected_rm_per_ffb_t=selected, change_rm_per_ffb_t=selected-current,"
+        ]
+      },
+      "rule": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 15,
+        "lines": [
+          "    safe = fund > safety_threshold",
+          "    if gap > B30_THRESHOLD_RM_T and safe and authorised:",
+          "        return \"B30\", \"Positive price gap, safe fund and formal B30 authority pass.\"",
+          "    if gap < B15_FLOOR_RM_T and not safe:",
+          "        return \"B15\", \"Deep stress and fund pressure activate the proposed safeguard.\"",
+          "    return \"B20\", \"Default position until all B30 gates pass.\""
+        ]
+      },
+      "limit": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 116,
+        "lines": [
+          "    backtest, avg_drawdown = _backtest(df, seed_rm_mn, bsl_rate)",
+          "    safety_threshold = FUND_SAFETY_MULTIPLE * avg_drawdown"
+        ]
+      },
+      "history": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 34,
+        "lines": [
+          "        rolling = float(np.mean(drawdowns[-12:])) if drawdowns else estimated_drawdown",
+          "        threshold = FUND_SAFETY_MULTIPLE * rolling",
+          "        mandate, _ = _decision(vg, fund, threshold, authorised=True)",
+          "        monthly_volume_t = annual_diesel_mt * MANDATE_LEVELS[mandate] * 1_000_000 / 12",
+          "        savings = max(vg, 0) * monthly_volume_t / 1_000_000",
+          "        drawdown = max(-vg, 0) * monthly_volume_t / 1_000_000",
+          "        levy = (bsl_rate * annual_cpo_mt + fixed) / 12",
+          "        fund = max(0.0, fund + savings + levy - drawdown)",
+          "        history.append({\"period\": str(row.month), \"vg\": vg, \"mandate\": mandate, \"fund\": fund,",
+          "                        \"fiscal_cost\": drawdown, \"cpo_absorbed_mt\": monthly_volume_t / 1_000_000,"
+        ]
+      },
+      "volatility": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 120,
+        "lines": [
+          "    fixed = {}",
+          "    for blend in (\"B15\", \"B20\", \"B30\"):",
+          "        multiplier = MANDATE_LEVELS[blend] / MANDATE_LEVELS[\"B20\"]",
+          "        fixed[blend] = backtest[\"fiscal_cost\"] * multiplier",
+          "    dual_cost = backtest[\"fiscal_cost\"]"
+        ]
+      },
+      "matrix": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 104,
+        "lines": [
+          "                rows.append({\"Energy\": energy, \"Geopolitics\": geopolitics, \"Ceiling\": ceiling,",
+          "                             \"Brent mean (USD/bbl)\": round(float(paths[\"brent\"].mean()), 0),",
+          "                             \"Net fiscal cost 5y (RM mn, mean)\": round(float(costs.mean()), 1),",
+          "                             \"Net fiscal cost 5y (RM mn, p95)\": round(float(np.quantile(costs, .95)), 1),",
+          "                             \"Fiscal cost sigma (RM mn)\": round(float(costs.std()), 1),",
+          "                             \"Switches per year\": round(float(switches.mean() / 5), 2),",
+          "                             \"CPO absorbed (mn t/5y)\": round(float(absorbed.mean()), 3),",
+          "                             \"End fund median (RM mn)\": round(float(np.median(fund)), 1)})"
+        ]
+      },
+      "map": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 62,
+        "lines": [
+          "            pme = cpo_intercept + cpo_slope * cpo",
+          "            mops = (mops_intercept + mops_slope * brent) * float(latest.myr_per_usd)",
+          "            vg = mops - pme",
+          "            mandate, _ = _decision(vg, map_fund, safety_threshold, authorised=True)"
+        ]
+      },
+      "impact": {
+        "type": "code",
+        "file": "codex_pipeline/rq4_mandate_rule.py",
+        "start": 128,
+        "lines": [
+          "    avg_gap = float(df[\"vg\"].tail(12).mean())",
+          "    b30_extra_cost = max(-avg_gap, 0) * (b30_volume - b20_volume)",
+          "    annual_diesel_ml = float(df[\"diesel_ml\"].tail(12).mean()) * 12",
+          "    extra_biofuel_bl = annual_diesel_ml * (MANDATE_LEVELS[\"B30\"] - MANDATE_LEVELS[\"B20\"]) / 1_000"
+        ]
+      },
+      "scenario": {
+        "type": "code",
+        "file": "codex_pipeline/dashboard_evidence.py",
+        "start": 101,
+        "lines": [
+          "    terms = [k, a * inputs[\"cpoLag\"], b * inputs[\"methanol\"], g * inputs[\"glycerol\"]]",
+          "    fitted = sum(terms)",
+          "    shared = dict(inputs)",
+          "    if inputs[\"pmeMode\"] == \"formula\":",
+          "        shared[\"pme\"] = fitted",
+          "    if not inputs[\"bslOn\"]:"
+        ]
+      },
+      "money": {
+        "type": "code",
+        "file": "codex_pipeline/dashboard_evidence.py",
+        "start": 77,
+        "lines": [
+          "    production = base[\"production\"] * inputs[\"productionPct\"] / 100",
+          "    tax = base[\"tax\"] * inputs[\"productionPct\"] / 100",
+          "    levy = production * inputs[\"bslRate\"]",
+          "    savings = base[\"savings\"] * inputs[\"capture\"]",
+          "    annual = base[\"exports\"] + tax + levy + savings",
+          "    return dict(production=production, tax=tax, levy=levy, savings=savings,",
+          "                annual=annual, combined=annual + inputs[\"governmentSeed\"],",
+          "                subtotal=levy + savings)"
+        ]
+      }
+    },
+    "base": {
+      "defaults": {
+        "mops": 4004.93,
+        "pme": 4650.94,
+        "pmeMode": "latest",
+        "cpoLag": 4321.0,
+        "methanol": 1647.041175,
+        "glycerol": 2951.055675,
+        "fund": 1000.0,
+        "b30Auth": false,
+        "bslOn": true,
+        "bslRate": 25.0,
+        "capture": 1.0,
+        "productionPct": 100,
+        "governmentSeed": 1000.0,
+        "wplRate": 3.0,
+        "wplCpo": 4567.5
+      },
+      "coefficients": [
+        168.9537,
+        1.054,
+        0.1117,
+        -0.0945
+      ],
+      "production": 20.64726,
+      "exports": 407.95,
+      "tax": 516.18,
+      "savings": 80.72,
+      "limit": 693.4766999999999,
+      "wpl": {
+        "WPL_BASELINE_RATE": 0.03,
+        "WPL_THRESHOLD_PEN_RM_T": 3150,
+        "WPL_THRESHOLD_EAST_RM_T": 3650,
+        "WPL_SCENARIO_ON": 1,
+        "WPL_SCENARIO_RATE": 0.03,
+        "WPL_RATE_STEP": 0.001,
+        "WPL_RATE_MIN": 0,
+        "WPL_RATE_MAX": 0.06,
+        "WPL_SCENARIO_CPO_RM_T": 4567.5,
+        "WPL_ELIGIBLE_FFB_PEN_T": null,
+        "WPL_ELIGIBLE_FFB_EAST_T": null,
+        "WPL_BSF_ALLOCATION": 0
+      }
+    },
+    "saved": {
+      "terms": [
+        168.9537,
+        4554.334,
+        183.9744992475,
+        -278.8747612875
+      ],
+      "fitted": 4628.38743796,
+      "residual": 22.55256203999943,
+      "objective": {
+        "values": {
+          "mops": 4004.93,
+          "pme": 4650.94,
+          "pmeMode": "latest",
+          "cpoLag": 4321.0,
+          "methanol": 1647.041175,
+          "glycerol": 2951.055675,
+          "fund": 1000.0,
+          "b30Auth": false,
+          "bslOn": true,
+          "bslRate": 25.0,
+          "capture": 1.0,
+          "productionPct": 100,
+          "governmentSeed": 1000.0,
+          "wplRate": 3.0,
+          "wplCpo": 4567.5
+        },
+        "gap": -646.0099999999998,
+        "mandate": "B20",
+        "reason": "Default position until all B30 gates pass.",
+        "pricePass": false,
+        "fundSafe": true,
+        "checks": 1,
+        "money": {
+          "production": 20.647260000000003,
+          "tax": 516.18,
+          "levy": 516.1815,
+          "savings": 80.72,
+          "annual": 1521.0314999999998,
+          "combined": 2521.0315,
+          "subtotal": 596.9015
+        }
+      },
+      "decision": {
+        "values": {
+          "mops": 4004.93,
+          "pme": 4650.94,
+          "pmeMode": "latest",
+          "cpoLag": 4321.0,
+          "methanol": 1647.041175,
+          "glycerol": 2951.055675,
+          "fund": 1000.0,
+          "b30Auth": false,
+          "bslOn": true,
+          "bslRate": 25.0,
+          "capture": 1.0,
+          "productionPct": 100,
+          "governmentSeed": 1000.0,
+          "wplRate": 3.0,
+          "wplCpo": 4567.5
+        },
+        "gap": -646.0099999999998,
+        "mandate": "B20",
+        "reason": "Default position until all B30 gates pass.",
+        "pricePass": false,
+        "fundSafe": true,
+        "checks": 1,
+        "money": {
+          "production": 20.647260000000003,
+          "tax": 516.18,
+          "levy": 516.1815,
+          "savings": 80.72,
+          "annual": 1521.0314999999998,
+          "combined": 2521.0315,
+          "subtotal": 596.9015
+        }
+      },
+      "PEN": {
+        "excess_rm_t": 1417.5,
+        "baseline_rm_per_ffb_t": 42.525,
+        "selected_rm_per_ffb_t": 42.525,
+        "change_rm_per_ffb_t": 0.0,
+        "monthly_collection_rm": null,
+        "monthly_change_rm": null
+      },
+      "EAST": {
+        "excess_rm_t": 917.5,
+        "baseline_rm_per_ffb_t": 27.525,
+        "selected_rm_per_ffb_t": 27.525,
+        "change_rm_per_ffb_t": 0.0,
+        "monthly_collection_rm": null,
+        "monthly_change_rm": null
+      }
+    },
+    "counts": {
+      "positive": 38,
+      "deep": 134,
+      "lowest": -3588.34,
+      "highest": 607.24,
+      "months": 196,
+      "shortPass": 4,
+      "shortMin": 0.0044,
+      "longMax": 0.5102,
+      "longPass": 0,
+      "seedDifference": 0.0,
+      "seedMax": 5000,
+      "reduction20": 0.0
+    },
+    "prices": [
+      {
+        "difference": -176.5,
+        "distance": 2673.1
+      },
+      {
+        "difference": -193.5,
+        "distance": 2357.4
+      },
+      {
+        "difference": -210.60000000000036,
+        "distance": 2041.8000000000002
+      },
+      {
+        "difference": -227.5999999999999,
+        "distance": 1726.1999999999998
+      },
+      {
+        "difference": -244.5999999999999,
+        "distance": 1410.5
+      },
+      {
+        "difference": -261.7000000000003,
+        "distance": 1094.9
+      },
+      {
+        "difference": -278.8000000000002,
+        "distance": 779.3000000000002
+      },
+      {
+        "difference": -295.89999999999964,
+        "distance": 463.6999999999998
+      },
+      {
+        "difference": -312.8000000000002,
+        "distance": 148.0
+      }
+    ],
+    "runs": {
+      "rq2_scenarios_9m": [
+        {
+          "whole": 2510,
+          "six": 9693
+        },
+        {
+          "whole": 8916,
+          "six": 9992
+        },
+        {
+          "whole": 9982,
+          "six": 10000
+        },
+        {
+          "whole": 9241,
+          "six": 9999
+        },
+        {
+          "whole": 0,
+          "six": 44
+        }
+      ],
+      "rq2_scenarios_60m": [
+        {
+          "whole": 920,
+          "six": 9999
+        },
+        {
+          "whole": 2878,
+          "six": 9999
+        },
+        {
+          "whole": 5102,
+          "six": 10000
+        },
+        {
+          "whole": 164,
+          "six": 9999
+        },
+        {
+          "whole": 0,
+          "six": 45
+        }
+      ],
+      "rq2_fund_grid": [
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 4,
+          "six": 250
+        },
+        {
+          "whole": 339,
+          "six": 7166
+        },
+        {
+          "whole": 8777,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 83,
+          "six": 1752
+        },
+        {
+          "whole": 1820,
+          "six": 9477
+        },
+        {
+          "whole": 9817,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 3
+        },
+        {
+          "whole": 167,
+          "six": 2566
+        },
+        {
+          "whole": 2510,
+          "six": 9693
+        },
+        {
+          "whole": 9907,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 5
+        },
+        {
+          "whole": 271,
+          "six": 3446
+        },
+        {
+          "whole": 3322,
+          "six": 9858
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 4,
+          "six": 250
+        },
+        {
+          "whole": 339,
+          "six": 7166
+        },
+        {
+          "whole": 8777,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 83,
+          "six": 1752
+        },
+        {
+          "whole": 1820,
+          "six": 9477
+        },
+        {
+          "whole": 9817,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 3
+        },
+        {
+          "whole": 167,
+          "six": 2566
+        },
+        {
+          "whole": 2510,
+          "six": 9693
+        },
+        {
+          "whole": 9907,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 5
+        },
+        {
+          "whole": 271,
+          "six": 3446
+        },
+        {
+          "whole": 3322,
+          "six": 9858
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 4,
+          "six": 250
+        },
+        {
+          "whole": 339,
+          "six": 7166
+        },
+        {
+          "whole": 8777,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 83,
+          "six": 1752
+        },
+        {
+          "whole": 1820,
+          "six": 9477
+        },
+        {
+          "whole": 9817,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 3
+        },
+        {
+          "whole": 167,
+          "six": 2566
+        },
+        {
+          "whole": 2510,
+          "six": 9693
+        },
+        {
+          "whole": 9907,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 5
+        },
+        {
+          "whole": 271,
+          "six": 3446
+        },
+        {
+          "whole": 3322,
+          "six": 9858
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 4,
+          "six": 250
+        },
+        {
+          "whole": 339,
+          "six": 7166
+        },
+        {
+          "whole": 8777,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 83,
+          "six": 1752
+        },
+        {
+          "whole": 1820,
+          "six": 9477
+        },
+        {
+          "whole": 9817,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 3
+        },
+        {
+          "whole": 167,
+          "six": 2566
+        },
+        {
+          "whole": 2510,
+          "six": 9693
+        },
+        {
+          "whole": 9907,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 5
+        },
+        {
+          "whole": 271,
+          "six": 3446
+        },
+        {
+          "whole": 3322,
+          "six": 9858
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1,
+          "six": 7
+        },
+        {
+          "whole": 208,
+          "six": 5437
+        },
+        {
+          "whole": 334,
+          "six": 9940
+        },
+        {
+          "whole": 560,
+          "six": 10000
+        },
+        {
+          "whole": 1555,
+          "six": 10000
+        },
+        {
+          "whole": 4657,
+          "six": 10000
+        },
+        {
+          "whole": 9593,
+          "six": 10000
+        },
+        {
+          "whole": 48,
+          "six": 256
+        },
+        {
+          "whole": 567,
+          "six": 8592
+        },
+        {
+          "whole": 780,
+          "six": 9999
+        },
+        {
+          "whole": 1132,
+          "six": 10000
+        },
+        {
+          "whole": 2630,
+          "six": 10000
+        },
+        {
+          "whole": 6157,
+          "six": 10000
+        },
+        {
+          "whole": 9825,
+          "six": 10000
+        },
+        {
+          "whole": 100,
+          "six": 508
+        },
+        {
+          "whole": 713,
+          "six": 9090
+        },
+        {
+          "whole": 920,
+          "six": 9999
+        },
+        {
+          "whole": 1310,
+          "six": 10000
+        },
+        {
+          "whole": 2958,
+          "six": 10000
+        },
+        {
+          "whole": 6530,
+          "six": 10000
+        },
+        {
+          "whole": 9856,
+          "six": 10000
+        },
+        {
+          "whole": 192,
+          "six": 971
+        },
+        {
+          "whole": 862,
+          "six": 9458
+        },
+        {
+          "whole": 1088,
+          "six": 10000
+        },
+        {
+          "whole": 1573,
+          "six": 10000
+        },
+        {
+          "whole": 3300,
+          "six": 10000
+        },
+        {
+          "whole": 6859,
+          "six": 10000
+        },
+        {
+          "whole": 9879,
+          "six": 10000
+        },
+        {
+          "whole": 1,
+          "six": 7
+        },
+        {
+          "whole": 208,
+          "six": 5437
+        },
+        {
+          "whole": 332,
+          "six": 9940
+        },
+        {
+          "whole": 557,
+          "six": 10000
+        },
+        {
+          "whole": 1555,
+          "six": 10000
+        },
+        {
+          "whole": 4657,
+          "six": 10000
+        },
+        {
+          "whole": 9593,
+          "six": 10000
+        },
+        {
+          "whole": 48,
+          "six": 256
+        },
+        {
+          "whole": 567,
+          "six": 8592
+        },
+        {
+          "whole": 780,
+          "six": 9999
+        },
+        {
+          "whole": 1132,
+          "six": 10000
+        },
+        {
+          "whole": 2630,
+          "six": 10000
+        },
+        {
+          "whole": 6157,
+          "six": 10000
+        },
+        {
+          "whole": 9825,
+          "six": 10000
+        },
+        {
+          "whole": 100,
+          "six": 508
+        },
+        {
+          "whole": 712,
+          "six": 9090
+        },
+        {
+          "whole": 919,
+          "six": 9999
+        },
+        {
+          "whole": 1310,
+          "six": 10000
+        },
+        {
+          "whole": 2958,
+          "six": 10000
+        },
+        {
+          "whole": 6530,
+          "six": 10000
+        },
+        {
+          "whole": 9856,
+          "six": 10000
+        },
+        {
+          "whole": 192,
+          "six": 971
+        },
+        {
+          "whole": 862,
+          "six": 9458
+        },
+        {
+          "whole": 1088,
+          "six": 10000
+        },
+        {
+          "whole": 1573,
+          "six": 10000
+        },
+        {
+          "whole": 3300,
+          "six": 10000
+        },
+        {
+          "whole": 6859,
+          "six": 10000
+        },
+        {
+          "whole": 9879,
+          "six": 10000
+        },
+        {
+          "whole": 1,
+          "six": 7
+        },
+        {
+          "whole": 206,
+          "six": 5437
+        },
+        {
+          "whole": 331,
+          "six": 9940
+        },
+        {
+          "whole": 556,
+          "six": 10000
+        },
+        {
+          "whole": 1555,
+          "six": 10000
+        },
+        {
+          "whole": 4657,
+          "six": 10000
+        },
+        {
+          "whole": 9593,
+          "six": 10000
+        },
+        {
+          "whole": 48,
+          "six": 256
+        },
+        {
+          "whole": 567,
+          "six": 8592
+        },
+        {
+          "whole": 780,
+          "six": 9999
+        },
+        {
+          "whole": 1132,
+          "six": 10000
+        },
+        {
+          "whole": 2630,
+          "six": 10000
+        },
+        {
+          "whole": 6157,
+          "six": 10000
+        },
+        {
+          "whole": 9825,
+          "six": 10000
+        },
+        {
+          "whole": 100,
+          "six": 508
+        },
+        {
+          "whole": 711,
+          "six": 9090
+        },
+        {
+          "whole": 919,
+          "six": 9999
+        },
+        {
+          "whole": 1310,
+          "six": 10000
+        },
+        {
+          "whole": 2958,
+          "six": 10000
+        },
+        {
+          "whole": 6530,
+          "six": 10000
+        },
+        {
+          "whole": 9856,
+          "six": 10000
+        },
+        {
+          "whole": 192,
+          "six": 971
+        },
+        {
+          "whole": 860,
+          "six": 9458
+        },
+        {
+          "whole": 1087,
+          "six": 10000
+        },
+        {
+          "whole": 1573,
+          "six": 10000
+        },
+        {
+          "whole": 3300,
+          "six": 10000
+        },
+        {
+          "whole": 6859,
+          "six": 10000
+        },
+        {
+          "whole": 9879,
+          "six": 10000
+        },
+        {
+          "whole": 1,
+          "six": 7
+        },
+        {
+          "whole": 206,
+          "six": 5437
+        },
+        {
+          "whole": 331,
+          "six": 9940
+        },
+        {
+          "whole": 554,
+          "six": 10000
+        },
+        {
+          "whole": 1555,
+          "six": 10000
+        },
+        {
+          "whole": 4657,
+          "six": 10000
+        },
+        {
+          "whole": 9593,
+          "six": 10000
+        },
+        {
+          "whole": 48,
+          "six": 256
+        },
+        {
+          "whole": 567,
+          "six": 8592
+        },
+        {
+          "whole": 780,
+          "six": 9999
+        },
+        {
+          "whole": 1132,
+          "six": 10000
+        },
+        {
+          "whole": 2629,
+          "six": 10000
+        },
+        {
+          "whole": 6157,
+          "six": 10000
+        },
+        {
+          "whole": 9825,
+          "six": 10000
+        },
+        {
+          "whole": 100,
+          "six": 508
+        },
+        {
+          "whole": 711,
+          "six": 9090
+        },
+        {
+          "whole": 917,
+          "six": 9999
+        },
+        {
+          "whole": 1309,
+          "six": 10000
+        },
+        {
+          "whole": 2958,
+          "six": 10000
+        },
+        {
+          "whole": 6530,
+          "six": 10000
+        },
+        {
+          "whole": 9856,
+          "six": 10000
+        },
+        {
+          "whole": 192,
+          "six": 971
+        },
+        {
+          "whole": 860,
+          "six": 9458
+        },
+        {
+          "whole": 1087,
+          "six": 10000
+        },
+        {
+          "whole": 1573,
+          "six": 10000
+        },
+        {
+          "whole": 3300,
+          "six": 10000
+        },
+        {
+          "whole": 6859,
+          "six": 10000
+        },
+        {
+          "whole": 9879,
+          "six": 10000
+        },
+        {
+          "whole": 4,
+          "six": 6
+        },
+        {
+          "whole": 1393,
+          "six": 4075
+        },
+        {
+          "whole": 5845,
+          "six": 9816
+        },
+        {
+          "whole": 9981,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 134,
+          "six": 184
+        },
+        {
+          "whole": 3855,
+          "six": 7639
+        },
+        {
+          "whole": 8481,
+          "six": 9986
+        },
+        {
+          "whole": 9998,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 271,
+          "six": 369
+        },
+        {
+          "whole": 4606,
+          "six": 8298
+        },
+        {
+          "whole": 8916,
+          "six": 9992
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 502,
+          "six": 680
+        },
+        {
+          "whole": 5460,
+          "six": 8840
+        },
+        {
+          "whole": 9249,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 4,
+          "six": 6
+        },
+        {
+          "whole": 1393,
+          "six": 4075
+        },
+        {
+          "whole": 5845,
+          "six": 9816
+        },
+        {
+          "whole": 9981,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 134,
+          "six": 184
+        },
+        {
+          "whole": 3855,
+          "six": 7639
+        },
+        {
+          "whole": 8481,
+          "six": 9986
+        },
+        {
+          "whole": 9998,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 271,
+          "six": 369
+        },
+        {
+          "whole": 4606,
+          "six": 8298
+        },
+        {
+          "whole": 8916,
+          "six": 9992
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 502,
+          "six": 680
+        },
+        {
+          "whole": 5460,
+          "six": 8840
+        },
+        {
+          "whole": 9249,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 4,
+          "six": 6
+        },
+        {
+          "whole": 1393,
+          "six": 4075
+        },
+        {
+          "whole": 5845,
+          "six": 9816
+        },
+        {
+          "whole": 9981,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 134,
+          "six": 184
+        },
+        {
+          "whole": 3855,
+          "six": 7639
+        },
+        {
+          "whole": 8481,
+          "six": 9986
+        },
+        {
+          "whole": 9998,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 271,
+          "six": 369
+        },
+        {
+          "whole": 4606,
+          "six": 8298
+        },
+        {
+          "whole": 8916,
+          "six": 9992
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 502,
+          "six": 680
+        },
+        {
+          "whole": 5460,
+          "six": 8840
+        },
+        {
+          "whole": 9249,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 4,
+          "six": 6
+        },
+        {
+          "whole": 1393,
+          "six": 4075
+        },
+        {
+          "whole": 5845,
+          "six": 9816
+        },
+        {
+          "whole": 9981,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 134,
+          "six": 184
+        },
+        {
+          "whole": 3855,
+          "six": 7639
+        },
+        {
+          "whole": 8481,
+          "six": 9986
+        },
+        {
+          "whole": 9998,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 271,
+          "six": 369
+        },
+        {
+          "whole": 4606,
+          "six": 8298
+        },
+        {
+          "whole": 8916,
+          "six": 9992
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 502,
+          "six": 680
+        },
+        {
+          "whole": 5460,
+          "six": 8840
+        },
+        {
+          "whole": 9249,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 5,
+          "six": 18
+        },
+        {
+          "whole": 880,
+          "six": 6322
+        },
+        {
+          "whole": 1437,
+          "six": 9942
+        },
+        {
+          "whole": 2204,
+          "six": 10000
+        },
+        {
+          "whole": 4175,
+          "six": 10000
+        },
+        {
+          "whole": 7297,
+          "six": 10000
+        },
+        {
+          "whole": 9880,
+          "six": 10000
+        },
+        {
+          "whole": 206,
+          "six": 483
+        },
+        {
+          "whole": 1961,
+          "six": 8995
+        },
+        {
+          "whole": 2551,
+          "six": 9997
+        },
+        {
+          "whole": 3418,
+          "six": 10000
+        },
+        {
+          "whole": 5504,
+          "six": 10000
+        },
+        {
+          "whole": 8309,
+          "six": 10000
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 363,
+          "six": 889
+        },
+        {
+          "whole": 2269,
+          "six": 9306
+        },
+        {
+          "whole": 2878,
+          "six": 9999
+        },
+        {
+          "whole": 3761,
+          "six": 10000
+        },
+        {
+          "whole": 5856,
+          "six": 10000
+        },
+        {
+          "whole": 8528,
+          "six": 10000
+        },
+        {
+          "whole": 9962,
+          "six": 10000
+        },
+        {
+          "whole": 613,
+          "six": 1466
+        },
+        {
+          "whole": 2622,
+          "six": 9573
+        },
+        {
+          "whole": 3230,
+          "six": 10000
+        },
+        {
+          "whole": 4091,
+          "six": 10000
+        },
+        {
+          "whole": 6169,
+          "six": 10000
+        },
+        {
+          "whole": 8719,
+          "six": 10000
+        },
+        {
+          "whole": 9971,
+          "six": 10000
+        },
+        {
+          "whole": 5,
+          "six": 18
+        },
+        {
+          "whole": 879,
+          "six": 6322
+        },
+        {
+          "whole": 1431,
+          "six": 9942
+        },
+        {
+          "whole": 2204,
+          "six": 10000
+        },
+        {
+          "whole": 4174,
+          "six": 10000
+        },
+        {
+          "whole": 7297,
+          "six": 10000
+        },
+        {
+          "whole": 9880,
+          "six": 10000
+        },
+        {
+          "whole": 206,
+          "six": 483
+        },
+        {
+          "whole": 1958,
+          "six": 8995
+        },
+        {
+          "whole": 2550,
+          "six": 9997
+        },
+        {
+          "whole": 3416,
+          "six": 10000
+        },
+        {
+          "whole": 5504,
+          "six": 10000
+        },
+        {
+          "whole": 8309,
+          "six": 10000
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 363,
+          "six": 889
+        },
+        {
+          "whole": 2269,
+          "six": 9306
+        },
+        {
+          "whole": 2877,
+          "six": 9999
+        },
+        {
+          "whole": 3758,
+          "six": 10000
+        },
+        {
+          "whole": 5856,
+          "six": 10000
+        },
+        {
+          "whole": 8528,
+          "six": 10000
+        },
+        {
+          "whole": 9962,
+          "six": 10000
+        },
+        {
+          "whole": 613,
+          "six": 1466
+        },
+        {
+          "whole": 2621,
+          "six": 9573
+        },
+        {
+          "whole": 3228,
+          "six": 10000
+        },
+        {
+          "whole": 4090,
+          "six": 10000
+        },
+        {
+          "whole": 6168,
+          "six": 10000
+        },
+        {
+          "whole": 8719,
+          "six": 10000
+        },
+        {
+          "whole": 9971,
+          "six": 10000
+        },
+        {
+          "whole": 5,
+          "six": 18
+        },
+        {
+          "whole": 878,
+          "six": 6322
+        },
+        {
+          "whole": 1427,
+          "six": 9942
+        },
+        {
+          "whole": 2202,
+          "six": 10000
+        },
+        {
+          "whole": 4173,
+          "six": 10000
+        },
+        {
+          "whole": 7297,
+          "six": 10000
+        },
+        {
+          "whole": 9880,
+          "six": 10000
+        },
+        {
+          "whole": 205,
+          "six": 483
+        },
+        {
+          "whole": 1957,
+          "six": 8995
+        },
+        {
+          "whole": 2549,
+          "six": 9997
+        },
+        {
+          "whole": 3415,
+          "six": 10000
+        },
+        {
+          "whole": 5504,
+          "six": 10000
+        },
+        {
+          "whole": 8309,
+          "six": 10000
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 363,
+          "six": 889
+        },
+        {
+          "whole": 2267,
+          "six": 9306
+        },
+        {
+          "whole": 2875,
+          "six": 9999
+        },
+        {
+          "whole": 3757,
+          "six": 10000
+        },
+        {
+          "whole": 5856,
+          "six": 10000
+        },
+        {
+          "whole": 8528,
+          "six": 10000
+        },
+        {
+          "whole": 9962,
+          "six": 10000
+        },
+        {
+          "whole": 613,
+          "six": 1466
+        },
+        {
+          "whole": 2618,
+          "six": 9573
+        },
+        {
+          "whole": 3226,
+          "six": 10000
+        },
+        {
+          "whole": 4088,
+          "six": 10000
+        },
+        {
+          "whole": 6168,
+          "six": 10000
+        },
+        {
+          "whole": 8719,
+          "six": 10000
+        },
+        {
+          "whole": 9971,
+          "six": 10000
+        },
+        {
+          "whole": 5,
+          "six": 18
+        },
+        {
+          "whole": 870,
+          "six": 6322
+        },
+        {
+          "whole": 1421,
+          "six": 9942
+        },
+        {
+          "whole": 2199,
+          "six": 10000
+        },
+        {
+          "whole": 4173,
+          "six": 10000
+        },
+        {
+          "whole": 7297,
+          "six": 10000
+        },
+        {
+          "whole": 9880,
+          "six": 10000
+        },
+        {
+          "whole": 204,
+          "six": 483
+        },
+        {
+          "whole": 1955,
+          "six": 8995
+        },
+        {
+          "whole": 2548,
+          "six": 9997
+        },
+        {
+          "whole": 3415,
+          "six": 10000
+        },
+        {
+          "whole": 5504,
+          "six": 10000
+        },
+        {
+          "whole": 8309,
+          "six": 10000
+        },
+        {
+          "whole": 9956,
+          "six": 10000
+        },
+        {
+          "whole": 363,
+          "six": 889
+        },
+        {
+          "whole": 2266,
+          "six": 9306
+        },
+        {
+          "whole": 2872,
+          "six": 9999
+        },
+        {
+          "whole": 3756,
+          "six": 10000
+        },
+        {
+          "whole": 5856,
+          "six": 10000
+        },
+        {
+          "whole": 8528,
+          "six": 10000
+        },
+        {
+          "whole": 9962,
+          "six": 10000
+        },
+        {
+          "whole": 612,
+          "six": 1466
+        },
+        {
+          "whole": 2617,
+          "six": 9573
+        },
+        {
+          "whole": 3225,
+          "six": 10000
+        },
+        {
+          "whole": 4088,
+          "six": 10000
+        },
+        {
+          "whole": 6168,
+          "six": 10000
+        },
+        {
+          "whole": 8719,
+          "six": 10000
+        },
+        {
+          "whole": 9971,
+          "six": 10000
+        },
+        {
+          "whole": 135,
+          "six": 139
+        },
+        {
+          "whole": 7728,
+          "six": 8904
+        },
+        {
+          "whole": 9752,
+          "six": 9992
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1544,
+          "six": 1584
+        },
+        {
+          "whole": 9277,
+          "six": 9834
+        },
+        {
+          "whole": 9963,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 2387,
+          "six": 2446
+        },
+        {
+          "whole": 9505,
+          "six": 9914
+        },
+        {
+          "whole": 9982,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 3369,
+          "six": 3431
+        },
+        {
+          "whole": 9685,
+          "six": 9959
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 135,
+          "six": 139
+        },
+        {
+          "whole": 7728,
+          "six": 8904
+        },
+        {
+          "whole": 9752,
+          "six": 9992
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1544,
+          "six": 1584
+        },
+        {
+          "whole": 9277,
+          "six": 9834
+        },
+        {
+          "whole": 9963,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 2387,
+          "six": 2446
+        },
+        {
+          "whole": 9505,
+          "six": 9914
+        },
+        {
+          "whole": 9982,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 3369,
+          "six": 3431
+        },
+        {
+          "whole": 9685,
+          "six": 9959
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 135,
+          "six": 139
+        },
+        {
+          "whole": 7728,
+          "six": 8904
+        },
+        {
+          "whole": 9752,
+          "six": 9992
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1544,
+          "six": 1584
+        },
+        {
+          "whole": 9277,
+          "six": 9834
+        },
+        {
+          "whole": 9963,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 2387,
+          "six": 2446
+        },
+        {
+          "whole": 9505,
+          "six": 9914
+        },
+        {
+          "whole": 9982,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 3369,
+          "six": 3431
+        },
+        {
+          "whole": 9685,
+          "six": 9959
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 135,
+          "six": 139
+        },
+        {
+          "whole": 7728,
+          "six": 8904
+        },
+        {
+          "whole": 9752,
+          "six": 9992
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1544,
+          "six": 1584
+        },
+        {
+          "whole": 9277,
+          "six": 9834
+        },
+        {
+          "whole": 9963,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 2387,
+          "six": 2446
+        },
+        {
+          "whole": 9505,
+          "six": 9914
+        },
+        {
+          "whole": 9982,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 3369,
+          "six": 3431
+        },
+        {
+          "whole": 9685,
+          "six": 9959
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 31,
+          "six": 46
+        },
+        {
+          "whole": 2180,
+          "six": 7102
+        },
+        {
+          "whole": 3223,
+          "six": 9958
+        },
+        {
+          "whole": 4434,
+          "six": 10000
+        },
+        {
+          "whole": 6657,
+          "six": 10000
+        },
+        {
+          "whole": 8817,
+          "six": 10000
+        },
+        {
+          "whole": 9966,
+          "six": 10000
+        },
+        {
+          "whole": 439,
+          "six": 683
+        },
+        {
+          "whole": 3789,
+          "six": 9220
+        },
+        {
+          "whole": 4692,
+          "six": 9999
+        },
+        {
+          "whole": 5810,
+          "six": 10000
+        },
+        {
+          "whole": 7721,
+          "six": 10000
+        },
+        {
+          "whole": 9329,
+          "six": 10000
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 747,
+          "six": 1171
+        },
+        {
+          "whole": 4231,
+          "six": 9485
+        },
+        {
+          "whole": 5102,
+          "six": 10000
+        },
+        {
+          "whole": 6147,
+          "six": 10000
+        },
+        {
+          "whole": 7968,
+          "six": 10000
+        },
+        {
+          "whole": 9421,
+          "six": 10000
+        },
+        {
+          "whole": 9990,
+          "six": 10000
+        },
+        {
+          "whole": 1201,
+          "six": 1880
+        },
+        {
+          "whole": 4641,
+          "six": 9693
+        },
+        {
+          "whole": 5483,
+          "six": 10000
+        },
+        {
+          "whole": 6459,
+          "six": 10000
+        },
+        {
+          "whole": 8168,
+          "six": 10000
+        },
+        {
+          "whole": 9517,
+          "six": 10000
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 31,
+          "six": 46
+        },
+        {
+          "whole": 2176,
+          "six": 7102
+        },
+        {
+          "whole": 3217,
+          "six": 9958
+        },
+        {
+          "whole": 4426,
+          "six": 10000
+        },
+        {
+          "whole": 6656,
+          "six": 10000
+        },
+        {
+          "whole": 8817,
+          "six": 10000
+        },
+        {
+          "whole": 9966,
+          "six": 10000
+        },
+        {
+          "whole": 437,
+          "six": 683
+        },
+        {
+          "whole": 3788,
+          "six": 9220
+        },
+        {
+          "whole": 4690,
+          "six": 9999
+        },
+        {
+          "whole": 5809,
+          "six": 10000
+        },
+        {
+          "whole": 7721,
+          "six": 10000
+        },
+        {
+          "whole": 9329,
+          "six": 10000
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 747,
+          "six": 1171
+        },
+        {
+          "whole": 4227,
+          "six": 9485
+        },
+        {
+          "whole": 5101,
+          "six": 10000
+        },
+        {
+          "whole": 6145,
+          "six": 10000
+        },
+        {
+          "whole": 7968,
+          "six": 10000
+        },
+        {
+          "whole": 9421,
+          "six": 10000
+        },
+        {
+          "whole": 9990,
+          "six": 10000
+        },
+        {
+          "whole": 1201,
+          "six": 1880
+        },
+        {
+          "whole": 4641,
+          "six": 9693
+        },
+        {
+          "whole": 5482,
+          "six": 10000
+        },
+        {
+          "whole": 6459,
+          "six": 10000
+        },
+        {
+          "whole": 8168,
+          "six": 10000
+        },
+        {
+          "whole": 9517,
+          "six": 10000
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 31,
+          "six": 46
+        },
+        {
+          "whole": 2172,
+          "six": 7102
+        },
+        {
+          "whole": 3207,
+          "six": 9958
+        },
+        {
+          "whole": 4425,
+          "six": 10000
+        },
+        {
+          "whole": 6655,
+          "six": 10000
+        },
+        {
+          "whole": 8817,
+          "six": 10000
+        },
+        {
+          "whole": 9966,
+          "six": 10000
+        },
+        {
+          "whole": 437,
+          "six": 683
+        },
+        {
+          "whole": 3788,
+          "six": 9220
+        },
+        {
+          "whole": 4688,
+          "six": 9999
+        },
+        {
+          "whole": 5809,
+          "six": 10000
+        },
+        {
+          "whole": 7721,
+          "six": 10000
+        },
+        {
+          "whole": 9329,
+          "six": 10000
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 747,
+          "six": 1171
+        },
+        {
+          "whole": 4226,
+          "six": 9485
+        },
+        {
+          "whole": 5101,
+          "six": 10000
+        },
+        {
+          "whole": 6143,
+          "six": 10000
+        },
+        {
+          "whole": 7968,
+          "six": 10000
+        },
+        {
+          "whole": 9421,
+          "six": 10000
+        },
+        {
+          "whole": 9990,
+          "six": 10000
+        },
+        {
+          "whole": 1199,
+          "six": 1880
+        },
+        {
+          "whole": 4641,
+          "six": 9693
+        },
+        {
+          "whole": 5481,
+          "six": 10000
+        },
+        {
+          "whole": 6459,
+          "six": 10000
+        },
+        {
+          "whole": 8168,
+          "six": 10000
+        },
+        {
+          "whole": 9517,
+          "six": 10000
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 31,
+          "six": 46
+        },
+        {
+          "whole": 2171,
+          "six": 7102
+        },
+        {
+          "whole": 3203,
+          "six": 9958
+        },
+        {
+          "whole": 4420,
+          "six": 10000
+        },
+        {
+          "whole": 6653,
+          "six": 10000
+        },
+        {
+          "whole": 8817,
+          "six": 10000
+        },
+        {
+          "whole": 9966,
+          "six": 10000
+        },
+        {
+          "whole": 437,
+          "six": 683
+        },
+        {
+          "whole": 3787,
+          "six": 9220
+        },
+        {
+          "whole": 4684,
+          "six": 9999
+        },
+        {
+          "whole": 5807,
+          "six": 10000
+        },
+        {
+          "whole": 7721,
+          "six": 10000
+        },
+        {
+          "whole": 9329,
+          "six": 10000
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 746,
+          "six": 1171
+        },
+        {
+          "whole": 4223,
+          "six": 9485
+        },
+        {
+          "whole": 5100,
+          "six": 10000
+        },
+        {
+          "whole": 6143,
+          "six": 10000
+        },
+        {
+          "whole": 7968,
+          "six": 10000
+        },
+        {
+          "whole": 9421,
+          "six": 10000
+        },
+        {
+          "whole": 9990,
+          "six": 10000
+        },
+        {
+          "whole": 1197,
+          "six": 1880
+        },
+        {
+          "whole": 4641,
+          "six": 9693
+        },
+        {
+          "whole": 5481,
+          "six": 10000
+        },
+        {
+          "whole": 6459,
+          "six": 10000
+        },
+        {
+          "whole": 8168,
+          "six": 10000
+        },
+        {
+          "whole": 9517,
+          "six": 10000
+        },
+        {
+          "whole": 9992,
+          "six": 10000
+        },
+        {
+          "whole": 70,
+          "six": 432
+        },
+        {
+          "whole": 1592,
+          "six": 6819
+        },
+        {
+          "whole": 6465,
+          "six": 9963
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 632,
+          "six": 2159
+        },
+        {
+          "whole": 4392,
+          "six": 9170
+        },
+        {
+          "whole": 8925,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 939,
+          "six": 2810
+        },
+        {
+          "whole": 5242,
+          "six": 9467
+        },
+        {
+          "whole": 9241,
+          "six": 9999
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1359,
+          "six": 3584
+        },
+        {
+          "whole": 6100,
+          "six": 9670
+        },
+        {
+          "whole": 9510,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 68,
+          "six": 422
+        },
+        {
+          "whole": 1590,
+          "six": 6819
+        },
+        {
+          "whole": 6464,
+          "six": 9963
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 624,
+          "six": 2151
+        },
+        {
+          "whole": 4387,
+          "six": 9170
+        },
+        {
+          "whole": 8924,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 930,
+          "six": 2802
+        },
+        {
+          "whole": 5239,
+          "six": 9467
+        },
+        {
+          "whole": 9240,
+          "six": 9999
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1354,
+          "six": 3576
+        },
+        {
+          "whole": 6098,
+          "six": 9670
+        },
+        {
+          "whole": 9510,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 64,
+          "six": 415
+        },
+        {
+          "whole": 1582,
+          "six": 6819
+        },
+        {
+          "whole": 6462,
+          "six": 9963
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 619,
+          "six": 2142
+        },
+        {
+          "whole": 4381,
+          "six": 9170
+        },
+        {
+          "whole": 8923,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 920,
+          "six": 2794
+        },
+        {
+          "whole": 5238,
+          "six": 9467
+        },
+        {
+          "whole": 9240,
+          "six": 9999
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1348,
+          "six": 3572
+        },
+        {
+          "whole": 6095,
+          "six": 9670
+        },
+        {
+          "whole": 9510,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 62,
+          "six": 407
+        },
+        {
+          "whole": 1578,
+          "six": 6816
+        },
+        {
+          "whole": 6460,
+          "six": 9963
+        },
+        {
+          "whole": 9987,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 614,
+          "six": 2135
+        },
+        {
+          "whole": 4373,
+          "six": 9170
+        },
+        {
+          "whole": 8923,
+          "six": 9995
+        },
+        {
+          "whole": 9999,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 915,
+          "six": 2791
+        },
+        {
+          "whole": 5235,
+          "six": 9467
+        },
+        {
+          "whole": 9239,
+          "six": 9999
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 1338,
+          "six": 3564
+        },
+        {
+          "whole": 6090,
+          "six": 9670
+        },
+        {
+          "whole": 9510,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 439
+        },
+        {
+          "whole": 5,
+          "six": 6818
+        },
+        {
+          "whole": 18,
+          "six": 9978
+        },
+        {
+          "whole": 77,
+          "six": 10000
+        },
+        {
+          "whole": 673,
+          "six": 10000
+        },
+        {
+          "whole": 3968,
+          "six": 10000
+        },
+        {
+          "whole": 9675,
+          "six": 10000
+        },
+        {
+          "whole": 12,
+          "six": 2074
+        },
+        {
+          "whole": 56,
+          "six": 9212
+        },
+        {
+          "whole": 112,
+          "six": 9999
+        },
+        {
+          "whole": 329,
+          "six": 10000
+        },
+        {
+          "whole": 1664,
+          "six": 10000
+        },
+        {
+          "whole": 5849,
+          "six": 10000
+        },
+        {
+          "whole": 9877,
+          "six": 10000
+        },
+        {
+          "whole": 33,
+          "six": 2790
+        },
+        {
+          "whole": 90,
+          "six": 9494
+        },
+        {
+          "whole": 164,
+          "six": 9999
+        },
+        {
+          "whole": 435,
+          "six": 10000
+        },
+        {
+          "whole": 2004,
+          "six": 10000
+        },
+        {
+          "whole": 6304,
+          "six": 10000
+        },
+        {
+          "whole": 9905,
+          "six": 10000
+        },
+        {
+          "whole": 52,
+          "six": 3575
+        },
+        {
+          "whole": 123,
+          "six": 9700
+        },
+        {
+          "whole": 264,
+          "six": 10000
+        },
+        {
+          "whole": 599,
+          "six": 10000
+        },
+        {
+          "whole": 2373,
+          "six": 10000
+        },
+        {
+          "whole": 6736,
+          "six": 10000
+        },
+        {
+          "whole": 9925,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 428
+        },
+        {
+          "whole": 5,
+          "six": 6817
+        },
+        {
+          "whole": 18,
+          "six": 9978
+        },
+        {
+          "whole": 77,
+          "six": 10000
+        },
+        {
+          "whole": 672,
+          "six": 10000
+        },
+        {
+          "whole": 3968,
+          "six": 10000
+        },
+        {
+          "whole": 9675,
+          "six": 10000
+        },
+        {
+          "whole": 12,
+          "six": 2067
+        },
+        {
+          "whole": 56,
+          "six": 9210
+        },
+        {
+          "whole": 112,
+          "six": 9999
+        },
+        {
+          "whole": 328,
+          "six": 10000
+        },
+        {
+          "whole": 1664,
+          "six": 10000
+        },
+        {
+          "whole": 5848,
+          "six": 10000
+        },
+        {
+          "whole": 9877,
+          "six": 10000
+        },
+        {
+          "whole": 33,
+          "six": 2779
+        },
+        {
+          "whole": 89,
+          "six": 9493
+        },
+        {
+          "whole": 164,
+          "six": 9999
+        },
+        {
+          "whole": 435,
+          "six": 10000
+        },
+        {
+          "whole": 2004,
+          "six": 10000
+        },
+        {
+          "whole": 6304,
+          "six": 10000
+        },
+        {
+          "whole": 9905,
+          "six": 10000
+        },
+        {
+          "whole": 52,
+          "six": 3567
+        },
+        {
+          "whole": 123,
+          "six": 9700
+        },
+        {
+          "whole": 264,
+          "six": 10000
+        },
+        {
+          "whole": 599,
+          "six": 10000
+        },
+        {
+          "whole": 2373,
+          "six": 10000
+        },
+        {
+          "whole": 6735,
+          "six": 10000
+        },
+        {
+          "whole": 9925,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 421
+        },
+        {
+          "whole": 5,
+          "six": 6813
+        },
+        {
+          "whole": 18,
+          "six": 9978
+        },
+        {
+          "whole": 77,
+          "six": 10000
+        },
+        {
+          "whole": 672,
+          "six": 10000
+        },
+        {
+          "whole": 3968,
+          "six": 10000
+        },
+        {
+          "whole": 9675,
+          "six": 10000
+        },
+        {
+          "whole": 12,
+          "six": 2059
+        },
+        {
+          "whole": 56,
+          "six": 9210
+        },
+        {
+          "whole": 112,
+          "six": 9999
+        },
+        {
+          "whole": 328,
+          "six": 10000
+        },
+        {
+          "whole": 1664,
+          "six": 10000
+        },
+        {
+          "whole": 5848,
+          "six": 10000
+        },
+        {
+          "whole": 9877,
+          "six": 10000
+        },
+        {
+          "whole": 33,
+          "six": 2768
+        },
+        {
+          "whole": 89,
+          "six": 9493
+        },
+        {
+          "whole": 164,
+          "six": 9999
+        },
+        {
+          "whole": 435,
+          "six": 10000
+        },
+        {
+          "whole": 2004,
+          "six": 10000
+        },
+        {
+          "whole": 6304,
+          "six": 10000
+        },
+        {
+          "whole": 9905,
+          "six": 10000
+        },
+        {
+          "whole": 52,
+          "six": 3559
+        },
+        {
+          "whole": 123,
+          "six": 9700
+        },
+        {
+          "whole": 264,
+          "six": 10000
+        },
+        {
+          "whole": 599,
+          "six": 10000
+        },
+        {
+          "whole": 2372,
+          "six": 10000
+        },
+        {
+          "whole": 6734,
+          "six": 10000
+        },
+        {
+          "whole": 9925,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 414
+        },
+        {
+          "whole": 5,
+          "six": 6808
+        },
+        {
+          "whole": 18,
+          "six": 9978
+        },
+        {
+          "whole": 77,
+          "six": 10000
+        },
+        {
+          "whole": 671,
+          "six": 10000
+        },
+        {
+          "whole": 3968,
+          "six": 10000
+        },
+        {
+          "whole": 9675,
+          "six": 10000
+        },
+        {
+          "whole": 12,
+          "six": 2049
+        },
+        {
+          "whole": 56,
+          "six": 9209
+        },
+        {
+          "whole": 112,
+          "six": 9999
+        },
+        {
+          "whole": 327,
+          "six": 10000
+        },
+        {
+          "whole": 1664,
+          "six": 10000
+        },
+        {
+          "whole": 5848,
+          "six": 10000
+        },
+        {
+          "whole": 9877,
+          "six": 10000
+        },
+        {
+          "whole": 33,
+          "six": 2758
+        },
+        {
+          "whole": 89,
+          "six": 9493
+        },
+        {
+          "whole": 163,
+          "six": 9999
+        },
+        {
+          "whole": 435,
+          "six": 10000
+        },
+        {
+          "whole": 2002,
+          "six": 10000
+        },
+        {
+          "whole": 6304,
+          "six": 10000
+        },
+        {
+          "whole": 9905,
+          "six": 10000
+        },
+        {
+          "whole": 51,
+          "six": 3547
+        },
+        {
+          "whole": 123,
+          "six": 9700
+        },
+        {
+          "whole": 264,
+          "six": 10000
+        },
+        {
+          "whole": 599,
+          "six": 10000
+        },
+        {
+          "whole": 2372,
+          "six": 10000
+        },
+        {
+          "whole": 6734,
+          "six": 10000
+        },
+        {
+          "whole": 9925,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 1179,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9
+        },
+        {
+          "whole": 6626,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 44
+        },
+        {
+          "whole": 7883,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 130
+        },
+        {
+          "whole": 8783,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 1179,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9
+        },
+        {
+          "whole": 6626,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 44
+        },
+        {
+          "whole": 7883,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 130
+        },
+        {
+          "whole": 8783,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 1179,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9
+        },
+        {
+          "whole": 6626,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 44
+        },
+        {
+          "whole": 7883,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 130
+        },
+        {
+          "whole": 8783,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 1179,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9
+        },
+        {
+          "whole": 6626,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 44
+        },
+        {
+          "whole": 7883,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 130
+        },
+        {
+          "whole": 8783,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9999
+        },
+        {
+          "whole": 229,
+          "six": 10000
+        },
+        {
+          "whole": 4826,
+          "six": 10000
+        },
+        {
+          "whole": 9991,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 10
+        },
+        {
+          "whole": 7,
+          "six": 10000
+        },
+        {
+          "whole": 1261,
+          "six": 10000
+        },
+        {
+          "whole": 7430,
+          "six": 10000
+        },
+        {
+          "whole": 9996,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 45
+        },
+        {
+          "whole": 20,
+          "six": 10000
+        },
+        {
+          "whole": 1697,
+          "six": 10000
+        },
+        {
+          "whole": 7929,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 142
+        },
+        {
+          "whole": 53,
+          "six": 10000
+        },
+        {
+          "whole": 2269,
+          "six": 10000
+        },
+        {
+          "whole": 8327,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9999
+        },
+        {
+          "whole": 229,
+          "six": 10000
+        },
+        {
+          "whole": 4826,
+          "six": 10000
+        },
+        {
+          "whole": 9991,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 10
+        },
+        {
+          "whole": 7,
+          "six": 10000
+        },
+        {
+          "whole": 1261,
+          "six": 10000
+        },
+        {
+          "whole": 7430,
+          "six": 10000
+        },
+        {
+          "whole": 9996,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 45
+        },
+        {
+          "whole": 20,
+          "six": 10000
+        },
+        {
+          "whole": 1697,
+          "six": 10000
+        },
+        {
+          "whole": 7929,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 142
+        },
+        {
+          "whole": 53,
+          "six": 10000
+        },
+        {
+          "whole": 2269,
+          "six": 10000
+        },
+        {
+          "whole": 8327,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9999
+        },
+        {
+          "whole": 229,
+          "six": 10000
+        },
+        {
+          "whole": 4826,
+          "six": 10000
+        },
+        {
+          "whole": 9991,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 10
+        },
+        {
+          "whole": 7,
+          "six": 10000
+        },
+        {
+          "whole": 1261,
+          "six": 10000
+        },
+        {
+          "whole": 7430,
+          "six": 10000
+        },
+        {
+          "whole": 9996,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 45
+        },
+        {
+          "whole": 20,
+          "six": 10000
+        },
+        {
+          "whole": 1697,
+          "six": 10000
+        },
+        {
+          "whole": 7929,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 142
+        },
+        {
+          "whole": 53,
+          "six": 10000
+        },
+        {
+          "whole": 2269,
+          "six": 10000
+        },
+        {
+          "whole": 8327,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 9999
+        },
+        {
+          "whole": 229,
+          "six": 10000
+        },
+        {
+          "whole": 4826,
+          "six": 10000
+        },
+        {
+          "whole": 9991,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 10
+        },
+        {
+          "whole": 7,
+          "six": 10000
+        },
+        {
+          "whole": 1261,
+          "six": 10000
+        },
+        {
+          "whole": 7430,
+          "six": 10000
+        },
+        {
+          "whole": 9996,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 45
+        },
+        {
+          "whole": 20,
+          "six": 10000
+        },
+        {
+          "whole": 1697,
+          "six": 10000
+        },
+        {
+          "whole": 7929,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 0
+        },
+        {
+          "whole": 0,
+          "six": 142
+        },
+        {
+          "whole": 53,
+          "six": 10000
+        },
+        {
+          "whole": 2269,
+          "six": 10000
+        },
+        {
+          "whole": 8327,
+          "six": 10000
+        },
+        {
+          "whole": 10000,
+          "six": 10000
+        }
+      ],
+      "rq2_capture": [
+        {
+          "whole": 920,
+          "six": 9999
+        },
+        {
+          "whole": 919,
+          "six": 9999
+        },
+        {
+          "whole": 919,
+          "six": 9999
+        },
+        {
+          "whole": 917,
+          "six": 9999
+        },
+        {
+          "whole": 2878,
+          "six": 9999
+        },
+        {
+          "whole": 2877,
+          "six": 9999
+        },
+        {
+          "whole": 2875,
+          "six": 9999
+        },
+        {
+          "whole": 2872,
+          "six": 9999
+        },
+        {
+          "whole": 5102,
+          "six": 10000
+        },
+        {
+          "whole": 5101,
+          "six": 10000
+        },
+        {
+          "whole": 5101,
+          "six": 10000
+        },
+        {
+          "whole": 5100,
+          "six": 10000
+        },
+        {
+          "whole": 164,
+          "six": 9999
+        },
+        {
+          "whole": 164,
+          "six": 9999
+        },
+        {
+          "whole": 164,
+          "six": 9999
+        },
+        {
+          "whole": 163,
+          "six": 9999
+        },
+        {
+          "whole": 0,
+          "six": 45
+        },
+        {
+          "whole": 0,
+          "six": 45
+        },
+        {
+          "whole": 0,
+          "six": 45
+        },
+        {
+          "whole": 0,
+          "six": 45
+        }
+      ]
+    },
+    "export": {
+      "tests": [
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 79.02358532424677,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 23.27497982602499,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 3.231230767253297,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 1,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 2,
+          "eigenvalues": [
+            0.27958869527824115,
+            0.11121898951695602,
+            0.01882774128106027
+          ],
+          "effectiveN": 170
+        },
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 72.24107853123782,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 15.766114498844509,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 2.8284911104938475,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 2,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 2,
+          "eigenvalues": [
+            0.28406892799646943,
+            0.0736970931032864,
+            0.016597354439606745
+          ],
+          "effectiveN": 169
+        },
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 64.13378196726093,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 14.922901447849842,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 2.485511819013243,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 3,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 1,
+          "eigenvalues": [
+            0.25391959855775387,
+            0.07135809851261495,
+            0.014685809168458772
+          ],
+          "effectiveN": 168
+        },
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 52.329301358530415,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 13.436737496412725,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 2.0969028712249327,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 4,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 1,
+          "eigenvalues": [
+            0.2077589710346027,
+            0.0656490868915872,
+            0.012477803131647529
+          ],
+          "effectiveN": 167
+        },
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 40.99711602716048,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 13.84212096746711,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 1.948500325929902,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 5,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 1,
+          "eigenvalues": [
+            0.15090508916043896,
+            0.06914179485010827,
+            0.011669332743869106
+          ],
+          "effectiveN": 166
+        },
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 30.580178235343915,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 13.208619673898353,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 1.8620708438096913,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 6,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 1,
+          "eigenvalues": [
+            0.09992948893568689,
+            0.06645579456029277,
+            0.011221837963106746
+          ],
+          "effectiveN": 165
+        },
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 31.329077958931254,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 12.137718622002867,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 1.7472528241439438,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 7,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 1,
+          "eigenvalues": [
+            0.11043302870112251,
+            0.06139119884320854,
+            0.010597427998419326
+          ],
+          "effectiveN": 164
+        },
+        {
+          "status": "Exploratory — review required",
+          "reason": "ADF constant/BIC screen is consistent with I(1); check specification, residuals, breaks and independent data.",
+          "rows": [
+            {
+              "nullRank": "r ≤ 0",
+              "statistic": 31.46120987020238,
+              "critical5Pct": 29.7961,
+              "rejectAt5Pct": true
+            },
+            {
+              "nullRank": "r ≤ 1",
+              "statistic": 13.43623833490315,
+              "critical5Pct": 15.4943,
+              "rejectAt5Pct": false
+            },
+            {
+              "nullRank": "r ≤ 2",
+              "statistic": 1.8206068034834992,
+              "critical5Pct": 3.8415,
+              "rejectAt5Pct": false
+            }
+          ],
+          "adf": [
+            {
+              "variable": "pme_fob_rm",
+              "levelP": 0.7159334993717201,
+              "differenceP": 1.9074199523098584e-25
+            },
+            {
+              "variable": "cpo_rm",
+              "levelP": 0.6544169406038038,
+              "differenceP": 4.511892794088673e-20
+            },
+            {
+              "variable": "brent_rm",
+              "levelP": 0.15492679597066578,
+              "differenceP": 1.9088976597825282e-17
+            }
+          ],
+          "variables": "PME export unit value, CPO, Brent (MYR)",
+          "detOrder": 0,
+          "lagDifferences": 8,
+          "form": "natural logs",
+          "sampleStart": "2012-01",
+          "sampleEnd": "2026-04",
+          "observations": 172,
+          "selectedRank": 1,
+          "eigenvalues": [
+            0.10468766815475368,
+            0.06878169348271657,
+            0.01110722110571151
+          ],
+          "effectiveN": 163
+        }
+      ],
+      "rows": [
+        {
+          "nullRank": "r = 0",
+          "statistic": 79.02358532424677,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 1,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 23.27497982602499,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": true,
+          "kArDiff": 1,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 3.231230767253297,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 1,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 72.24107853123782,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 2,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 15.766114498844509,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": true,
+          "kArDiff": 2,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 2.8284911104938475,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 2,
+          "selectedRank": 2
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 64.13378196726093,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 3,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 14.922901447849842,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
+          "kArDiff": 3,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 2.485511819013243,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 3,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 52.329301358530415,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 4,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 13.436737496412725,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
+          "kArDiff": 4,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 2.0969028712249327,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 4,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 40.99711602716048,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 5,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 13.84212096746711,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
+          "kArDiff": 5,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 1.948500325929902,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 5,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 30.580178235343915,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 6,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 13.208619673898353,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
+          "kArDiff": 6,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 1.8620708438096913,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 6,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 31.329077958931254,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 7,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 12.137718622002867,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
+          "kArDiff": 7,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 1.7472528241439438,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 7,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r = 0",
+          "statistic": 31.46120987020238,
+          "critical5Pct": 29.7961,
+          "rejectAt5Pct": true,
+          "kArDiff": 8,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 1",
+          "statistic": 13.43623833490315,
+          "critical5Pct": 15.4943,
+          "rejectAt5Pct": false,
+          "kArDiff": 8,
+          "selectedRank": 1
+        },
+        {
+          "nullRank": "r <= 2",
+          "statistic": 1.8206068034834992,
+          "critical5Pct": 3.8415,
+          "rejectAt5Pct": false,
+          "kArDiff": 8,
+          "selectedRank": 1
+        }
+      ],
+      "through": "2026-04",
+      "rejectCount": 8,
+      "rankCounts": {
+        "0": 0,
+        "1": 6,
+        "2": 2
+      }
+    },
+    "history": [
+      {
+        "period": "2025-05",
+        "vg": -2251.115498389809,
+        "mandate": "B20",
+        "fund": 1137.319148792382,
+        "fiscal_cost": 343.6606946613844,
+        "cpo_absorbed_mt": 0.1526624,
+        "switch": 0
+      },
+      {
+        "period": "2025-06",
+        "vg": -1490.31955529378,
+        "mandate": "B20",
+        "fund": 1020.9901616179425,
+        "fiscal_cost": 236.35514342443963,
+        "cpo_absorbed_mt": 0.1585936,
+        "switch": 0
+      },
+      {
+        "period": "2025-07",
+        "vg": -1630.1562703415198,
+        "mandate": "B20",
+        "fund": 895.5382578048025,
+        "fiscal_cost": 245.47806006313996,
+        "cpo_absorbed_mt": 0.15058560000000001,
+        "switch": 0
+      },
+      {
+        "period": "2025-08",
+        "vg": -1924.4331925491574,
+        "mandate": "B15",
+        "fund": 793.5972105330745,
+        "fiscal_cost": 221.9672035217279,
+        "cpo_absorbed_mt": 0.11534159999999999,
+        "switch": 1
+      },
+      {
+        "period": "2025-09",
+        "vg": -2245.876573068766,
+        "mandate": "B15",
+        "fund": 646.9021666147986,
+        "fiscal_cost": 266.7212001682759,
+        "cpo_absorbed_mt": 0.11876040000000003,
+        "switch": 0
+      },
+      {
+        "period": "2025-10",
+        "vg": -2427.636810439377,
+        "mandate": "B15",
+        "fund": 488.6832732542032,
+        "fiscal_cost": 278.2450496105954,
+        "cpo_absorbed_mt": 0.11461559999999997,
+        "switch": 0
+      },
+      {
+        "period": "2025-11",
+        "vg": -2525.9158391281408,
+        "mandate": "B15",
+        "fund": 311.56473165451126,
+        "fiscal_cost": 297.1446978496919,
+        "cpo_absorbed_mt": 0.11763840000000002,
+        "switch": 0
+      },
+      {
+        "period": "2025-12",
+        "vg": -2215.8309479182217,
+        "mandate": "B15",
+        "fund": 172.6497696631671,
+        "fiscal_cost": 258.94111824134416,
+        "cpo_absorbed_mt": 0.11685959999999998,
+        "switch": 0
+      },
+      {
+        "period": "2026-01",
+        "vg": -1998.884383670479,
+        "mandate": "B15",
+        "fund": 60.696598096919814,
+        "fiscal_cost": 231.97932781624726,
+        "cpo_absorbed_mt": 0.1160544,
+        "switch": 0
+      },
+      {
+        "period": "2026-02",
+        "vg": -1903.052883466842,
+        "mandate": "B15",
+        "fund": 0.0,
+        "fiscal_cost": 214.6027063416354,
+        "cpo_absorbed_mt": 0.11276759999999998,
+        "switch": 0
+      },
+      {
+        "period": "2026-03",
+        "vg": -887.9707976279401,
+        "mandate": "B15",
+        "fund": 16.05898338053025,
+        "fiscal_cost": 103.96717286946974,
+        "cpo_absorbed_mt": 0.11708399999999998,
+        "switch": 0
+      },
+      {
+        "period": "2026-04",
+        "vg": -646.0141590366225,
+        "mandate": "B15",
+        "fund": 61.24026481551971,
+        "fiscal_cost": 74.84487481501054,
+        "cpo_absorbed_mt": 0.11585640000000001,
+        "switch": 0
+      }
+    ],
+    "calibration": {
+      "cpo_mu": 0.0026940714587669052,
+      "cpo_sigma": 0.06951733419742216,
+      "brent_mu": 0.0022137529033267574,
+      "brent_sigma": 0.10728449940517663,
+      "cpo_last": 4567.5,
+      "brent_last": 117.29,
+      "myr_last": 3.9784,
+      "myr_sigma": 0.07063568872982531,
+      "mops_slope_usd": 8.36221125159122,
+      "mops_intercept_usd": 18.800383916723597,
+      "pme_slope_cpo": 1.026503411421236,
+      "pme_intercept": 208.1568548877538
+    },
+    "annualExports": 16.318035,
+    "annualSavings": {
+      "2010": 0.0,
+      "2011": 0.0,
+      "2012": 107.4974087812059,
+      "2013": 623.7504364312813,
+      "2014": 200.63654903793616,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 188.56225051244047,
+      "2019": 251.77366157141026,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 0.0
+    },
+    "scenarios": {
+      "A · Low oil": {
+        "brent_target": 80.0,
+        "brent_vol_mult": 0.9,
+        "jump": null
+      },
+      "B · Base": {
+        "brent_target": 105.0,
+        "brent_vol_mult": 1.0,
+        "jump": null
+      },
+      "C · High oil": {
+        "brent_target": 135.0,
+        "brent_vol_mult": 1.1,
+        "jump": null
+      },
+      "D · Geopolitical shock": {
+        "brent_target": 105.0,
+        "brent_vol_mult": 1.25,
+        "jump": {
+          "size": 0.4,
+          "reversion_months": 5,
+          "cpo_sympathy": 0.1
+        }
+      },
+      "E · Oil price crash": {
+        "brent_target": 60.0,
+        "brent_vol_mult": 1.25,
+        "jump": {
+          "to_level": 30.0,
+          "reversion_months": 12,
+          "cpo_sympathy": -0.31
+        }
+      }
+    }
+  }
 }

@@ -146,7 +146,7 @@ expect('A step link in the journey opens that exact step', await run('S.tab + ":
 
 // 1 · Tour every step
 let placeholderLeaks = 0, oldTerms = 0;
-const tabs = { obj1: 6, obj3: 6, obj2: 5, obj4: 7, decision: 4 };
+const tabs = { obj1: 5, obj3: 6, obj2: 5, obj4: 7, decision: 4 };
 for (const [tab, steps] of Object.entries(tabs)) {
   await go(tab);
   for (let s = 0; s < steps; s++) { await click(`.node[data-go="${s}"]`); await sleep(750); await shot(`${tab}-step${s + 1}`); placeholderLeaks += await run(`document.body.innerText.includes('$' + '{') ? 1 : 0`); oldTerms += await run(`/price gap|price signal|price check/i.test(document.body.innerText) ? 1 : 0`); }
@@ -155,7 +155,7 @@ expect('No unfilled code placeholder on any step', placeholderLeaks, 0);
 expect('Only the standard term viability gap appears on any step', oldTerms, 0);
 // A number's label names only the settings that can change that number
 await run(`set('governmentSeed', 5000); true`);
-await go('obj1', 5);
+await go('obj1', 4);
 const basisAfterSeed = await run(`document.querySelector('#stage-shell .basis')?.textContent ?? ''`);
 expect('OBJ1 label does not list starting money, which cannot change the viability gap', basisAfterSeed.includes('Reviewed snapshot'), true);
 await run(`set('governmentSeed', 1000); true`);
@@ -573,10 +573,8 @@ for (const [tab, n] of ntTabs) for (let step = 0; step < n; step++) {
 }
 expect('Origins: every Pass, Fail, blend and answer word has a reason', wordsLeft.join(', '), '');
 await run(`goTab('obj1', { instant: true, step: 4 }); scrollTo(0, 0); true`); await sleep(400);
-await ntHover('79.0');
-expect('Origins: a Developer-only step says so', await ntText('.nt-where'), 'Developer level only');
-await ntLeave();
-// the voice: a stand-in records what would be said, because headless Chrome has no speakers
+expect('Price ends at the viability gap', await run("tabById('obj1').steps.at(-1).title"), 'To report the viability gap');
+// // the voice: a stand-in records what would be said, because headless Chrome has no speakers
 await run(`(() => { window.__said = []; const real = window.speechSynthesis; real.speak = u => { window.__said.push(u.text); u.onboundary?.({ charIndex: u.text.length / 2, charLength: 1 }); setTimeout(() => u.onend?.(), 60); }; real.cancel = () => {}; NUMTRACE.voice(true); return true; })()`);
 await run(`SOUND.enable(); goTab('obj1', { instant: true, step: 0 }); scrollTo(0, 0); true`); await sleep(400);
 await ntHover('RM 4,004.93'); await sleep(900);
