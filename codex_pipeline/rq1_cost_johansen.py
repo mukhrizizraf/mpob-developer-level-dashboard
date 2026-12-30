@@ -67,8 +67,8 @@ def trace(sample, columns, label, lag=1, logs=False):
             result.update(selectedRank=None, status="Rank withheld",
                           reason="The integration checks or full rank prevent a long-run interpretation.")
         if np.max(fit.eig) >= 1 - 1e-8:
-            result.update(status="Rank withheld · numerical instability", selectedRank=None,
-                          reason="An eigenvalue is almost one. Check the construction of the price series before interpreting this diagnostic.")
+            result.update(status="Rank withheld · numerical instability", selectedRank=None, rows=[],
+                          reason="An eigenvalue is almost one. Trace statistics and rank are withheld because they are numerically unstable. Check the construction of the price series.")
     except (ValueError, KeyError, np.linalg.LinAlgError, FloatingPointError, ZeroDivisionError) as exc:
         result.update(status="Not available", reason=str(exc), rows=[], selectedRank=None)
     return result

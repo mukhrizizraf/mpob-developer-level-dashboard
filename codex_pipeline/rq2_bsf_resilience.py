@@ -26,9 +26,15 @@ def calibrate(df: pd.DataFrame) -> dict:
     brent_ret = np.diff(np.log(brent))
     mops_slope, mops_intercept = np.polyfit(brent, mops / np.maximum(myr, 1e-6), 1)
     pme_slope, pme_intercept = np.polyfit(cpo, pme, 1)
+    # _price_paths uses years (dt=1/12). Convert monthly log-return
+    # estimates to annual GBM parameters before applying that time step.
+    cpo_monthly_sigma = float(max(cpo_ret.std(ddof=1), 0.01))
+    brent_monthly_sigma = float(max(brent_ret.std(ddof=1), 0.01))
     return {
-        "cpo_mu": float(cpo_ret.mean()), "cpo_sigma": float(max(cpo_ret.std(ddof=1), 0.01)),
-        "brent_mu": float(brent_ret.mean()), "brent_sigma": float(max(brent_ret.std(ddof=1), 0.01)),
+        "cpo_mu": float(12 * (cpo_ret.mean() + 0.5 * cpo_monthly_sigma ** 2)),
+        "cpo_sigma": float(np.sqrt(12) * cpo_monthly_sigma),
+        "brent_mu": float(12 * (brent_ret.mean() + 0.5 * brent_monthly_sigma ** 2)),
+        "brent_sigma": float(np.sqrt(12) * brent_monthly_sigma),
         "cpo_last": float(cpo[-1]), "brent_last": float(brent[-1]),
         "myr_last": float(myr[-1]), "myr_sigma": float(max(np.diff(myr).std(ddof=1), 0.01)),
         "mops_slope_usd": float(mops_slope), "mops_intercept_usd": float(mops_intercept),
