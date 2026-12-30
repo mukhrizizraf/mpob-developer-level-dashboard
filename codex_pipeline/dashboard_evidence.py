@@ -48,6 +48,7 @@ def sources():
         "cost": source(rq1_apm_bio, rq1_apm_bio.run, 'sample["cpo_lag1"]', 4),
         "gap": source(rq4_mandate_rule, rq4_mandate_rule.run, 'latest = rq1', 2),
         "breakEven": source(rq1_apm_bio, rq1_apm_bio.run, "mops = (mops_intercept", 3),
+        "priceDistance": source(sys.modules[__name__], build, 'distance=abs(', 1),
         "trace": source(rq1_cost_johansen, rq1_cost_johansen.trace, "fit = coint_johansen", 2),
         "rank": source(rq1_cost_johansen, rq1_cost_johansen.trace, "reject = bool", 6),
         "adf": source(rq1_cost_johansen, rq1_cost_johansen.trace, "level = adfuller", 3),
@@ -156,5 +157,5 @@ def build(result, q):
                      for r in q[key]["rows"]]
     return dict(proposal=PROPOSAL, sources=sources(), base=base, saved=scenario(base, defaults, {}),
                 counts=counts, prices=prices, runs=runs, export=rq1["export_johansen"],
-                history=rq4["history"], calibration=rq2["parameters"], distributions=rq2["distribution_evidence"], breakEven=rq1["break_even_evidence"], annualExports=rq3["annual_export_mt"],
+                history=rq4["history"], calibration=rq2["parameters"], distributions=rq2["distribution_evidence"], matrixEvidence=rq4["matrix_evidence"], breakEven=rq1["break_even_evidence"], annualExports=rq3["annual_export_mt"],
                 annualSavings=rq3["savingsByYear"], scenarios=v3_config.SCENARIOS)

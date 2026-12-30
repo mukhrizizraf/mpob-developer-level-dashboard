@@ -214,7 +214,18 @@ const NUMTRACE = (() => {
       `<p>(${fx(distribution.median_low,8)} + ${fx(distribution.median_high,8)}) ÷ 2 = <b>${fx(row.median_end,4)} RM million</b></p><p class="small">These are the middle ordered final balances; operands are rounded for display.</p>`));
     if (distribution && field === 'mean_min_fund') examples.push(calc('Mean of path minimum balances',
       [term('Sum of path minima',rmMn(distribution.minimum_sum,6)),term('Paths',raw(distribution.paths))], ['÷'],term('Mean minimum',rmMn(row.mean_min_fund,4))));
+    const mx = id === 'rq4_matrix' && evidence.matrixEvidence?.find(v => v.energy === row.Energy && v.geopolitics === row.Geopolitics && v.ceiling === row.Ceiling);
+    if (mx) {
+      examples.push(calc('Mean five-year cost', [term('Sum of simulated costs',rmMn(mx.cost_sum,6)),term('Paths',raw(mx.paths))], ['÷'],term('Mean',rmMn(row['Net fiscal cost 5y (RM mn, mean)'],1))),
+        note('95th percentile · actual simulated costs', `<p>${fx(mx.p95_low,8)} + ${fx(mx.p95_weight,8)} × (${fx(mx.p95_high,8)} − ${fx(mx.p95_low,8)}) = <b>${fx(row['Net fiscal cost 5y (RM mn, p95)'],1)} RM million</b></p><p class="small">Interpolation of adjacent ordered paths; displayed operands are rounded.</p>`),
+        note('Cost standard deviation', `<p>√(${fx(mx.squared_deviation_sum,6)} ÷ ${raw(mx.paths)}) = <b>${fx(row['Fiscal cost sigma (RM mn)'],1)} RM million</b></p><p class="small">The numerator is the sum of squared differences from the mean, across all simulated paths.</p>`),
+        calc('Average biodiesel blended over five years', [term('Sum across paths',fx(mx.absorbed_sum,6)+' mn t'),term('Paths',raw(mx.paths))], ['÷'],term('Mean',fx(row['CPO absorbed (mn t/5y)'],3)+' mn t')),
+        note('Switches per year', `<p>${fx(mx.switches_sum,4)} switches ÷ ${raw(mx.paths)} paths ÷ ${raw(mx.years)} years = <b>${fx(row['Switches per year'],2)}</b></p>`),
+        note('Median final fund', `<p>(${fx(mx.end_low,8)} + ${fx(mx.end_high,8)}) ÷ 2 = <b>${fx(row['End fund median (RM mn)'],1)} RM million</b></p>`),
+        calc('Mean simulated Brent price', [term('Sum of monthly path prices','USD '+fx(mx.brent_sum,4)),term('Monthly path observations',raw(mx.brent_count))], ['÷'],term('Mean','USD '+fx(row['Brent mean (USD/bbl)'],0)+'/bbl')));
+    }
     const info = showSource(id, key, explanation, examples, key === 'grid' ? 'survival' : key);
+    if (mx) info.lines.splice(1,0,{say:`For this scenario, ${raw(mx.paths)} simulated paths have a total cost of ${fx(mx.cost_sum,4)} million ringgit. Dividing by the number of paths gives a mean of ${fx(row['Net fiscal cost 5y (RM mn, mean)'],1)} million ringgit. The following cards show the percentile, variation, switches and final fund.`,card:1,rail:['py']});
     if (distribution && field === 'var95_rm_m') info.lines.splice(1,0,{say:`The 95th percentile interpolates between ${fx(distribution.lower,4)} and ${fx(distribution.upper,4)}, with a weight of ${fx(distribution.weight,4)}, giving ${fx(row.var95_rm_m,4)} million ringgit.`,card:1,rail:['py']});
     if (distribution && field === 'cvar95_rm_m') info.lines.splice(1,0,{say:`The tail drawdowns sum to ${fx(distribution.tail_sum,4)} million ringgit across ${distribution.tail_count} paths. Dividing gives ${fx(row.cvar95_rm_m,4)} million ringgit.`,card:1,rail:['py']});
     if (distribution && field === 'median_end') info.lines.splice(1,0,{say:`The middle final balances are ${fx(distribution.median_low,4)} and ${fx(distribution.median_high,4)} million ringgit. Their average is ${fx(row.median_end,4)} million ringgit.`,card:1,rail:['py']});
@@ -366,11 +377,15 @@ const NUMTRACE = (() => {
           `<p><b>= ${rmT(d.cpo,1)}</b></p><p class="small">Inputs are displayed rounded for reading; Python calculates using the full-precision estimates. Methanol and glycerol are the saved snapshot-month values, not changed scenario sliders.</p>`)
       ] : [note('Calculation unavailable','<p>Re-run the study to save the full-precision Python inputs for this calculation.</p>')];
       const info = showSource('rq1_breakeven','breakEven','The break-even CPO price is ' + rmT(row['Break-even CPO (RM/t)'],1) +
-        ' at Brent USD ' + S.brent + ' per barrel.',[...build, workbookCell('C',rowNow()), costCells(),table('Break-even \u00b7 RM per tonne',['Diesel','CPO at parity','Distance from latest CPO'],
+        ' at Brent USD ' + S.brent + ' per barrel.',[...build,
+        calc('3 · Distance from latest CPO', [term('Latest CPO','| '+rmT(Q.rq1_monthly.rows.at(-1).cpoRmT,1),'Master workbook · D'+rowNow()), term('Break-even CPO',rmT(row['Break-even CPO (RM/t)'],1)+' |','Python · saved grid')],
+          ['−'],term('Absolute distance',rmT(p.distance,1),'Absolute difference; above or below depends on the sign'), 'Absolute value of latest CPO minus the break-even price.'),
+        source('priceDistance'), workbookCell('C',rowNow()), costCells(),table('Break-even \u00b7 RM per tonne',['Diesel','CPO at parity','Distance from latest CPO'],
         [[fx(row['MOPS diesel (RM/t)'],1),fx(row['Break-even CPO (RM/t)'],1),fx(p.distance,1)]])],'cost');
       if (d && c) info.lines = [
         {say:`At Brent ${raw(d.brent)} dollars, the fitted relationship and exchange rate give a diesel benchmark of ${fx(d.mops,1)} ringgit per tonne.`,card:0,rail:['xl','py']},
         {say:`Python subtracts the constant and the methanol and glycerol terms, then divides by the CPO coefficient. Break-even CPO is ${fx(d.cpo,1)} ringgit per tonne.`,card:1,rail:['py']},
+        {say:`The latest CPO price of ${fx(Q.rq1_monthly.rows.at(-1).cpoRmT,1)} minus the break-even price of ${fx(row['Break-even CPO (RM/t)'],1)} gives a distance of ${fx(p.distance,1)} ringgit per tonne. The displayed distance is the absolute difference.`,card:2,rail:['xl','py']},
         {say:'The source code and proposal context follow below.',card:-1,rail:['py']}];
       return info;
     }

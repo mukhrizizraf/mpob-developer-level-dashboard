@@ -68,7 +68,7 @@ def _decision_map(df: pd.DataFrame, safety_threshold: float) -> list[dict]:
     return rows
 
 
-def _matrix(df: pd.DataFrame, params: dict, seed_rm_mn: float, bsl_rate: float, safety_threshold: float) -> list[dict]:
+def _matrix(df: pd.DataFrame, params: dict, seed_rm_mn: float, bsl_rate: float, safety_threshold: float, evidence_out: list | None = None) -> list[dict]:
     fixed = rq2.fixed_income_rm_mn(df)
     annual_cpo_mt = float(df["cpo_prod_kt"].tail(12).sum() / 1_000)
     rows = []
@@ -101,6 +101,17 @@ def _matrix(df: pd.DataFrame, params: dict, seed_rm_mn: float, bsl_rate: float, 
                     absorbed += volume / 12
                     switches += mandate != prior
                     prior = mandate
+                if evidence_out is not None:
+                    ordered, endings = np.sort(costs), np.sort(fund)
+                    position = .95 * (len(ordered) - 1)
+                    lo, hi = int(np.floor(position)), int(np.ceil(position))
+                    evidence_out.append({"energy": energy, "geopolitics": geopolitics, "ceiling": ceiling,
+                        "paths": len(costs), "cost_sum": float(costs.sum()),
+                        "squared_deviation_sum": float(np.square(costs - costs.mean()).sum()),
+                        "p95_low": float(ordered[lo]), "p95_high": float(ordered[hi]), "p95_weight": float(position-lo),
+                        "end_low": float(endings[(len(endings)-1)//2]), "end_high": float(endings[len(endings)//2]),
+                        "absorbed_sum": float(absorbed.sum()), "switches_sum": float(switches.sum()),
+                        "years": MATRIX_HORIZON/12, "brent_sum": float(paths["brent"].sum()), "brent_count": paths["brent"].size})
                 rows.append({"Energy": energy, "Geopolitics": geopolitics, "Ceiling": ceiling,
                              "Brent mean (USD/bbl)": round(float(paths["brent"].mean()), 0),
                              "Net fiscal cost 5y (RM mn, mean)": round(float(costs.mean()), 1),
@@ -122,7 +133,8 @@ def run(df: pd.DataFrame, rq1: dict, rq2_result: dict, seed_rm_mn: float, bsl_ra
         multiplier = MANDATE_LEVELS[blend] / MANDATE_LEVELS["B20"]
         fixed[blend] = backtest["fiscal_cost"] * multiplier
     dual_cost = backtest["fiscal_cost"]
-    matrix = _matrix(df, rq2_result["parameters"], seed_rm_mn, bsl_rate, safety_threshold)
+    matrix_evidence = []
+    matrix = _matrix(df, rq2_result["parameters"], seed_rm_mn, bsl_rate, safety_threshold, matrix_evidence)
     b20_volume = rq2.mandate_volume_mt(df, "B20")
     b30_volume = rq2.mandate_volume_mt(df, "B30")
     avg_gap = float(df["vg"].tail(12).mean())
@@ -147,4 +159,4 @@ def run(df: pd.DataFrame, rq1: dict, rq2_result: dict, seed_rm_mn: float, bsl_ra
     ]
     return {"history": backtest.tail(12).to_dict("records"), "mandate": mandate, "reason": reason, "gap": round(float(latest["vg"]), 2), "fund_safe": seed_rm_mn > safety_threshold,
             "authority": bool(b30_authorised), "rolling12_avg_drawdown": round(avg_drawdown, 4), "safety_threshold": round(safety_threshold, 4),
-            "summary": summary, "matrix": matrix, "map": _decision_map(df, safety_threshold), "b30_impact": b30_impact}
+            "summary": summary, "matrix": matrix, "matrix_evidence": matrix_evidence, "map": _decision_map(df, safety_threshold), "b30_impact": b30_impact}
