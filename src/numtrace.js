@@ -406,7 +406,8 @@ const NUMTRACE = (() => {
   }
   function lookup(token, el) {
     const x = context(el,token);
-    const named = info => ({value:token, name:x.label, ...info});
+    const outputLabels = {bslRevenue:'BSL receipts', production:'CPO production', paidSavings:'Captured savings', moneyYear:'Annual receipts', combined:'Annual receipts plus one-off starting money', fitAdjustment:'Reconciliation adjustment', fitTotal:'Fitted PME'};
+    const named = info => ({value:token, name:outputLabels[x.out] ?? x.label, ...info});
     if (!evidence) return named(unavailable('Run the study to generate Python explanations for this workbook.'));
     const equationKey = el.closest('[data-proposal-equation]')?.dataset.proposalEquation;
     if (equationKey && evidence.proposal[equationKey]) return named(showSource(equationKey === 'cost' ? 'rq1_coefficients' : null,equationKey,
