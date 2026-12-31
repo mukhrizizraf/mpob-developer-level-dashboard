@@ -304,14 +304,14 @@ const NUMTRACE = (() => {
       ['Annual total plus starting money',fx(m.combined,2)]]),
       source('levy'),source('savings')];
     const details = {
-      production:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', eqProd:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', dProd:'Annual CPO production is '+fx(m.production,6)+' million tonnes.',
+      production:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', eqProd:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', dProd:'Production is set to '+raw(v.productionPct)+'% of the base, giving '+fx(m.production,6)+' million tonnes.',
       fundingEstimate:'BSL and captured savings total '+rmMn(m.subtotal,2)+' per year.',
       bslRevenue:'BSL receipts are '+rmMn(m.levy,2)+' per year.', dBsl:'BSL receipts are '+rmMn(m.levy,2)+' per year.', bslSub:'BSL receipts are '+rmMn(m.levy,2)+' per year.',
       paidSavings:'Captured savings are '+rmMn(m.savings,2)+' per year.', dSav:'Captured savings are '+rmMn(m.savings,2)+' per year.', savingsSub:'Captured savings are '+rmMn(m.savings,2)+' per year.',
       combined:'Annual receipts plus one-off starting money total '+rmMn(m.combined,2)+'.', combinedSub:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.',
       dSeed:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.', legSeedShort:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.', legSeed:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.', stackSeedT:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.',
       stackExpT:'Export-point levy receipts are '+rmMn(evidence.base.exports,2)+' per year.', legExp:'Export-point levy receipts are '+rmMn(evidence.base.exports,2)+' per year.',
-      stackProdT:'Production tax receipts are '+rmMn(m.tax,2)+' per year.', legProd:'Production tax receipts are '+rmMn(m.tax,2)+' per year.',
+      prodYearT:'Production tax receipts are '+rmMn(m.tax,2)+' per year.', stackProdT:'Production tax receipts are '+rmMn(m.tax,2)+' per year.', legProd:'Production tax receipts are '+rmMn(m.tax,2)+' per year.',
       stackBslT:'BSL receipts are '+rmMn(m.levy,2)+' per year.', legBsl:'BSL receipts are '+rmMn(m.levy,2)+' per year.',
       stackSavT:'Captured savings are '+rmMn(m.savings,2)+' per year.', legSav:'Captured savings are '+rmMn(m.savings,2)+' per year.'
     };
@@ -344,8 +344,10 @@ const NUMTRACE = (() => {
     cards.push(table('The rule, in order',['Check','Value','Result'],[
       ['Viability gap',signedRmT(record.gap),record.pricePass?'Pass':'Fail'],
       ['Fund',rmMn(v.fund,2),record.fundSafe?'Pass':'Fail'],['Approval','B30',v.b30Auth?'On':'Off']]),
+      calc('B30 checks passed', [term('Viability gap',raw(Number(record.pricePass))),term('Fund check',raw(Number(record.fundSafe))),term('Approval',raw(Number(Boolean(v.b30Auth))))], ['+','+'],term('Checks passed',raw(record.checks)+' of 3'), '1 = passed; 0 = not passed.'),
       ...limitCards(),source('limit'));
-    return showSource('model_assumptions','rule',record.mandate + '. ' + record.reason +
+    const summary = output === 'dChecks' ? raw(record.checks)+' of 3 B30 checks pass. ' : '';
+    return showSource('model_assumptions','rule',summary + record.mandate + '. ' + record.reason +
       ' The fund must exceed ' + rmMn(evidence.base.limit,2) + '.',cards,'rule');
   }
   function outputRecord(x, key) {
