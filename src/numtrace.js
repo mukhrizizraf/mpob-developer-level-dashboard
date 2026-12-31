@@ -288,13 +288,14 @@ const NUMTRACE = (() => {
     info.lines.splice(1,0,{say:'The fitted estimate plus the reconciliation difference of ' + signedRmT(record.objective.reconciliation) + ' equals the displayed biodiesel cost of ' + rmT(record.objective.values.pme,2) + '. The difference is not a new regression coefficient.',card:-1,rail:['py']});
     return info;
   }
-  function fundingRecord(record) {
+  function fundingRecord(record, output) {
     const m = record.money, v = record.values;
     const cards = [sheet(['K','L'],rowsN(12)),
       calc('Annual CPO production', [term('Base production', fx(evidence.base.production,6)+' mn t'), term('Production setting', fx(v.productionPct/100,4))], ['×'], term('Production', fx(m.production,6)+' mn t')),
       calc('Production tax', [term('Base production tax', rmMn(evidence.base.tax,2)), term('Production setting', fx(v.productionPct/100,4))], ['×'], term('Tax', rmMn(m.tax,2))),
       calc('BSL receipts',[term('CPO production',fx(m.production,6)+' mn t'),term('Rate',rmT(v.bslRate))],['×'],term('BSL',rmMn(m.levy,2))),
       calc('Captured savings',[term('Base savings',rmMn(evidence.base.savings,2)),term('Capture share',fx(v.capture,4))],['×'],term('Savings',rmMn(m.savings,2))),
+      calc('BSL and savings subtotal',[term('BSL',rmMn(m.levy,4)),term('Captured savings',rmMn(m.savings,4))],['+'],term('Subtotal',rmMn(m.subtotal,2))),
       calc('Annual receipts',[term('Export levy',rmMn(evidence.base.exports,2)),term('Production tax',rmMn(m.tax,4)),term('BSL',rmMn(m.levy,4)),term('Savings',rmMn(m.savings,4))],['+','+','+'],term('Annual total',rmMn(m.annual,2))),
       calc('Annual receipts and one-off starting money',[term('Annual receipts',rmMn(m.annual,4)),term('One-off starting money',rmMn(v.governmentSeed,2))],['+'],term('Combined',rmMn(m.combined,2))),
       table('Funding \u00b7 RM million per year',['Source','Amount'],[
@@ -302,12 +303,23 @@ const NUMTRACE = (() => {
       ['Savings',fx(m.savings,2)],['Annual total',fx(m.annual,2)],['Starting money once',fx(v.governmentSeed,2)],
       ['Annual total plus starting money',fx(m.combined,2)]]),
       source('levy'),source('savings')];
-    const info = showSource('rq3_financing','money','Annual receipts are ' + rmMn(m.annual,2) +
-      '. The starting amount is a separate one-off payment.',cards,'levy');
+    const details = {
+      production:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', eqProd:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', dProd:'Annual CPO production is '+fx(m.production,6)+' million tonnes.',
+      fundingEstimate:'BSL and captured savings total '+rmMn(m.subtotal,2)+' per year.',
+      bslRevenue:'BSL receipts are '+rmMn(m.levy,2)+' per year.', dBsl:'BSL receipts are '+rmMn(m.levy,2)+' per year.', bslSub:'BSL receipts are '+rmMn(m.levy,2)+' per year.',
+      paidSavings:'Captured savings are '+rmMn(m.savings,2)+' per year.', dSav:'Captured savings are '+rmMn(m.savings,2)+' per year.', savingsSub:'Captured savings are '+rmMn(m.savings,2)+' per year.',
+      combined:'Annual receipts plus one-off starting money total '+rmMn(m.combined,2)+'.', combinedSub:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.',
+      dSeed:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.', legSeedShort:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.', legSeed:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.', stackSeedT:'Starting money is '+rmMn(v.governmentSeed,2)+' paid once.',
+      stackExpT:'Export-point levy receipts are '+rmMn(evidence.base.exports,2)+' per year.', legExp:'Export-point levy receipts are '+rmMn(evidence.base.exports,2)+' per year.',
+      stackProdT:'Production tax receipts are '+rmMn(m.tax,2)+' per year.', legProd:'Production tax receipts are '+rmMn(m.tax,2)+' per year.',
+      stackBslT:'BSL receipts are '+rmMn(m.levy,2)+' per year.', legBsl:'BSL receipts are '+rmMn(m.levy,2)+' per year.',
+      stackSavT:'Captured savings are '+rmMn(m.savings,2)+' per year.', legSav:'Captured savings are '+rmMn(m.savings,2)+' per year.'
+    };
+    const info = showSource('rq3_financing','money',details[output] ?? ('Annual receipts are ' + rmMn(m.annual,2) + '. The starting amount is a separate one-off payment.'),cards,'levy');
     info.lines.splice(1, 0,
       {say:'Production of ' + fx(m.production,6) + ' million tonnes multiplied by the levy of ' + rmT(v.bslRate) + ' gives ' + rmMn(m.levy,2) + ' in BSL receipts.', card:3, rail:['xl','py']},
       {say:'Base savings of ' + rmMn(evidence.base.savings,2) + ' multiplied by a capture share of ' + fx(v.capture,4) + ' gives ' + rmMn(m.savings,2) + '.',card:4,rail:['py']},
-      {say:'Adding the export levy, production tax, BSL and captured savings gives ' + rmMn(m.annual,2) + ' per year. Adding the one-off starting money gives ' + rmMn(m.combined,2) + '.',card:5,rail:['py']});
+      {say:'Adding the export levy, production tax, BSL and captured savings gives ' + rmMn(m.annual,2) + ' per year. Adding the one-off starting money gives ' + rmMn(m.combined,2) + '.',card:6,rail:['py']});
     return info;
   }
   function limitCards() {
@@ -351,13 +363,16 @@ const NUMTRACE = (() => {
     if (fitOutputs.includes(key) || key === 'pme' || moneyOutputs.includes(key) || policyOutputs.includes(key) || /^w(Pen|East)/.test(key)) {
       if (!record) return unavailable('This scenario needs a Python calculation. Open it in the web or Windows app for a live explanation.');
       if (fitOutputs.includes(key) || key === 'pme') return fitted(result);
-      if (moneyOutputs.includes(key)) return fundingRecord(record);
+      if (moneyOutputs.includes(key)) return fundingRecord(record,key);
       if (/^w(Pen|East)/.test(key)) {
         const zone = key.startsWith('wPen') ? 'PEN' : 'EAST';
         const w = result[zone];
         const threshold = evidence.base.wpl[`WPL_THRESHOLD_${zone}_RM_T`];
-        return showSource('rq3_wpl','wpl','The WPL is a reference for comparison. The selected levy is ' + rmT(w.selected_rm_per_ffb_t,2) + '.',
-          [calc('CPO price above threshold', [term('CPO price',rmT(S.wplCpo,2)),term('Regional threshold',rmT(threshold,2))], ['−'], term('Excess, floored at zero',rmT(w.excess_rm_t,2))),
+        const message = key.endsWith('Ex') ? 'CPO above the regional threshold is ' + rmT(w.excess_rm_t,2) + ', with negative differences floored at zero.' :
+          key.endsWith('Base') ? 'The baseline WPL levy is ' + rmT(w.baseline_rm_per_ffb_t,2) + '.' : 'The selected WPL levy is ' + rmT(w.selected_rm_per_ffb_t,2) + '.';
+        return showSource('rq3_wpl','wpl',message+' The WPL is a reference for comparison.',
+          [calc('CPO price above threshold', [term('CPO price','max(0, '+rmT(S.wplCpo,2)),term('Regional threshold',rmT(threshold,2)+')')], ['−'], term('Excess',rmT(w.excess_rm_t,2))),
+           calc('Baseline WPL', [term('Excess',rmT(w.excess_rm_t,2)),term('Baseline rate',fx(evidence.base.wpl.WPL_BASELINE_RATE,4))], ['×'], term('Baseline WPL',rmT(w.baseline_rm_per_ffb_t,2))),
            calc('Selected WPL', [term('Excess',rmT(w.excess_rm_t,2)),term('Selected rate',fx(S.wplRate/100,4))], ['×'], term('WPL',rmT(w.selected_rm_per_ffb_t,2))),
            table('WPL \u00b7 RM per tonne',['Excess','Baseline','Selected'],[[fx(w.excess_rm_t,2),fx(w.baseline_rm_per_ffb_t,2),fx(w.selected_rm_per_ffb_t,2)]])]);
       }
@@ -406,7 +421,7 @@ const NUMTRACE = (() => {
   }
   function lookup(token, el) {
     const x = context(el,token);
-    const outputLabels = {bslRevenue:'BSL receipts', production:'CPO production', paidSavings:'Captured savings', moneyYear:'Annual receipts', combined:'Annual receipts plus one-off starting money', fitAdjustment:'Reconciliation adjustment', fitTotal:'Fitted PME'};
+    const outputLabels = {bslRevenue:'BSL receipts', production:'CPO production', paidSavings:'Captured savings', moneyYear:'Annual receipts', combined:'Annual receipts plus one-off starting money', fitAdjustment:'Reconciliation adjustment', fitTotal:'Fitted PME', wPenEx:'Peninsular CPO above threshold', wPenBase:'Peninsular baseline WPL', wPenSel:'Peninsular selected WPL', wEastEx:'East Malaysia CPO above threshold', wEastBase:'East Malaysia baseline WPL', wEastSel:'East Malaysia selected WPL'};
     const named = info => ({value:token, name:outputLabels[x.out] ?? x.label, ...info});
     if (!evidence) return named(unavailable('Run the study to generate Python explanations for this workbook.'));
     const equationKey = el.closest('[data-proposal-equation]')?.dataset.proposalEquation;
