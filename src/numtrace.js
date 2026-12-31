@@ -263,7 +263,7 @@ const NUMTRACE = (() => {
     if (!sharedEdits().length && !decEdits().length) return evidence.saved;
     return recent?.key === scenarioKey() ? recent.record : null;
   }
-  const fitOutputs = ['fitConst', 'fitCpo', 'fitMeoh', 'fitGly', 'fitTotal', 'fitResid'];
+  const fitOutputs = ['fitConst', 'fitCpo', 'fitMeoh', 'fitGly', 'fitTotal', 'fitResid', 'fitAdjustment'];
   const moneyOutputs = ['legSeedShort','stackSeedT','legSeed','stackExpT','legExp','combinedSub','dProd','dSeed','production','eqProd','prodYearT','stackProdT','legProd','bslRevenue','legBsl','stackBslT',
     'paidSavings','stackSavT','legSav','moneyYearT','moneyYear','combined','fundingEstimate','dFunding','dBsl','dSav','bslSub','savingsSub'];
   const policyOutputs = ['gap','gapWord','gapSentence','gapShort','dGap','dGapShort','priceWord','dPriceWord',
@@ -278,11 +278,14 @@ const NUMTRACE = (() => {
     ], ['+','+','+'], term('Fitted PME', rmT(record.fitted,2), 'Python', 'res')),
     table('Contribution \u00b7 RM per tonne', ['Term','Value'], [['Constant',fx(record.terms[0],2)],['CPO',fx(record.terms[1],2)],
       ['Methanol',fx(record.terms[2],2)],['Glycerol',fx(record.terms[3],2)],['Master minus fitted',fx(record.residual,2)]]),
-    source('cost')];
+    calc('Reconciliation to displayed cost', [term('Fitted PME',rmT(record.fitted,2)),term('Reconciliation difference',signedRmT(record.objective.reconciliation))], ['+'], term('Displayed cost',rmT(record.objective.values.pme,2))),
+    note('Meaning of the adjustment','<p>At unchanged snapshot settings this is the workbook value minus fitted PME. With edited settings it is a reconciliation difference, not an estimated residual. In ingredient mode it is zero.</p>'), source('reconcile'), source('cost')];
     const links = [['cell:D'+(rowNow()-1),'t:cpo'],['cell:E'+rowNow(),'t:me'],['cell:F'+rowNow(),'t:gl']];
-    return showSource('rq1_coefficients','scenario','The fitted cost is ' + rmT(record.fitted,2) +
+    const info = showSource('rq1_coefficients','scenario','The fitted cost is ' + rmT(record.fitted,2) +
       '. Python uses the displayed coefficients and the three ingredient prices. The master cost is a separate input.',
       cards,'cost', initial ? links : []);
+    info.lines.splice(1,0,{say:'The fitted estimate plus the reconciliation difference of ' + signedRmT(record.objective.reconciliation) + ' equals the displayed biodiesel cost of ' + rmT(record.objective.values.pme,2) + '. The difference is not a new regression coefficient.',card:-1,rail:['py']});
+    return info;
   }
   function fundingRecord(record) {
     const m = record.money, v = record.values;

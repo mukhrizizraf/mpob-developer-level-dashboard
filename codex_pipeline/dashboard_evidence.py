@@ -70,6 +70,7 @@ def sources():
         "map": source(rq4_mandate_rule, rq4_mandate_rule._decision_map, "pme = cpo_intercept", 4),
         "impact": source(rq4_mandate_rule, rq4_mandate_rule.run, "avg_gap =", 4),
         "scenario": source(sys.modules[__name__], scenario, "terms = [", 6),
+        "reconcile": source(sys.modules[__name__], scenario, 'reconciliation=values["pme"]', 2),
         "gapScenario": source(sys.modules[__name__], scenario, 'gap = values["mops"]', 2),
         "money": source(sys.modules[__name__], money, "production =", 8),
     }
@@ -112,7 +113,7 @@ def scenario(base, inputs, overrides):
         gap = values["mops"] - values["pme"]
         fund = values["fund"]
         mandate, reason = rq4_mandate_rule._decision(gap, fund, base["limit"], values["b30Auth"])
-        result[name] = dict(values=values, gap=gap, mandate=mandate, reason=reason,
+        result[name] = dict(values=values, gap=gap, reconciliation=values["pme"] - fitted, mandate=mandate, reason=reason,
                             pricePass=gap > v3_config.B30_THRESHOLD_RM_T, fundSafe=fund > base["limit"],
                             checks=sum([gap > v3_config.B30_THRESHOLD_RM_T, fund > base["limit"], values["b30Auth"]]),
                             money=money(values, base))

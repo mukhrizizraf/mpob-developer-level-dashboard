@@ -1,7 +1,7 @@
 {
   "surface": "dashboard",
   "title": "Malaysia Biodiesel Mandate Decision Studio",
-  "generatedAt": "2026-12-30T23:33:08+08:00",
+  "generatedAt": "2026-12-31T11:05:15+08:00",
   "status": "analytical snapshot",
   "filters": [],
   "queries": {
@@ -16,8 +16,8 @@
           "dataThrough": "2026-04",
           "dataThroughLabel": "2026-04",
           "sampleSize": 195,
-          "estimatedAt": "2026-12-30T23:33:08+08:00",
-          "estimatedAtLabel": "2026-12-30",
+          "estimatedAt": "2026-12-31T11:05:15+08:00",
+          "estimatedAtLabel": "2026-12-31",
           "refreshMode": "Codex V3 authorised Python refresh",
           "operationalMaster": "MPOB_V3_Codex_Master.xlsx",
           "inputVariableCount": 20,
@@ -13687,7 +13687,7 @@
       }
     }
   },
-  "releaseFingerprint": "3f6e725310a5911c81353bc85515eb1b3f6b776ef23b2b3ad1e6f5f35d881bbf",
+  "releaseFingerprint": "00cdb19f9c348b135a4d6db98ec267f6436a372a1a1c63ee2fd477f46c39363d",
   "buildStatus": "complete",
   "evidence": {
     "proposal": {
@@ -13766,7 +13766,7 @@
       "priceDistance": {
         "type": "code",
         "file": "codex_pipeline/dashboard_evidence.py",
-        "start": 152,
+        "start": 153,
         "lines": [
           "                   distance=abs(r[\"Break-even CPO (RM/t)\"] - rq1[\"monthly\"][-1][\"cpoRmT\"])) for r in rq1[\"break_even\"]]"
         ]
@@ -14011,7 +14011,7 @@
       "scenario": {
         "type": "code",
         "file": "codex_pipeline/dashboard_evidence.py",
-        "start": 103,
+        "start": 104,
         "lines": [
           "    terms = [k, a * inputs[\"cpoLag\"], b * inputs[\"methanol\"], g * inputs[\"glycerol\"]]",
           "    fitted = sum(terms)",
@@ -14021,10 +14021,19 @@
           "    if not inputs[\"bslOn\"]:"
         ]
       },
+      "reconcile": {
+        "type": "code",
+        "file": "codex_pipeline/dashboard_evidence.py",
+        "start": 116,
+        "lines": [
+          "        result[name] = dict(values=values, gap=gap, reconciliation=values[\"pme\"] - fitted, mandate=mandate, reason=reason,",
+          "                            pricePass=gap > v3_config.B30_THRESHOLD_RM_T, fundSafe=fund > base[\"limit\"],"
+        ]
+      },
       "gapScenario": {
         "type": "code",
         "file": "codex_pipeline/dashboard_evidence.py",
-        "start": 112,
+        "start": 113,
         "lines": [
           "        gap = values[\"mops\"] - values[\"pme\"]",
           "        fund = values[\"fund\"]"
@@ -14033,7 +14042,7 @@
       "money": {
         "type": "code",
         "file": "codex_pipeline/dashboard_evidence.py",
-        "start": 79,
+        "start": 80,
         "lines": [
           "    production = base[\"production\"] * inputs[\"productionPct\"] / 100",
           "    tax = base[\"tax\"] * inputs[\"productionPct\"] / 100",
@@ -14118,6 +14127,7 @@
           "wplCpo": 4567.5
         },
         "gap": -646.0099999999998,
+        "reconciliation": 22.55256203999943,
         "mandate": "B20",
         "reason": "Default position until all B30 gates pass.",
         "pricePass": false,
@@ -14152,6 +14162,7 @@
           "wplCpo": 4567.5
         },
         "gap": -646.0099999999998,
+        "reconciliation": 22.55256203999943,
         "mandate": "B20",
         "reason": "Default position until all B30 gates pass.",
         "pricePass": false,
