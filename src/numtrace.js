@@ -151,6 +151,7 @@ const NUMTRACE = (() => {
     const rail = [...(includesSheet ? ['xl'] : []), 'py', 'snap', 'ui'];
     const lines = [{ say: what, card: -1, rail }];
     const body = cards.filter(Boolean);
+    if (body.some(c => c.type === 'calc')) body.push(note('Display precision', '<p>The screen and this walkthrough may show different numbers of decimal places. Python uses the stored input precision, including any coefficients already rounded in the snapshot; displayed intermediate values may be rounded.</p>'));
     if (key === 'prices' || key === 'breakEven') body.push(...calibrationCards(key));
     const method = {cost:`Python uses ${META.sampleSize} observations and fits PME on lagged CPO, methanol and glycerol by ordinary least squares. HAC standard errors use up to 12 lags.`,
       gap:'The proposal calls the prices P diesel and P bio. The dashboard represents diesel with MOPS and biodiesel with PME. The gap is MOPS minus PME.',
