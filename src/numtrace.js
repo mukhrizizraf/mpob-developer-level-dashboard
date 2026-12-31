@@ -234,7 +234,9 @@ const NUMTRACE = (() => {
       info.cards.push(source('fund'),source('prices'));
     }
     if (id === 'rq4_matrix') info.cards.push(source('prices'),source('rule'));
-    if (id === 'rq3_financing') info.cards.push(source('cv'),source('incidence'));
+    if (id === 'rq3_financing') {
+      info.cards.push(note('Worked example: cost to growers', '<p>In the saved RM 25/t comparison, the assumed grower share is | -0.10 | / (0.25 + | -0.10 |) = 0.285714... or 28.57%, using demand and supply elasticities.</p><p>BSL: RM 25 x 0.285714... = RM 7.14/t. Export levy: RM 25 x 0.285714... x (1 - 0.50) = RM 3.57/t, assuming 50% buyer pass-through. Production tax: RM 25 x 100% = RM 25.00/t, assuming full grower burden. Subsidy savings: RM 0.00/t direct charge. WPL is not estimated.</p><p>These are illustrative assumptions, not measured grower payments; unrounded values are used. The saved comparison does not change with the Step 1 BSL slider.</p>'),source('cv'),source('incidence'));
+    }
     if (id === 'rq4_map') info.cards.push(source('rule'));
     if (id === 'rq3_financing' && /Savings/i.test(row.Instrument)) {
       info.cards.push(table('Annual savings \u00b7 RM million', ['Year', 'Savings'],
@@ -302,6 +304,9 @@ const NUMTRACE = (() => {
       ['Export levy',fx(evidence.base.exports,2)],['Production tax',fx(m.tax,2)],['BSL',fx(m.levy,2)],
       ['Savings',fx(m.savings,2)],['Annual total',fx(m.annual,2)],['Starting money once',fx(v.governmentSeed,2)],
       ['Annual total plus starting money',fx(m.combined,2)]]),
+      note('How the base savings are estimated','<p>For each month, the viability gap is MOPS Diesel minus PME cost. Negative gaps are set to zero. The model multiplies the positive gap by an estimated monthly B20 volume. It estimates annual B20 volume in million tonnes as the last 12 months average monthly diesel use multiplied by 12, 20% and 0.88, then divided by 1,000. Dividing by 12 gives monthly volume. Monthly savings are summed by calendar year and all calendar-year totals are averaged, including zero-savings and partial years.</p>'),
+      table('Calendar-year savings in RM million', ['Year','Savings'], Object.entries(evidence.annualSavings).map(([year, amount]) => [year, fx(amount, 2)])),
+      calc('Average yearly savings', [term('Sum of yearly savings',rmMn(Object.values(evidence.annualSavings).reduce((sum, amount) => sum + Number(amount), 0), 4)),term('Calendar years',raw(Object.keys(evidence.annualSavings).length))], ['\u00f7'], term('Average',rmMn(evidence.base.savings,2))),
       source('levy'),source('savings')];
     const details = {
       production:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', eqProd:'Annual CPO production is '+fx(m.production,6)+' million tonnes.', dProd:'Production is set to '+raw(v.productionPct)+'% of the base, giving '+fx(m.production,6)+' million tonnes.',
